@@ -6,6 +6,7 @@ endpoint; like the espn_api package, we try the expected one first and fall
 back to the other if ESPN refuses.
 """
 
+import gzip
 import json
 import os
 import time
@@ -22,12 +23,21 @@ class EspnError(Exception):
     pass
 
 
-def load_credentials() -> tuple[int, dict]:
-    """Return (league_id, cookies) from .env, normalizing the SWID braces."""
+def load_credentials(season: int | None = None) -> tuple[int, dict]:
+    """Return (league_id, cookies) from .env, normalizing the SWID braces.
+
+    A season can use another manager's cookies (e.g. a year you weren't in the
+    league) via ESPN_S2_<season> and ESPN_SWID_<season>; otherwise the defaults apply.
+    """
     load_dotenv()
-    league_id = os.environ.get("ESPN_LEAGUE_ID", "").strip().strip("\"'")
-    espn_s2 = os.environ.get("ESPN_S2", "").strip().strip("\"'")
-    swid = os.environ.get("ESPN_SWID", "").strip().strip("\"'")
+
+    def env(name):
+        value = os.environ.get(f"{name}_{season}") if season else None
+        return (value or os.environ.get(name, "")).strip().strip("\"'")
+
+    league_id = env("ESPN_LEAGUE_ID")
+    espn_s2 = env("ESPN_S2")
+    swid = env("ESPN_SWID")
     if not (league_id and espn_s2 and swid):
         raise EspnError("ESPN_LEAGUE_ID, ESPN_S2 and ESPN_SWID must all be set in .env")
     if not swid.startswith("{"):
@@ -74,3 +84,20 @@ def save_raw(season: int, name: str, data: dict) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=1), encoding="utf-8")
     return path
+
+
+def save_raw_gz(season: int, name: str, data) -> Path:
+    """Compressed variant for bulky data: data/raw/espn/<season>/<name>.json.gz."""
+    path = RAW_DIR / str(season) / f"{name}.json.gz"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        json.dump(data, f)
+    return path
+
+
+def load_raw_gz(season: int, name: str):
+    path = RAW_DIR / str(season) / f"{name}.json.gz"
+    if not path.exists():
+        return None
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return json.load(f)

@@ -72,6 +72,44 @@ for review before anything is overridden.
 - **Decision:** ESPN's name is official; the spreadsheet's is kept as an
   alternate name. From 2026, the weekly pull records names every week.
 
+### 7. Player data: what to trust, by era
+- **2018+:** weekly rosters carry each player's slot, points and projection.
+  Starters' points add up to the game score in every game (checked on every build).
+- **Before 2018:** roster snapshots have unreliable slots and no points. The
+  lineup that actually played is stored on each matchup (with points, but every
+  slot code reads "QB"), so starters come from the matchup with a blank slot and
+  the rest of the roster is listed as bench without points. ESPN has lost some
+  old player records: in 14–27% of 2009–2016 team-weeks a starter is missing, so
+  the lineup total falls short of the score. Game scores are unaffected.
+- **2019:** needs a manager who was in the league that season. With other
+  cookies, lineups don't reconcile. Fix: add `ESPN_S2_2019` / `ESPN_SWID_2019`
+  to `.env`, then run `pipeline/fetch_players.py 2019 --refresh`.
+
+### 8. Current-season-only data
+ESPN serves the activity log (adds, drops, lineup moves, team name changes),
+free-agent pools and player cards only for the current season. The weekly run
+saves them; once ESPN starts a new season, earlier ones are gone.
+
+### 9. Team logos
+- **Looks like:** a logo link per team-season (back to 2009), but 18 of 68 links
+  no longer load: dead hosts (MySpace, Webshots), deleted Photobucket images, or
+  pages that aren't images.
+- **Uploaded logos need a login:** images uploaded to ESPN return 401 without
+  cookies. Cookies are sent only to `*.espn.com` (redirects are followed by hand so
+  they never leak to another site).
+- **Changes:** the weekly run re-downloads current logos and appends to
+  `data/espn/logo_history.csv` when a link or image changes. Teams with no logo
+  must compare as "unchanged", or every run logs a false change.
+- **Privacy:** old links can contain usernames on other sites, so committed files
+  hold only the website and a fingerprint of the link.
+
+### 10. Privacy rules applied during collection
+- Direct messages are dropped before saving; league chat is kept in `data/raw/` only.
+- Trade proposals and declines are dropped (ESPN shows details only for the
+  logged-in owner's).
+- ESPN usernames, account IDs and owner-assignment events are never staged.
+- ESPN's written player outlooks are kept raw only (ESPN's content).
+
 ## What ESPN provides, by year
 See `reports/espn_data_availability.md`. In short: scores, playoffs, drafts and
 settings for every season since 2009; lineups 2009–2018 and 2020+; projections

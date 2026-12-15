@@ -17,8 +17,8 @@ VIEWS = {
 
 
 def main(seasons):
-    client = EspnClient(*load_credentials())
     for season in seasons:
+        client = EspnClient(*load_credentials(season))
         for name, views in VIEWS.items():
             save_raw(season, name, client.get(season, views))
         print(f"fetched {season}")

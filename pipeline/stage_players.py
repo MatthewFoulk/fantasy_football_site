@@ -1,0 +1,205 @@
+"""Turn raw player-level ESPN data into clean CSVs in data/espn/ (committed).
+
+Writes:
+  player_weeks.csv       every rostered player, every week: slot, points, projection
+  draft_picks.csv        every draft pick, every season
+  transactions.csv       adds, drops, waiver claims (with bids), accepted trades
+  free_agent_weeks.csv   top unrostered players each week (current season only)
+  activity.csv           timestamped moves incl. lineup changes (current season only)
+  team_name_changes.csv  team name / abbreviation changes (current season only)
+  player_cards.csv       ESPN ownership %, rankings, injury status (latest snapshot)
+
+Kept out on purpose: chat, ESPN usernames/account IDs, owner-assignment events,
+trade proposals and declines, and ESPN's written player outlooks (ESPN's content).
+
+Usage:  python pipeline/stage_players.py
+"""
+
+from datetime import datetime, timezone
+
+import pandas as pd
+from espn_api.football.constant import POSITION_MAP, PRO_TEAM_MAP
+
+from config import ESPN_DIR, RAW_ESPN, all_seasons, current_season
+from espn_client import load_raw_gz
+
+# ESPN's defaultPositionId (a player's position) is not the same code as a lineup slot
+PLAYER_POSITION = {1: "QB", 2: "RB", 3: "WR", 4: "TE", 5: "K", 16: "D/ST"}
+BENCH_SLOTS = {"BE", "IR"}
+ACTIVITY_LABELS = {
+    178: "free agent added", 179: "dropped", 180: "waiver claim", 181: "dropped",
+    239: "dropped", 244: "traded", 188: "lineup move",
+}
+NAME_CHANGE_LABELS = {164: "team name", 162: "abbreviation"}
+
+
+def to_iso(ms):
+    return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).isoformat() if ms else None
+
+
+def points(player, source):
+    """source 0 = actual points, 1 = ESPN projection, for the week stored with the player."""
+    for s in player.get("stats", []):
+        if s.get("statSourceId") == source:
+            return round(s.get("appliedTotal", 0), 2)
+    return None
+
+
+def weeks_saved(season, kind):
+    folder = RAW_ESPN / str(season) / kind
+    return sorted(int(p.name[4:6]) for p in folder.glob("week*.json.gz")) if folder.exists() else []
+
+
+def player_row(season, week, team, entry, slot, is_starter, actual, source):
+    p = entry["player"]
+    return {
+        "season": season, "week": week, "team_id": int(team),
+        "player_id": entry["playerId"], "player_name": p.get("fullName"),
+        "position": PLAYER_POSITION.get(p.get("defaultPositionId")),
+        "nfl_team": PRO_TEAM_MAP.get(p.get("proTeamId")),
+        "lineup_slot": slot, "is_starter": is_starter,
+        "points": actual, "projected_points": points(p, 1),
+        "acquisition_type": entry.get("acquisitionType"), "source": source,
+    }
+
+
+def player_weeks(season):
+    """Every rostered player, every week.
+
+    2018+: the weekly roster has each player's slot and points.
+    Before 2018: the roster snapshot's slots are unreliable and carry no points. The
+    starting lineup that actually played (with points) is stored on the matchup, but
+    its slot codes are meaningless, so starters get a blank slot; everyone else on the
+    roster is listed as bench without points.
+    """
+    rows = []
+    for week in weeks_saved(season, "rosters"):
+        rosters = load_raw_gz(season, f"rosters/week{week:02d}")
+        starters = load_raw_gz(season, f"starters/week{week:02d}")
+        for team, entries in rosters.items():
+            if starters is None:
+                for e in entries:
+                    slot = POSITION_MAP.get(e["lineupSlotId"], e["lineupSlotId"])
+                    rows.append(player_row(season, week, team, e, slot, slot not in BENCH_SLOTS,
+                                           points(e["player"], 0), "roster"))
+                continue
+            lineup = starters.get(team, [])
+            started = {e["playerId"] for e in lineup}
+            rows += [player_row(season, week, team, e, None, True, e.get("appliedStatTotal"), "matchup")
+                     for e in lineup]
+            rows += [player_row(season, week, team, e, "BE", False, None, "roster")
+                     for e in entries if e["playerId"] not in started]
+    return rows
+
+
+def player_names(rows):
+    return {r["player_id"]: r["player_name"] for r in rows}
+
+
+def draft_picks(season, names):
+    raw = load_raw_gz(season, "draft") or {}
+    picks = raw.get("draftDetail", {}).get("picks", [])
+    return [{
+        "season": season, "overall_pick": p.get("overallPickNumber"), "round": p.get("roundId"),
+        "round_pick": p.get("roundPickNumber"), "team_id": p.get("teamId"),
+        "player_id": p.get("playerId"), "player_name": names.get(p.get("playerId")),
+        # ESPN only records autodraft from 2019; earlier seasons show 0 for everyone
+        "autodrafted": bool(p.get("autoDraftTypeId")) if season >= 2019 else None,
+        "keeper": p.get("keeper"), "bid_amount": p.get("bidAmount") or None,
+    } for p in picks]
+
+
+def transactions(season, names):
+    rows = []
+    for week in weeks_saved(season, "transactions"):
+        for t in load_raw_gz(season, f"transactions/week{week:02d}"):
+            items = t.get("items") or [{}]
+            for item in items:
+                rows.append({
+                    "season": season, "week": t.get("scoringPeriodId"), "transaction_id": t.get("id"),
+                    "date": to_iso(t.get("processDate") or t.get("proposedDate")),
+                    "type": t.get("type"), "status": t.get("status"), "team_id": t.get("teamId"),
+                    "bid_amount": t.get("bidAmount"), "item_type": item.get("type"),
+                    "player_id": item.get("playerId"), "player_name": names.get(item.get("playerId")),
+                    "from_team_id": item.get("fromTeamId"), "to_team_id": item.get("toTeamId"),
+                    "details_missing": t.get("type") == "TRADE_ACCEPT" and not t.get("items"),
+                })
+    return rows
+
+
+def free_agent_weeks(season):
+    rows = []
+    for week in weeks_saved(season, "free_agents"):
+        for fa in load_raw_gz(season, f"free_agents/week{week:02d}"):
+            p = fa["player"]
+            rows.append({
+                "season": season, "week": week, "player_id": p.get("id"), "player_name": p.get("fullName"),
+                "position": PLAYER_POSITION.get(p.get("defaultPositionId")), "status": fa.get("status"),
+                "points": points(p, 0), "projected_points": points(p, 1),
+            })
+    return rows
+
+
+def activity(season, names):
+    moves, renames = [], []
+    for topic in load_raw_gz(season, "activity") or []:
+        if topic.get("type") not in ("ACTIVITY_TRANSACTIONS", "ACTIVITY_SETTINGS"):
+            continue  # chat, reminders and status events are not staged
+        for m in topic.get("messages", []):
+            kind, when = m.get("messageTypeId"), to_iso(m.get("date"))
+            if kind in ACTIVITY_LABELS:
+                is_lineup = kind == 188
+                moves.append({
+                    "season": season, "date": when, "event": ACTIVITY_LABELS[kind],
+                    "team_id": m.get("for") if is_lineup else m.get("to"),
+                    "player_id": m.get("targetId"), "player_name": names.get(m.get("targetId")),
+                    "from_slot": POSITION_MAP.get(m.get("from")) if is_lineup else None,
+                    "to_slot": POSITION_MAP.get(m.get("to")) if is_lineup else None,
+                    "bid_amount": m.get("for") if kind == 180 else None,
+                })
+            elif kind in NAME_CHANGE_LABELS:
+                renames.append({"season": season, "date": when, "team_id": m.get("targetId"),
+                                "field": NAME_CHANGE_LABELS[kind],
+                                "old_value": m.get("from"), "new_value": m.get("to")})
+    return moves, renames
+
+
+def player_cards(season):
+    rows = []
+    for c in load_raw_gz(season, "player_cards") or []:
+        p, own = c["player"], c["player"].get("ownership") or {}
+        rows.append({
+            "season": season, "player_id": c.get("id"), "player_name": p.get("fullName"),
+            "position": PLAYER_POSITION.get(p.get("defaultPositionId")),
+            "on_team_id": c.get("onTeamId"), "injury_status": p.get("injuryStatus"),
+            "percent_owned": round(own.get("percentOwned", 0), 1),
+            "percent_started": round(own.get("percentStarted", 0), 1),
+            "average_draft_position": round(own.get("averageDraftPosition", 0), 1),
+            "auction_value": c.get("draftAuctionValue"),
+        })
+    return rows
+
+
+def main():
+    out = {k: [] for k in ("player_weeks", "draft_picks", "transactions", "free_agent_weeks",
+                           "activity", "team_name_changes", "player_cards")}
+    for season in all_seasons():
+        weeks = player_weeks(season)
+        names = player_names(weeks)
+        out["player_weeks"] += weeks
+        out["draft_picks"] += draft_picks(season, names)
+        out["transactions"] += transactions(season, names)
+        if season == current_season():
+            out["free_agent_weeks"] += free_agent_weeks(season)
+            names |= {r["player_id"]: r["player_name"] for r in out["free_agent_weeks"]}
+            moves, renames = activity(season, names)
+            out["activity"] += moves
+            out["team_name_changes"] += renames
+            out["player_cards"] += player_cards(season)
+    for name, rows in out.items():
+        pd.DataFrame(rows).to_csv(ESPN_DIR / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
+        print(f"data/espn/{name}.csv: {len(rows):,} rows")
+
+
+if __name__ == "__main__":
+    main()

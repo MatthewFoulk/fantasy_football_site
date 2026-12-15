@@ -69,6 +69,25 @@ WITH checks AS (
     WHERE g.result <> w.result AND NOT g.is_placeholder_game
 
     UNION ALL
+    SELECT 'starters'' points add up to the game score (2018+; 2019 needs that season''s cookies)', 'warning',
+           COUNT(*), ANY_VALUE(g.season || ' wk ' || g.week || ' team ' || g.team_id || ': ' || l.starter_points || ' vs ' || g.points)
+    FROM games g JOIN lineup_totals l USING (season, week, team_id)
+    WHERE g.is_complete AND NOT g.is_placeholder_team AND g.season >= 2018
+      AND ABS(l.starter_points - g.points) > 0.05
+
+    UNION ALL
+    SELECT 'pre-2018 lineups where ESPN no longer has every starter (info)', 'warning', COUNT(*),
+           ANY_VALUE(g.season || ' wk ' || g.week || ' team ' || g.team_id || ': ' || l.starter_points || ' vs ' || g.points)
+    FROM games g JOIN lineup_totals l USING (season, week, team_id)
+    WHERE g.is_complete AND NOT g.is_placeholder_team AND g.season < 2018
+      AND ABS(l.starter_points - g.points) > 0.05
+
+    UNION ALL
+    SELECT 'completed games with no lineup data', 'warning', COUNT(*), ANY_VALUE(g.season || ' wk ' || g.week)
+    FROM games g LEFT JOIN lineup_totals l USING (season, week, team_id)
+    WHERE g.is_complete AND NOT g.is_placeholder_team AND l.team_id IS NULL
+
+    UNION ALL
     SELECT 'spreadsheet season records that differ from ours', 'warning', COUNT(*),
            ANY_VALUE(s.season || ' team ' || s.team_id)
     FROM standings s JOIN sheet_seasons x USING (season, team_id)

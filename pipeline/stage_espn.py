@@ -78,6 +78,7 @@ def stage_team_seasons(season):
             "espn_points_against": round(rec.get("pointsAgainst", 0), 2),
             "acquisitions": t.get("transactionCounter", {}).get("acquisitions"),
             "trades": t.get("transactionCounter", {}).get("trades"),
+            "logo_type": t.get("logoType"),
         })
     return rows
 

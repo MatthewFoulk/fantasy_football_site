@@ -35,7 +35,9 @@ def main() -> int:
 
     tables = con.execute(
         "SELECT table_name, estimated_size FROM duckdb_tables() "
-        "WHERE table_name IN ('owners','team_seasons','games','seasons','standings') "
+        "WHERE table_name IN ('owners','team_seasons','games','seasons','standings',"
+        "'player_weeks','draft_picks','transactions','free_agent_weeks','activity',"
+        "'team_name_changes','player_cards','team_logos','logo_history') "
         "ORDER BY table_name").fetchall()
     print("\nCore tables: " + ", ".join(f"{t} ({n})" for t, n in tables))
     con.close()

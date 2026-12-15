@@ -240,4 +240,17 @@ season,team_id,owner_key,source,note
 2025,23,joe-helfrich,spreadsheet,
 2025,24,thomas-shorrock,spreadsheet,
 2025,25,molly-helfrich,spreadsheet,
-2026,25,paige-foulk,manual,"New owner in 2026 (took over team ID 25 from Molly); confirmed by Matthew 2026-12-15"
+2026,1,jeff-foulk,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,4,john-gagliano,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,8,alex-kuehler,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,9,hank-kuehler,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,11,cade-kuehler,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,14,megan-foulk,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,15,jean-foulk,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,17,ginger-helfrich,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,18,andrew-foulk,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,21,matthew-foulk,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,22,jt-helfrich,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,23,joe-helfrich,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,24,thomas-shorrock,manual,Same owner as 2025; confirmed by Matthew 2026-12-15
+2026,25,paige-foulk,manual,New owner in 2026 (took over team ID 25 from Molly); confirmed by Matthew 2026-12-15
