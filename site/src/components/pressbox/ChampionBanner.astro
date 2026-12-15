@@ -1,0 +1,35 @@
+---
+// Championship week: the champion on a gold-stamped cloth plate, linking to the Fieldhouse.
+import { playoffView } from "../../lib/playoffs";
+import { fmt } from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const f = p.fin[0];
+const champ = p.champion;
+const runner = champ && f.a && f.b ? (f.a.id === champ.id ? f.b : f.a) : null;
+---
+{champ && (
+  <section class="banner" aria-label={`${season} champion`}>
+    <div class="plate">
+      <p class="over">{season} Foulk Family Fantasy Football Champion</p>
+      <p class="name">{champ.name}</p>
+      <p class="team">{champ.team} · No. {champ.seed} seed</p>
+      {runner && <p class="score">Beat {runner.name} {fmt(champ.points)}–{fmt(runner.points)} in the final</p>}
+      <a href="/history/">The {season} season in the Fieldhouse →</a>
+    </div>
+  </section>
+)}
+
+<style>
+  .banner { margin: 1.25rem 0 0; padding: 9px; border-radius: 4px; text-align: center;
+    background: repeating-linear-gradient(0deg, rgb(255 255 255 / .028) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .05) 0 1px, transparent 1px 3px), linear-gradient(180deg, #24452f, #1c3726); }
+  .plate { padding: 1.2rem 1rem 1.1rem; border: 1.5px solid rgb(201 162 39 / .75); outline: 1px solid rgb(201 162 39 / .45); outline-offset: 3px; color: #f3ead7; }
+  .over { margin: 0; font: 600 .75rem var(--font-sans); letter-spacing: .24em; text-transform: uppercase; color: rgb(233 217 166 / .8); }
+  .name { margin: .3rem 0 0; font-family: var(--font-athletic); font-weight: 800; font-size: clamp(3rem, 9vw, 5.5rem); line-height: 1; color: #e2c35b; text-transform: uppercase; letter-spacing: .03em; }
+  .team { margin: .3rem 0 0; font: italic 1.15rem var(--font-serif); }
+  .score { margin: .2rem 0 .7rem; font: 1rem var(--font-sans); color: rgb(243 234 215 / .85); }
+  a { color: #f3ead7; font-family: var(--font-serif); text-decoration: none; border-bottom: 1px solid rgb(226 195 91 / .7); }
+  a:hover { color: #e2c35b; }
+</style>

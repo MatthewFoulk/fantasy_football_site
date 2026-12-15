@@ -6,7 +6,7 @@
     odds: number | null; power: number; form: string[]; streak: string; pa: number; allPlay: string; luck: number; ppg: number; left: string;
   };
   type Series = Record<number, { place: (number | null)[]; points: (number | null)[]; odds: number[] }>;
-  let { rows, series, weeks, cut, week }: { rows: Row[]; series: Series; weeks: number[]; cut: number; week: number } = $props();
+  let { rows, series, weeks, cut, week, final = false }: { rows: Row[]; series: Series; weeks: number[]; cut: number; week: number; final?: boolean } = $props();
 
   const palette = ["var(--stat-gold)", "var(--forest)", "var(--stat-blue)", "var(--stat-orange)"];
   let selected: number[] = $state([rows[0].id]);
@@ -60,7 +60,7 @@
 
 <section class="sb" aria-labelledby="sb-h">
   <div class="tablecol">
-    <div class="head"><h2 id="sb-h">Standings</h2><span class="sub">Through Week {week}</span></div>
+    <div class="head"><h2 id="sb-h">{final ? "Final standings" : "Standings"}</h2><span class="sub">{final ? "Regular season" : `Through Week ${week}`}</span></div>
     <div class="scroll">
       <table>
         <thead>

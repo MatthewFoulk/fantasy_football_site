@@ -9,7 +9,7 @@ const { season, week } = Astro.props;
 const data = getSeason(season);
 const teams = teamMap(data);
 const leagueId = import.meta.env.PUBLIC_ESPN_LEAGUE_ID as string | undefined;
-const label: Record<string, string> = { playoff: "Playoffs", consolation: "Consolation" };
+const label: Record<string, string> = { playoff: "Playoffs" };
 
 const games = data.games.filter((g) => g.week === week);
 const boxUrl = (teamId: number) => leagueId

@@ -54,6 +54,8 @@ seeds = {(int(r["season"]), int(r["team_id"])): int(r["playoff_seed"]) for r in 
 
 games = defaultdict(dict)  # (season, week) -> team -> {opp, points, tier, done}
 for r in read("games.csv"):
+    if r["playoff_tier"] not in ("NONE", "WINNERS_BRACKET"):
+        continue  # consolation games: dropped from every calculation
     s, w, t = int(r["season"]), int(r["week"]), int(r["team_id"])
     games[(s, w)][t] = {"opp": int(r["opponent_id"]) if r["opponent_id"] else None, "points": num(r["points_base"]),
                         "tier": r["playoff_tier"], "done": r["is_complete"] == "True"}
@@ -146,8 +148,12 @@ def build_rows(half_life, seasons):
                     continue
                 rows.append({"season": s, "week": w, "team": t, "opp": g["opp"], "tier": g["tier"], "done": g["done"],
                              "actual": g["points"] if g["done"] else None, "proj": f[0], "form": f[1], "tform": f[2]})
-        # weeks not scheduled yet (later playoff rounds): projections exist, opponents don't
-        for (rs, w, t) in sorted(k for k in rosters if k[0] == s and (s, k[1]) not in games):
+        # playoff teams in playoff weeks with no game of their own (rounds not scheduled yet,
+        # or already knocked out): the roster still gives an expected score for the bracket odds.
+        # Non-playoff teams get none, since consolation games are left out.
+        reg = int(settings[s]["regular_season_weeks"])
+        for (rs, w, t) in sorted(k for k in rosters if k[0] == s and k[1] > reg and seeds.get((s, k[2]), 99) <= 8
+                                 and k[2] not in games.get((s, k[1]), {})):
             f = features(s, w, t, half_life, thist)
             if f is not None:
                 rows.append({"season": s, "week": w, "team": t, "opp": None, "tier": "", "done": False,

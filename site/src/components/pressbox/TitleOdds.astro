@@ -1,0 +1,49 @@
+---
+// Title odds by round for every playoff team, as of this week (FFFF model).
+import { playoffView, backtest } from "../../lib/playoffs";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const pct = (x: number) => (x >= 0.995 && x < 1 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`);
+const when = week === p.reg ? "before the quarterfinals" : week === p.reg + 1 ? "before the semifinals" : "before the championship";
+---
+{p.odds.length > 0 && (
+  <div class="to">
+    <h3>Path to the title <span>Odds {when}</span></h3>
+    <table>
+      <thead><tr><th class="num">Seed</th><th>Manager</th><th class="num">Semis</th><th class="num">Final</th><th>Champion</th></tr></thead>
+      <tbody>
+        {p.odds.map((o) => (
+          <tr class:list={{ out: o.title === 0 }}>
+            <td class="num seed">{o.seed}</td>
+            <td><strong>{o.name}</strong><small>{o.team}</small></td>
+            <td class="num">{o.semis === 0 ? "Out" : pct(o.semis)}</td>
+            <td class="num">{o.final === 0 ? "Out" : pct(o.final)}</td>
+            <td class="ch"><span class="bar"><span style={`width:${o.title * 100 / Math.max(...p.odds.map((x) => x.title))}%`}></span></span><b>{o.title === 0 ? "Out" : pct(o.title)}</b></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">Chance of reaching each round. One-week playoff games are close to coin flips, so even the favorite rarely tops 30%. {backtest.accuracy != null && <>In back-tests on every finished season since 2018 the model picked {Math.round(backtest.accuracy * 100)}% of game winners overall, but playoff games have been harder to call.</>}</p>
+  </div>
+)}
+
+<style>
+  .to { font-family: var(--font-sans); }
+  h3 { font: 700 1.2rem var(--font-sans); margin: 0 0 .6rem; display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+  h3 span { font: italic 400 1rem var(--font-serif); color: var(--text-muted); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  thead th { background: var(--forest); color: #f3ead7; font: 600 .72rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; padding: .5rem; text-align: left; border: 0; }
+  td { padding: .4rem .5rem; border-bottom: 1px solid #e3ddcf; }
+  .num { text-align: right; }
+  .seed { color: var(--stat-gold); font-weight: 700; width: 2.5rem; }
+  td small { display: block; color: var(--text-muted); font-size: .75rem; }
+  tr.out td { color: var(--text-muted); }
+  tr.out strong { font-weight: 400; }
+  .ch { display: flex; align-items: center; gap: .6rem; }
+  .bar { flex: 1; height: 10px; background: #ece7da; min-width: 4rem; }
+  .bar span { display: block; height: 100%; background: var(--stat-gold); }
+  .ch b { width: 3rem; text-align: right; }
+  .note { font-size: .78rem; color: var(--text-muted); line-height: 1.45; margin: .6rem 0 0; }
+</style>

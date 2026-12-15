@@ -114,3 +114,20 @@ saves them; once ESPN starts a new season, earlier ones are gone.
 See `reports/espn_data_availability.md`. In short: scores, playoffs, drafts and
 settings for every season since 2009; lineups 2009–2018 and 2020+; projections
 and transactions 2018 and 2020+; 2019 has scores and playoffs only.
+
+## To fix later: playoff format history
+
+The league's playoff rules changed over the years, and the site doesn't show that yet.
+
+- **Divisions.** For some early seasons the league had two divisions, kids and
+  adults, with four playoff spots each. The end year still needs to be looked up.
+  This probably explains the seeds that don't match their brackets before 2018
+  (a "9" or "10" seed in the 2010 and 2012 quarterfinals).
+- **Points wildcard.** In at least one more recent season, the 8th playoff spot
+  went to the highest points-for team that hadn't otherwise qualified.
+  The year still needs to be found.
+
+When fixed: record each season's format (divisions, wildcard rule) in the data,
+show divisions in the Scorebook standings, and mark why each team made the
+playoffs (division spot, record, points wildcard). Until then, brackets are built
+from the games actually played, so they're right even where ESPN's seeds look odd.

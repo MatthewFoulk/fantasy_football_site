@@ -8,7 +8,10 @@ interface Props { season: number; week: number; issueHref?: string }
 const { season, week, issueHref } = Astro.props;
 const done = weeksBySeason();
 const meta = seasons.find((s) => s.season === season)!;
-const all = Array.from({ length: meta.regular_season_weeks }, (_, i) => i + 1);
+const all = Array.from({ length: meta.final_week }, (_, i) => i + 1);
+const reg = meta.regular_season_weeks;
+const short = (w: number) => (w <= reg ? String(w) : ["QF", "SF", "Final"][w - reg - 1] ?? String(w));
+const long = (w: number) => (w <= reg ? `Week ${w}` : ["Quarterfinals", "Semifinals", "Championship"][w - reg - 1]);
 const url = (s: number, w: number) => `/season/${s}/week-${w}/`;
 const years = seasons.map((s) => s.season);
 const myDone = done[season];
@@ -18,8 +21,8 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
 <header class="cover">
   <div class="plate">
     <p class="over">Foulk Family Fantasy Football · Official Records · Est. 2009</p>
-    <h1>The Scorebook<span class="visually-hidden">: Week {week}, {season}</span></h1>
-    <p class="when" aria-hidden="true"><span>Week</span> <b>{week}</b> <span class="dot">·</span> <b>{season}</b></p>
+    <h1>The Scorebook<span class="visually-hidden">: {long(week)}, {season}</span></h1>
+    <p class="when" aria-hidden="true">{week <= reg ? <><span>Week</span> <b>{week}</b></> : <b>{long(week)}</b>} <span class="dot">·</span> <b>{season}</b></p>
     {issueHref && <a class="issue" href={issueHref}>Read the newsletter <span aria-hidden="true">↗</span></a>}
   </div>
 </header>
@@ -33,9 +36,9 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
     <li>{prev ? <a class="chev" href={prev} aria-label="Previous week">‹</a> : <span class="chev off">‹</span>}</li>
     {all.map((w) => (
       <li>
-        {w === week ? <span class="wk cur" aria-current="page">{w}</span>
-          : myDone.includes(w) ? <a class="wk" href={url(season, w)} aria-label={`Week ${w}`}>{w}</a>
-          : <span class="wk off" title="Not played yet">{w}</span>}
+        {w === week ? <span class:list={["wk", "cur", { po: w > reg }]} aria-current="page">{short(w)}</span>
+          : myDone.includes(w) ? <a class:list={["wk", { po: w > reg }]} href={url(season, w)} aria-label={long(w)}>{short(w)}</a>
+          : <span class:list={["wk", "off", { po: w > reg }]} title="Not played yet">{short(w)}</span>}
       </li>
     ))}
     <li>{next ? <a class="chev" href={next} aria-label="Next week">›</a> : <span class="chev off">›</span>}</li>
@@ -80,6 +83,7 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
   .wk.cur { background: var(--forest); color: var(--gold-light); font-weight: 600; }
   .wk.off, .chev.off { color: #b7b1a3; }
   .chev { font-size: 1.6rem; }
+  .wk.po { font-family: var(--font-sans); font-size: .82rem; font-weight: 600; letter-spacing: .06em; padding: 0 .45rem; }
   @media (max-width: 700px) {
     .plate { grid-template-columns: 1fr; grid-template-areas: "over" "title" "when" "link"; padding: .8rem 1rem; }
     .when, .issue { text-align: left; justify-self: start; margin-top: .4rem; }

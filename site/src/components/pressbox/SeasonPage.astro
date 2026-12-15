@@ -1,7 +1,9 @@
 ---
 // The Scorebook: the statistical snapshot of one week, as it stood that week.
-// Notebook header + week picker, the week's highlights, every score that week,
-// standings with season progression, and the season's leaders so far.
+// Regular weeks: header + week picker, the week's highlights, every score that week,
+// standings with season progression, and the season's leaders so far. The last
+// regular week adds the playoff picture; playoff rounds show only round results,
+// the bracket and title odds (consolation games appear nowhere on the site).
 import { seasonView, scorebookData } from "../../lib/season";
 import ScorebookHeader from "./ScorebookHeader.astro";
 import WeekHighlights from "./WeekHighlights.astro";
@@ -9,6 +11,11 @@ import WeeklyScoring from "./WeeklyScoring.svelte";
 import StandingsBoard from "./StandingsBoard.svelte";
 import SeasonLeaders from "./SeasonLeaders.astro";
 import { weeksBySeason } from "../../lib/season";
+import { phaseOf } from "../../lib/playoffs";
+import PlayoffBracket from "./PlayoffBracket.astro";
+import TitleOdds from "./TitleOdds.astro";
+import RoundResults from "./RoundResults.astro";
+import ChampionBanner from "./ChampionBanner.astro";
 
 interface Props { season: number; week: number; issue?: { href: string; headline: string } }
 const { season, week, issue } = Astro.props;
@@ -34,20 +41,40 @@ const rows = v.rows.map((r) => {
 });
 
 const done = weeksBySeason()[season];
+const phase = phaseOf(season, week);
+// Playoff rounds show only the playoffs: results, bracket and title odds.
+const inSeason = phase === "regular" || phase === "preview";
 const prevWeek = done.includes(week - 1) ? week - 1 : null;
+const label = (w: number) => (w <= v.meta.regular_season_weeks ? `Week ${w}` : ["Quarterfinals", "Semifinals", "Championship"][w - v.meta.regular_season_weeks - 1] ?? `Week ${w}`);
 ---
 <ScorebookHeader season={season} week={week} issueHref={issue?.href} />
-<WeekHighlights season={season} week={week} />
-<WeeklyScoring client:visible dots={d.dots} domain={d.domain} avg={d.avg} matchups={d.matchups} />
-<StandingsBoard client:visible rows={rows} series={d.series} weeks={d.weeks} cut={v.playoffSpots} week={week} />
-<SeasonLeaders season={season} week={week} />
-
+{phase === "champion" && <ChampionBanner season={season} week={week} />}
+{inSeason && <WeekHighlights season={season} week={week} />}
+{inSeason && <WeeklyScoring client:visible dots={d.dots} domain={d.domain} avg={d.avg} matchups={d.matchups} />}
+{!inSeason && <RoundResults season={season} week={week} />}
+{phase !== "regular" && (
+  <section class="po" aria-labelledby="po-h">
+    <h2 id="po-h" class="sec">{phase === "preview" ? "The playoff picture" : phase === "champion" ? "The bracket" : "The bracket so far"}</h2>
+    <div class:list={["po-grid", { solo: phase === "champion" }]}>
+      <PlayoffBracket season={season} week={week} />
+      {phase !== "champion" && <TitleOdds season={season} week={week} />}
+    </div>
+  </section>
+)}
+{inSeason && (
+  <StandingsBoard client:visible rows={rows} series={d.series} weeks={d.weeks} cut={v.playoffSpots} week={week} final={phase === "preview"} />
+)}
+{inSeason && <SeasonLeaders season={season} week={week} />}
 <nav class="foot" aria-label="Page">
-  {prevWeek ? <a href={`/season/${season}/week-${prevWeek}/`}>← Week {prevWeek}</a> : <span></span>}
+  {prevWeek ? <a href={`/season/${season}/week-${prevWeek}/`}>← {label(prevWeek)}</a> : <span></span>}
   <a href="#top">Back to top ↑</a>
 </nav>
 
 <style>
   .foot { display: flex; justify-content: space-between; border-top: 1.5px solid var(--forest); margin-top: 1rem; padding-top: 1rem; font-family: var(--font-serif); font-size: 1.1rem; }
   .foot a { color: var(--text); text-underline-offset: 4px; }
+  .po { padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
+  .sec { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.025em; color: var(--forest); margin: 0 0 1rem; }
+  .po-grid { display: grid; gap: 2rem; }
+  .po-grid > :global(.to) { max-width: 48rem; }
 </style>

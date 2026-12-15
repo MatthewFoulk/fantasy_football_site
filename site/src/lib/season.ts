@@ -10,8 +10,15 @@ export type Row = StandingRow & {
 };
 
 /** Regular-season weeks that have standings, per season (for the timeline). */
+/** Weeks with a page, per season: regular weeks with standings, then playoff weeks once every game in them is final. */
 export function weeksBySeason() {
-  return Object.fromEntries(seasons.map(({ season }) => [season, Object.keys(getSeason(season).standings).map(Number).sort((a, b) => a - b)]));
+  return Object.fromEntries(seasons.map(({ season }) => {
+    const d = getSeason(season);
+    const reg = Object.keys(d.standings).map(Number);
+    const post = [...new Set(d.games.filter((g) => g.game_type !== "regular").map((g) => g.week))]
+      .filter((w) => d.games.filter((g) => g.week === w).every((g) => g.is_complete));
+    return [season, [...new Set([...reg, ...post])].sort((a, b) => a - b)];
+  }));
 }
 
 const oddsCache = new Map<string, Map<number, number>>();
@@ -39,6 +46,7 @@ function buildView(season: number, week: number) {
   const short = (id: number) => shortName(teams.get(id)?.owner_key);
 
   const regWeeks = meta.regular_season_weeks;
+  const regWeek = Math.min(week, regWeeks);  // standings and odds stop at the end of the regular season
   const done = data.games.filter((g) => g.is_complete && g.week <= week);
   const regular = done.filter((g) => g.game_type === "regular");
 
@@ -60,8 +68,8 @@ function buildView(season: number, week: number) {
     }
   }
 
-  const table = (data.standings[String(week)] ?? []).filter((r) => real(r.team_id));
-  const prev = (data.standings[String(week - 1)] ?? []).filter((r) => real(r.team_id));
+  const table = (data.standings[String(regWeek)] ?? []).filter((r) => real(r.team_id));
+  const prev = (week <= regWeeks ? data.standings[String(week - 1)] ?? [] : []).filter((r) => real(r.team_id));
   const prevPlace = new Map(prev.map((r, i) => [r.team_id, i + 1]));
 
   const rows: Row[] = table.map((r, i) => {
@@ -92,13 +100,13 @@ function buildView(season: number, week: number) {
   const rankPower = (rs: { team_id: number; allPlayW: number; allPlayL: number; ppg: number }[]) =>
     [...rs].sort((a, b) => apPct(b) - apPct(a) || b.ppg - a.ppg).map((r) => r.team_id);
   const power = rankPower(rows);
-  const prevPower = week > 1 ? rankPower(seasonView(season, week - 1).rows) : [];
+  const prevPower = week > 1 && week <= regWeeks ? rankPower(seasonView(season, week - 1).rows) : [];
 
   // ---- playoff odds (proxy model) + ESPN where saved ----
   const regularLeft = week < regWeeks;
-  const oddsNow = proxyOdds(season, week);
+  const oddsNow = proxyOdds(season, regWeek);
   const trend = new Map<number, number[]>(rows.map((r) => [r.team_id, []]));
-  for (let w = 1; w <= week; w++) {
+  for (let w = 1; w <= regWeek; w++) {
     const o = proxyOdds(season, w);
     for (const r of rows) trend.get(r.team_id)!.push(o.get(r.team_id) ?? 0);
   }
@@ -125,7 +133,7 @@ function buildView(season: number, week: number) {
     }
   }
   const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
-  const weekly = Array.from({ length: week }, (_, k) => k + 1).map((w) => {
+  const weekly = Array.from({ length: regWeek }, (_, k) => k + 1).map((w) => {
     const wk = regScores.filter((s) => s.week === w);
     const hi = wk.reduce((a, b) => (b.points > a.points ? b : a));
     const lo = wk.reduce((a, b) => (b.points < a.points ? b : a));
@@ -164,7 +172,7 @@ function buildView(season: number, week: number) {
   return {
     season, week, meta, data, teams, name, owner, short, rows, regScores, power, prevPower, regularLeft,
     oddsNow, trend, espn, sos, weekly, highlights,
-    playoffSpots: meta.playoff_team_count, weeksLeft: regWeeks - week,
+    playoffSpots: meta.playoff_team_count, weeksLeft: Math.max(0, regWeeks - week), regWeek, allScores: sides(done),
   };
 }
 export type SeasonView = ReturnType<typeof seasonView>;
@@ -238,7 +246,7 @@ export function scorebookData(season: number, week: number) {
   const v = seasonView(season, week);
   const { rows, short, name } = v;
   const ids = rows.map((r) => r.team_id);
-  const wk = v.regScores.filter((s) => s.week === week);
+  const wk = v.allScores.filter((s) => s.week === week);
   const all = v.regScores.map((s) => s.points);
   const sorted = [...wk].map((s) => s.points).sort((a, b) => a - b);
   const median = sorted.length ? (sorted[(sorted.length - 1) >> 1] + sorted[sorted.length >> 1]) / 2 : 0;
@@ -251,7 +259,7 @@ export function scorebookData(season: number, week: number) {
   const matchups = v.data.games.filter((g) => g.week === week && g.is_complete && ids.includes(g.team_id))
     .map((g) => ({ a: short(g.team_id), ap: g.points, b: g.opponent_id != null && ids.includes(g.opponent_id) ? short(g.opponent_id) : "Bye", bp: g.opponent_points }));
 
-  const weeks = Array.from({ length: week }, (_, i) => i + 1);
+  const weeks = Array.from({ length: v.regWeek }, (_, i) => i + 1);
   const placeBy = weeks.map((w) => new Map((v.data.standings[String(w)] ?? []).filter((r) => ids.includes(r.team_id)).map((r, i) => [r.team_id, i + 1])));
   const series = Object.fromEntries(ids.map((id) => [id, {
     place: placeBy.map((m) => m.get(id) ?? null),

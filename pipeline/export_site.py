@@ -45,7 +45,8 @@ def export_season(con, season):
     games = rows(con, """
         SELECT week, matchup_id, team_id, opponent_id, points, opponent_points, result,
                game_type, is_complete
-        FROM games WHERE season = ? AND is_home ORDER BY week, matchup_id""", [season])
+        FROM games WHERE season = ? AND is_home AND game_type <> 'consolation'
+        ORDER BY week, matchup_id""", [season])
     # Regular-season standings after each completed week (placeholder team left out,
     # but games against it still count, as decided for 2024).
     standings = rows(con, """
@@ -98,9 +99,11 @@ def main():
     write("owners.json", {r["owner_key"]: r["display_name"] for r in rows(con, "SELECT * FROM owners")})
 
     # Compact: [season, week, team_id, owner_key, points, game_type]
+    # Consolation games are left out of everything the site shows or counts.
     scores = con.execute("""
         SELECT season, week, team_id, owner_key, points, game_type FROM games
-        WHERE is_complete AND NOT is_placeholder_team ORDER BY season, week, team_id""").fetchall()
+        WHERE is_complete AND NOT is_placeholder_team AND game_type <> 'consolation'
+        ORDER BY season, week, team_id""").fetchall()
     write("scores.json", {"columns": ["season", "week", "team_id", "owner_key", "points", "game_type"],
                           "rows": [list(r) for r in scores]})
 
