@@ -1,0 +1,65 @@
+---
+// Four tiles for the week: top score, low score, biggest blowout, closest game.
+// A yellow highlighter calls out only the season's best (or worst) and top-5 all-time marks.
+import { weekHighlights, seasonView } from "../../lib/season";
+import { fmt, ordinal } from "../../lib/data";
+import Icon from "./Icon.astro";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const v = seasonView(season, week);
+const hs = weekHighlights(season, week).slice(0, 4);
+const look = [
+  { icon: "football", color: "var(--stat-gold)", best: "Season high" },
+  { icon: "down", color: "var(--stat-red)", best: "Season low" },
+  { icon: "goalpost", color: "var(--stat-orange)", best: "Biggest of the season" },
+  { icon: "stopwatch", color: "var(--stat-blue)", best: "Closest of the season" },
+] as const;
+const words: Record<string, string> = { highest: "highest", lowest: "lowest", biggest: "largest", closest: "closest" };
+---
+<section class="hl" aria-labelledby="hl-h">
+  <h2 id="hl-h" class="sec">Weekly highlights</h2>
+  <div class="tiles">
+    {hs.map((h, i) => {
+      const L = look[i];
+      const seasonBest = week > 1 && h.seasonRank === 1;
+      return (
+        <article class="tile" style={`--c:${L.color}`}>
+          <h3><Icon name={L.icon} /> <span>{h.title}</span></h3>
+          <div class="num">{fmt(h.value)}</div>
+          <p class="who">{v.short(h.team)}{h.vs != null && <> over {v.short(h.vs)}</>}</p>
+          <p class="ctx">
+            {seasonBest ? <mark>{L.best}</mark> : week > 1 ? <em>{ordinal(h.seasonRank)} {words[h.word]} this season</em> : <em>First week of the season</em>}
+          </p>
+          <p class="ctx all">{h.allTimeRank === 1 ? <mark>All-time record</mark> : h.allTimeRank <= 5 ? <mark>{ordinal(h.allTimeRank)} {words[h.word]} all-time</mark> : `${ordinal(h.allTimeRank)} ${words[h.word]} all-time`}</p>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .hl { padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
+  .sec { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.025em; color: var(--forest); margin: 0 0 1rem; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile { text-align: center; padding: .25rem 1rem; }
+  .tile + .tile { border-left: 1px solid var(--rule); }
+  h3 { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 0 0 .35rem; font: 600 .9rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text); }
+  h3 :global(.icon) { color: var(--c); flex: none; }
+  .num { font-family: var(--font-athletic); font-weight: 800; font-size: clamp(3rem, 6vw, 4.4rem); line-height: 1; color: var(--c); letter-spacing: .01em; font-variant-numeric: lining-nums; }
+  .who { margin: .35rem 0 .45rem; font: 700 .95rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; }
+  .ctx { margin: 0; font-family: var(--font-serif); font-size: 1.02rem; }
+  .ctx.all { font-family: var(--font-sans); font-size: .8rem; color: var(--text-muted); margin-top: .25rem; }
+  mark { background: linear-gradient(transparent 12%, var(--highlighter) 12%, var(--highlighter) 88%, transparent 88%); color: var(--text);
+    padding: 0 .35rem; font: 700 .78rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; }
+  .ctx.all mark { font-size: .72rem; }
+  @media (max-width: 800px) {
+    .tiles { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .tile:nth-child(3) { border-left: 0; }
+    .tile { padding: .25rem .5rem; }
+    h3 { font-size: .72rem; gap: .35rem; letter-spacing: .08em; }
+    h3 :global(.icon) { width: 22px; height: 22px; }
+    .who { font-size: .82rem; letter-spacing: .1em; }
+    .ctx { font-size: .92rem; }
+  }
+</style>

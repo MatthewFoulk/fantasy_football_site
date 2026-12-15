@@ -1,0 +1,82 @@
+---
+// Top five of the season so far in three categories. Entries from the week on
+// screen get the yellow highlighter; each entry links to its week.
+import { seasonView } from "../../lib/season";
+import { fmt } from "../../lib/data";
+import Icon from "./Icon.astro";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const v = seasonView(season, week);
+const boards = [
+  { h: v.highlights[0], title: "Highest scores", icon: "football", color: "var(--stat-gold)" },
+  { h: v.highlights[1], title: "Lowest scores", icon: "down", color: "var(--stat-red)" },
+  { h: v.highlights[2], title: "Biggest blowouts", icon: "goalpost", color: "var(--stat-orange)" },
+] as const;
+const href = (w: number) => `/season/${season}/week-${w}/`;
+---
+<section class="ld" aria-labelledby="ld-h">
+  <h2 id="ld-h">{season} season leaders</h2>
+  <div class="boards">
+    {boards.map((b) => {
+      const [first, ...rest] = b.h.items;
+      return (
+        <article style={`--c:${b.color}`}>
+          <h3><Icon name={b.icon} /> {b.title}</h3>
+          <a class="first" href={href(first.week)}>
+            <span class="num">{fmt(first.value)}</span>
+            <span class="who">{v.short(first.team)}{first.vs != null && <> over {v.short(first.vs)}</>}</span>
+            <span class="wk">W{first.week}</span>
+            <mark class:list={{ hide: first.week !== week }}>This week</mark>
+          </a>
+          <ol start="2">
+            {rest.map((it, i) => (
+              <li class:list={{ now: it.week === week }}>
+                <a href={href(it.week)}>
+                  <span class="rk">{i + 2}</span>
+                  <span class="nm">{v.short(it.team)}</span>
+                  <span class="w">W{it.week}</span>
+                  <span class="val">{fmt(it.value)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .ld { padding: 1.5rem 0 1rem; }
+  h2 { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 60; font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.03em; color: var(--forest); margin: 0 0 1.25rem; }
+  .boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  article { padding: 0 1.5rem; }
+  article:first-child { padding-left: 0; }
+  article:last-child { padding-right: 0; }
+  article + article { border-left: 1px solid var(--rule); }
+  h3 { display: flex; align-items: center; gap: .7rem; margin: 0 0 .6rem; font: 600 1rem var(--font-serif); letter-spacing: .08em; text-transform: uppercase; }
+  h3 :global(.icon) { color: var(--c); }
+  .first { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--text); padding: .25rem 0 1rem; }
+  .first:hover .num { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .num { font-family: var(--font-athletic); font-weight: 800; font-size: clamp(3.4rem, 6vw, 4.8rem); line-height: 1; color: var(--c); font-variant-numeric: lining-nums; }
+  .who { font: 700 1.05rem var(--font-serif); letter-spacing: .16em; text-transform: uppercase; margin-top: .4rem; }
+  .wk { font-family: var(--font-serif); font-size: 1rem; letter-spacing: .08em; }
+  mark { margin-top: .3rem; background: linear-gradient(transparent 10%, var(--highlighter) 10%, var(--highlighter) 90%, transparent 90%); padding: 0 .45rem;
+    font: 700 .75rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+  mark.hide { visibility: hidden; }
+  ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  li { border-bottom: 1px solid var(--rule); }
+  li a { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 3rem auto; align-items: baseline; padding: .35rem .25rem; text-decoration: none; color: var(--text); font-family: var(--font-serif); font-size: 1.1rem; }
+  li a:hover { background: #f3eee2; }
+  li.now a { background: linear-gradient(90deg, rgb(243 211 91 / .55), rgb(243 211 91 / .25)); }
+  .rk { color: var(--stat-gold); font-weight: 700; }
+  .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .w { font-size: .92rem; }
+  .val { font-family: var(--font-athletic); font-weight: 800; font-size: 1.45rem; text-align: right; }
+  @media (max-width: 900px) {
+    .boards { grid-template-columns: 1fr; gap: 1.5rem; }
+    article, article:first-child, article:last-child { padding: 0; }
+    article + article { border-left: 0; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  }
+</style>

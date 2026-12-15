@@ -10,7 +10,7 @@ const { title, section, description = "Foulk Family Fantasy Football (FFFF), est
 
 const rooms = [
   { id: "times", href: "/", name: "Newsletter", sub: "The Foulk Times" },
-  { id: "pressbox", href: "/season/", name: "The Press Box", sub: "This season" },
+  { id: "pressbox", href: "/season/", name: "Scorebook", sub: "Every week since 2009" },
   { id: "fieldhouse", href: "/history/", name: "The Fieldhouse", sub: "History" },
   { id: "filmroom", href: "/analysis/", name: "The Film Room", sub: "Analysis" },
 ];
@@ -24,7 +24,7 @@ const rooms = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title} · Foulk Family Fantasy Football</title>
   </head>
-  <body data-section={section}>
+  <body data-section={section} id="top">
     <nav class="site-nav" aria-label="Main">
       <div class="inner">
         <a class="brand" href="/" aria-label="Foulk Family Fantasy Football, home">FFFF</a>

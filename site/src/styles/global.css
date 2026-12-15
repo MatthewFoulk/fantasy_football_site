@@ -11,6 +11,8 @@
 @import "@fontsource-variable/inter/index.css";
 @import "@fontsource/cabin-sketch/400.css";
 @import "@fontsource/cabin-sketch/700.css";
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/caveat";
 
 :root {
   /* palette */
@@ -32,6 +34,16 @@
   --font-scoreboard: "VT323", "Courier New", monospace;
   --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-chalk: "Cabin Sketch", "Comic Sans MS", cursive;
+  --font-athletic: "Big Shoulders Display Variable", "Oswald", "Arial Narrow", sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Print", cursive;
+
+  /* stat accents (same vintage tone; all at least 3.9:1 on ivory) */
+  --stat-gold: #9a7714;
+  --stat-red: #9e1b1b;
+  --stat-orange: #b4541c;
+  --stat-blue: #2c4f6e;
+  --win: #3d7a4c;
+  --highlighter: #f3d35b;
 
   /* section defaults (overridden per room) */
   --surface: var(--parchment);
@@ -56,14 +68,15 @@
   --rule: #1f3d2b;
   --accent: var(--red);
 }
-[data-section="times"] body, body[data-section="times"] { background-image: none; }
+[data-section="times"] body, body[data-section="times"],
+body[data-section="pressbox"] { background-image: none; }
 
 [data-section="pressbox"] {
-  --surface: #f4f2ec;
-  --surface-2: #e7e3d8;
-  --text: #1c1f1d;
-  --text-muted: #5a605c;
-  --rule: #c9c4b6;
+  --surface: #fbf8f1;
+  --surface-2: #f1ebdd;
+  --text: #1a1a17;
+  --text-muted: #5f5b52;
+  --rule: #d6d0c2;
   --accent: var(--forest);
 }
 

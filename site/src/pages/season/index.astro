@@ -1,0 +1,14 @@
+---
+// The latest week of the current season. Older weeks live at /season/<year>/week-<n>/.
+import Base from "../../layouts/Base.astro";
+import SeasonPage from "../../components/pressbox/SeasonPage.astro";
+import { weeksBySeason } from "../../lib/season";
+import { currentSeason } from "../../lib/data";
+import { issueFor } from "../../lib/quoted";
+
+const week = weeksBySeason()[currentSeason].at(-1)!;
+const issue = await issueFor(currentSeason, week);
+---
+<Base title="Scorebook" section="pressbox">
+  <SeasonPage season={currentSeason} week={week} issue={issue} />
+</Base>

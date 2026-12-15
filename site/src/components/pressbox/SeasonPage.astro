@@ -1,0 +1,53 @@
+---
+// The Scorebook: the statistical snapshot of one week, as it stood that week.
+// Notebook header + week picker, the week's highlights, every score that week,
+// standings with season progression, and the season's leaders so far.
+import { seasonView, scorebookData } from "../../lib/season";
+import ScorebookHeader from "./ScorebookHeader.astro";
+import WeekHighlights from "./WeekHighlights.astro";
+import WeeklyScoring from "./WeeklyScoring.svelte";
+import StandingsBoard from "./StandingsBoard.svelte";
+import SeasonLeaders from "./SeasonLeaders.astro";
+import { weeksBySeason } from "../../lib/season";
+
+interface Props { season: number; week: number; issue?: { href: string; headline: string } }
+const { season, week, issue } = Astro.props;
+const v = seasonView(season, week);
+const d = scorebookData(season, week);
+const power = new Map(v.power.map((id, i) => [id, i + 1]));
+const rowBy = new Map(v.rows.map((r) => [r.team_id, r]));
+
+const rows = v.rows.map((r) => {
+  const form = d.weeks.slice(-5).map((w) => {
+    const s = v.regScores.find((x) => x.team_id === r.team_id && x.week === w);
+    return !s || s.opp_points == null ? "" : s.points > s.opp_points ? "W" : s.points < s.opp_points ? "L" : "T";
+  }).filter(Boolean);
+  const sos = v.sos.get(r.team_id)!;
+  return {
+    id: r.team_id, owner: v.short(r.team_id), team: v.name(r.team_id), place: r.place, move: r.move,
+    record: `${r.wins}–${r.losses}${r.ties ? `–${r.ties}` : ""}`, pf: r.points_for,
+    odds: v.weeksLeft > 0 ? Math.round((v.oddsNow.get(r.team_id) ?? 0) * 1000) / 10 : null,
+    power: power.get(r.team_id)!, form, streak: r.streak, pa: r.points_against,
+    allPlay: `${r.allPlayW}–${r.allPlayL}`, luck: r.luck, ppg: r.ppg,
+    left: v.weeksLeft > 0 ? sos.opps.map((o) => `${v.short(o)} (${rowBy.get(o)!.ppg.toFixed(1)} ppg)`).join(", ") : "",
+  };
+});
+
+const done = weeksBySeason()[season];
+const prevWeek = done.includes(week - 1) ? week - 1 : null;
+---
+<ScorebookHeader season={season} week={week} issueHref={issue?.href} />
+<WeekHighlights season={season} week={week} />
+<WeeklyScoring client:visible dots={d.dots} domain={d.domain} avg={d.avg} matchups={d.matchups} />
+<StandingsBoard client:visible rows={rows} series={d.series} weeks={d.weeks} cut={v.playoffSpots} week={week} />
+<SeasonLeaders season={season} week={week} />
+
+<nav class="foot" aria-label="Page">
+  {prevWeek ? <a href={`/season/${season}/week-${prevWeek}/`}>← Week {prevWeek}</a> : <span></span>}
+  <a href="#top">Back to top ↑</a>
+</nav>
+
+<style>
+  .foot { display: flex; justify-content: space-between; border-top: 1.5px solid var(--forest); margin-top: 1rem; padding-top: 1rem; font-family: var(--font-serif); font-size: 1.1rem; }
+  .foot a { color: var(--text); text-underline-offset: 4px; }
+</style>
