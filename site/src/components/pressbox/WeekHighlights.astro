@@ -18,7 +18,7 @@ const look = [
 const words: Record<string, string> = { highest: "highest", lowest: "lowest", biggest: "largest", closest: "closest" };
 ---
 <section class="hl" aria-labelledby="hl-h">
-  <h2 id="hl-h" class="sec">Weekly highlights</h2>
+  <h2 id="hl-h" class="sec sb-title">Weekly highlights</h2>
   <div class="tiles">
     {hs.map((h, i) => {
       const L = look[i];
@@ -40,7 +40,7 @@ const words: Record<string, string> = { highest: "highest", lowest: "lowest", bi
 
 <style>
   .hl { padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
-  .sec { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.025em; color: var(--forest); margin: 0 0 1rem; }
+  .sec { font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: var(--forest); margin: 0 0 1rem; }
   .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tile { text-align: center; padding: .25rem 1rem; }
   .tile + .tile { border-left: 1px solid var(--rule); }

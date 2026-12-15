@@ -41,7 +41,7 @@ const runner = champ && f.a && f.b ? (f.a.id === champ.id ? f.b : f.a) : null;
       <div class="spacer" aria-hidden="true"></div>
     </div>
 
-    <h3 class="road-h"><span>The road to the title</span></h3>
+    <h3 class="road-h sb-title"><span>The road to the title</span></h3>
     <ol class="road">
       {p.road.map((r) => (
         <li><span class="dot" aria-hidden="true">★</span><b>{r.label}</b><em>{r.detail}</em></li>
@@ -52,7 +52,7 @@ const runner = champ && f.a && f.b ? (f.a.id === champ.id ? f.b : f.a) : null;
   </section>
 
   <section class="how" aria-labelledby="how-h">
-    <h3 id="how-h" class="road-h"><span>How the bracket played out</span></h3>
+    <h3 id="how-h" class="road-h sb-title"><span>How the bracket played out</span></h3>
     <Bracket season={season} week={week} trophy={false} />
   </section>
 )}
@@ -80,7 +80,7 @@ const runner = champ && f.a && f.b ? (f.a.id === champ.id ? f.b : f.a) : null;
   .lbl { margin: .2rem 0 0; display: flex; align-items: center; gap: .6rem; font: 700 .8rem var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--forest); }
   .lbl::before, .lbl::after { content: ""; width: 1.6rem; border-top: 1px solid #c9a227; }
 
-  .road-h { display: flex; align-items: center; gap: 1.25rem; margin: 2.2rem 0 1.2rem; font: italic 800 clamp(1.5rem, 3.2vw, 2.2rem) var(--font-serif); color: var(--forest); letter-spacing: -.02em; }
+  .road-h { display: flex; align-items: center; gap: 1.25rem; margin: 2.2rem 0 1.2rem; font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
   .road-h::before, .road-h::after { content: ""; flex: 1; border-top: 1px solid #c9a227; }
   .road { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
   .road::before { content: ""; position: absolute; top: 1.2rem; left: 12.5%; right: 12.5%; border-top: 2px solid #c9a227; }

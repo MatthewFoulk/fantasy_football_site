@@ -68,11 +68,30 @@
   --rule: #1f3d2b;
   --accent: var(--red);
 }
-[data-section="times"] body, body[data-section="times"],
-body[data-section="pressbox"] { background-image: none; }
+[data-section="times"] body, body[data-section="times"] { background-image: none; }
+
+/* The Scorebook: a scorekeeper's ledger. Ruled lines and a double red margin rule run
+   behind the header and around the page; the content sits on a clean sheet of the same
+   paper (.ledger-sheet), so text never has to line up with a ruled line. */
+body[data-section="pressbox"] {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - var(--max) / 2 - 10px), var(--ledger-margin) calc(50% - var(--max) / 2 - 10px) calc(50% - var(--max) / 2 - 9px),
+      transparent calc(50% - var(--max) / 2 - 9px) calc(50% - var(--max) / 2 - 6px), var(--ledger-margin) calc(50% - var(--max) / 2 - 6px) calc(50% - var(--max) / 2 - 5px), transparent calc(50% - var(--max) / 2 - 5px)),
+    repeating-linear-gradient(180deg, transparent 0 27px, var(--ledger-line) 27px 28px);
+}
+body[data-section="pressbox"] main { margin: 1.25rem auto 2.5rem; }
+/* spans main's full width (its 1rem side padding included), so lines stop at the same edge on both sides */
+.ledger-sheet { background: var(--surface); margin: 1rem -1rem 0; padding: .25rem 1rem 1.5rem; }
+
+/* Scorebook section headings: athletic caps, the almanac's voice (not the newspaper's) */
+.sb-title { font-family: var(--font-athletic); font-weight: 800; font-style: normal; font-variation-settings: normal;
+  text-transform: uppercase; letter-spacing: .02em; line-height: 1; color: var(--forest); }
 
 [data-section="pressbox"] {
-  --surface: #fbf8f1;
+  --ledger-line: rgb(74 120 132 / .2);
+  --ledger-margin: rgb(178 52 46 / .45);
+  --surface: #f4f5ea;  /* pale ledger green */
   --surface-2: #f1ebdd;
   --text: #1a1a17;
   --text-muted: #5f5b52;

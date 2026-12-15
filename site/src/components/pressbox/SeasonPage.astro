@@ -47,6 +47,7 @@ const prevWeek = done.includes(week - 1) ? week - 1 : null;
 const label = (w: number) => (w <= v.meta.regular_season_weeks ? `Week ${w}` : ["Quarterfinals", "Semifinals", "Championship"][w - v.meta.regular_season_weeks - 1] ?? `Week ${w}`);
 ---
 <ScorebookHeader season={season} week={week} issueHref={issue?.href} />
+<div class="ledger-sheet">
 {phase === "preview" && (
   <div class="views" role="tablist" aria-label="Week 14 view">
     <button type="button" role="tab" data-view="regular" aria-selected="true">Regular season</button>
@@ -68,6 +69,7 @@ const label = (w: number) => (w <= v.meta.regular_season_weeks ? `Week ${w}` : [
   {prevWeek ? <a href={`/season/${season}/week-${prevWeek}/`}>← {label(prevWeek)}</a> : <span></span>}
   <a href="#top">Back to top ↑</a>
 </nav>
+</div>
 
 <script>
   // Week 14: regular season by default, the playoff preview on #playoffs (linkable).

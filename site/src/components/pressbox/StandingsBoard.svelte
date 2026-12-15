@@ -60,7 +60,7 @@
 
 <section class="sb" aria-labelledby="sb-h">
   <div class="tablecol">
-    <div class="head"><h2 id="sb-h">{final ? "Final standings" : "Standings"}</h2><span class="sub">{final ? "Regular season" : `Through Week ${week}`}</span></div>
+    <div class="head"><h2 id="sb-h" class="sb-title">{final ? "Final standings" : "Standings"}</h2><span class="sub">{final ? "Regular season" : `Through Week ${week}`}</span></div>
     <div class="scroll">
       <table>
         <thead>
@@ -101,7 +101,7 @@
   </div>
 
   <div class="chartcol">
-    <div class="head"><h2>Season progression</h2></div>
+    <div class="head"><h2 class="sb-title">Season progression</h2></div>
     <div class="tabs" role="tablist">
       {#each tabs as t}
         <button role="tab" aria-selected={tab === t.k} class:on={tab === t.k} onclick={() => (tab = t.k)}>{t.label}</button>
@@ -153,7 +153,7 @@
   .sb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
   .chartcol { border-left: 1px solid var(--rule); padding-left: 2.5rem; min-width: 0; }
   .head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: .75rem; }
-  h2 { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.025em; color: var(--forest); margin: 0; }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: var(--forest); margin: 0; }
   .sub { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; }
   .scroll { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font: 1rem var(--font-serif); font-variant-numeric: lining-nums tabular-nums; }

@@ -12,7 +12,7 @@ const round = ROUNDS[week - playoffView(season, week).reg - 1] ?? "Round";
 ---
 {h && (
   <section class="rh" aria-labelledby="rh-h">
-    <h2 id="rh-h" class="sec"><span>{round} highlights</span></h2>
+    <h2 id="rh-h" class="sec sb-title"><span>{round} highlights</span></h2>
     <div class="tiles">
       <article class="tile" style="--c: var(--stat-gold)">
         <h3><Icon name="football" /> <span>Top score</span></h3>
@@ -41,8 +41,7 @@ const round = ROUNDS[week - playoffView(season, week).reg - 1] ?? "Round";
 
 <style>
   .rh { padding: 1.75rem 0 1.5rem; }
-  .sec { display: flex; align-items: center; gap: 1.25rem; font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48;
-    font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; color: var(--forest); margin: 0 0 1.1rem; }
+  .sec { display: flex; align-items: center; gap: 1.25rem; font-size: clamp(1.5rem, 3vw, 2rem); color: var(--forest); margin: 0 0 1.1rem; }
   .sec::before, .sec::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
   .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tile { text-align: center; padding: .25rem 1rem; }

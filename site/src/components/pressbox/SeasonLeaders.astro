@@ -16,7 +16,7 @@ const boards = [
 const href = (w: number) => `/season/${season}/week-${w}/`;
 ---
 <section class="ld" aria-labelledby="ld-h">
-  <h2 id="ld-h">{season} season leaders</h2>
+  <h2 id="ld-h" class="sb-title">{season} season leaders</h2>
   <div class="boards">
     {boards.map((b) => {
       const [first, ...rest] = b.h.items;
@@ -49,7 +49,7 @@ const href = (w: number) => `/season/${season}/week-${w}/`;
 
 <style>
   .ld { padding: 1.5rem 0 1rem; }
-  h2 { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 60; font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.03em; color: var(--forest); margin: 0 0 1.25rem; }
+  h2 { font-size: clamp(2rem, 4.4vw, 3rem); color: var(--forest); margin: 0 0 1.25rem; }
   .boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   article { padding: 0 1.5rem; }
   article:first-child { padding-left: 0; }

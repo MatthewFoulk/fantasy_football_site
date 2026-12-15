@@ -1,39 +1,28 @@
 ---
-// The Film Room: interactive tools. First exhibit: where does a score rank all-time?
+// The Film Room: placeholder until the room is built (curated analysis, and maybe
+// plain-language questions over the data). The first exhibit, ScoreRank.svelte, is
+// kept in components/ for when it returns.
 import Base from "../layouts/Base.astro";
-import ScoreRank from "../components/ScoreRank.svelte";
-import { scores } from "../lib/data";
-
-const rows = scores.map((s) => [s.season, s.points] as [number, number]);
 ---
 <Base title="The Film Room" section="filmroom">
   <header class="room-title">
     <div class="kicker">Analysis</div>
     <h1>The Film Room</h1>
-    <p>Roll the tape. Pick a score, and see where it lands in league history.</p>
   </header>
 
-  <section class="exhibit">
-    <h2>How bad was it, really?</h2>
-    <p class="intro">
-      Every completed game since 2009. Type any score, or pick a span of years, to see where it ranks.
-      Big Iron's 27.54 in 2026 week 13 is loaded to start.
-    </p>
-    <ScoreRank client:visible rows={rows} initial={27.54} />
-    <p class="note">
-      Scores before 2018 were whole numbers. The 2024 placeholder team is left out. The 2011 scores are
-      shown as they were actually played, before the commissioner's after-the-fact adjustments.
-    </p>
+  <section class="board" aria-label="Coming soon">
+    <p class="soon">Coming soon</p>
+    <p class="sub">The tape is still being cut. Deeper looks at the numbers behind the league will be posted here.</p>
+    <p class="links">In the meantime: <a href="/season/">the Scorebook</a> · <a href="/history/">the Fieldhouse</a></p>
   </section>
-
-  <p class="coming">More exhibits on the way: head-to-head records, owner comparisons, and the season race replay.</p>
 </Base>
 
 <style>
-  .exhibit { background: var(--surface-2); background-image: var(--grain); border-radius: 6px;
-    padding: clamp(1rem, 3vw, 2rem); box-shadow: inset 0 0 0 1px var(--rule), inset 0 0 40px rgba(0, 0, 0, .25); }
-  h2 { font-family: var(--font-chalk); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--chalk); margin: 0 0 .25rem; }
-  .intro { margin: 0 0 1.25rem; max-width: 46rem; color: var(--text-muted); }
-  .note { font-family: var(--font-sans); font-size: .78rem; color: var(--text-muted); margin: 1rem 0 0; }
-  .coming { text-align: center; font-family: var(--font-chalk); font-size: 1.2rem; color: var(--text-muted); margin-top: 2rem; }
+  .board { background: var(--surface-2); background-image: var(--grain); border-radius: 6px; text-align: center;
+    padding: clamp(2.5rem, 8vw, 5rem) clamp(1rem, 4vw, 2rem);
+    box-shadow: inset 0 0 0 1px var(--rule), inset 0 0 40px rgba(0, 0, 0, .25); }
+  .soon { font-family: var(--font-chalk); font-weight: 700; font-size: clamp(2.6rem, 8vw, 4.5rem); color: var(--chalk); margin: 0; line-height: 1.1; }
+  .sub { font-size: 1.1rem; color: var(--text-muted); max-width: 34rem; margin: .75rem auto 0; }
+  .links { font-family: var(--font-sans); font-size: .9rem; color: var(--text-muted); margin: 1.75rem 0 0; }
+  .links a { color: var(--chalk); text-underline-offset: 3px; }
 </style>

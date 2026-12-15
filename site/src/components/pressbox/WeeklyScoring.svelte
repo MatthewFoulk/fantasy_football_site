@@ -32,7 +32,7 @@
 
 <section class="ws" aria-labelledby="ws-h">
   <div class="top">
-    <h2 id="ws-h">Weekly scoring</h2>
+    <h2 id="ws-h" class="sb-title">Weekly scoring</h2>
     <span class="key"><i class="k w"></i> Win</span>
     <span class="key"><i class="k l"></i> Loss</span>
     <span class="stats">League average {avg.toFixed(1)}</span>
@@ -85,7 +85,7 @@
 <style>
   .ws { padding: 1.5rem 0 1rem; border-bottom: 1px solid var(--rule); font-family: var(--font-serif); }
   .top { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.4rem; }
-  h2 { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.025em; color: var(--forest); margin: 0 .4rem 0 0; }
+  h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: var(--forest); margin: 0 .4rem 0 0; }
   .key { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.05rem; }
   .k { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
   .k.w { background: var(--win); }

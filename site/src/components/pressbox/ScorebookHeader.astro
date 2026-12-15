@@ -1,6 +1,7 @@
 ---
-// Clothbound almanac cover: gold-stamped title and week, newsletter link; then the
-// season dropdown and numbered week picker.
+// The printed head of a scoresheet: athletic title, labeled Season and Week (or Round)
+// fields that are the season and week dropdowns, newsletter link, a thick-and-thin rule;
+// then a row of week buttons for one-click jumps.
 import { seasons } from "../../lib/data";
 import { weeksBySeason } from "../../lib/season";
 
@@ -18,20 +19,31 @@ const myDone = done[season];
 const prev = myDone.includes(week - 1) ? url(season, week - 1) : season > years[0] ? url(season - 1, done[season - 1].at(-1)!) : null;
 const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.at(-1)! ? url(season + 1, 1) : null;
 ---
-<header class="cover">
-  <div class="plate">
-    <p class="over">Foulk Family Fantasy Football · Official Records · Est. 2009</p>
+<header class="sheet">
+  <div class="title">
+    <p class="over">Foulk Family Fantasy Football · Official Records</p>
     <h1>The Scorebook<span class="visually-hidden">: {long(week)}, {season}</span></h1>
-    <p class="when" aria-hidden="true">{week <= reg ? <><span>Week</span> <b>{week}</b></> : <b>{long(week)}</b>} <span class="dot">·</span> <b>{season}</b></p>
-    {issueHref && <a class="issue" href={issueHref}>Read the newsletter <span aria-hidden="true">↗</span></a>}
+  </div>
+  <div class="form">
+    <div class="fields">
+      <div class="field">
+        <label for="season-pick">Season</label>
+        <select id="season-pick" class="go">
+          {years.map((y) => <option value={url(y, Math.min(week, done[y].at(-1)!))} selected={y === season}>{y}</option>)}
+        </select>
+      </div>
+      <div class:list={["field", { round: week > reg }]}>
+        <label for="week-pick">{week <= reg ? "Week" : "Round"}</label>
+        <select id="week-pick" class="go">
+          {all.map((w) => <option value={url(season, w)} selected={w === week} disabled={!myDone.includes(w)}>{w <= reg ? w : w === week ? long(w) : short(w)}</option>)}
+        </select>
+      </div>
+    </div>
+    {issueHref && <a class="issue" href={issueHref}>Read the newsletter <span aria-hidden="true">→</span></a>}
   </div>
 </header>
 
 <nav class="picker" aria-label="Choose a week">
-  <label class="visually-hidden" for="season-pick">Season</label>
-  <select id="season-pick">
-    {years.map((y) => <option value={url(y, Math.min(week, done[y].at(-1)!))} selected={y === season}>{y} season</option>)}
-  </select>
   <ol class="weeks">
     <li>{prev ? <a class="chev" href={prev} aria-label="Previous week">‹</a> : <span class="chev off">‹</span>}</li>
     {all.map((w) => (
@@ -46,37 +58,36 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
 </nav>
 
 <script>
-  document.querySelector<HTMLSelectElement>("#season-pick")?.addEventListener("change", (e) => {
-    location.href = (e.target as HTMLSelectElement).value;
-  });
+  document.querySelectorAll<HTMLSelectElement>("select.go").forEach((el) =>
+    el.addEventListener("change", () => { location.href = el.value; }));
 </script>
 
 <style>
-  /* green cloth cover with an inset gold double rule: the record book to the newspaper's newsprint */
-  .cover { margin: 1rem 0 0; border-radius: 4px; color: #e9d9a6;
-    background:
-      repeating-linear-gradient(0deg, rgb(255 255 255 / .028) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(90deg, rgb(0 0 0 / .05) 0 1px, transparent 1px 3px),
-      linear-gradient(180deg, #24452f, #1c3726);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25), 0 1px 2px rgb(0 0 0 / .12); padding: 9px; }
-  .plate { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "over over" "title when" "title link";
-    align-items: end; column-gap: 2rem; padding: .9rem 1.5rem 1rem;
-    border: 1.5px solid rgb(201 162 39 / .75); outline: 1px solid rgb(201 162 39 / .45); outline-offset: 3px; }
-  .over { grid-area: over; margin: 0 0 .35rem; font: 600 .68rem var(--font-sans); letter-spacing: .24em; text-transform: uppercase; color: rgb(233 217 166 / .75); }
-  h1 { grid-area: title; margin: 0; font-family: var(--font-serif); font-weight: 700; font-variation-settings: "opsz" 72;
-    font-size: clamp(2.1rem, 5.4vw, 3.4rem); line-height: 1; letter-spacing: .04em; text-transform: uppercase;
-    color: #e2c35b; text-shadow: 0 1px 0 rgb(0 0 0 / .35); }
-  .when { grid-area: when; margin: 0; text-align: right; font-family: var(--font-athletic); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1; color: #f3ead7; letter-spacing: .04em; text-transform: uppercase; }
-  .when span { font-weight: 500; color: rgb(233 217 166 / .8); }
-  .when .dot { margin: 0 .15rem; }
-  .issue { grid-area: link; justify-self: end; margin-top: .45rem; font-family: var(--font-serif); font-size: 1rem; color: #f3ead7; text-decoration: none; border-bottom: 1px solid rgb(226 195 91 / .7); }
-  .issue:hover { color: #e2c35b; }
+  /* the printed head of a scoresheet: title, labeled fields, a thick-and-thin rule */
+  .sheet { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
+    margin: 1.25rem 0 0; padding-bottom: 1rem; border-bottom: 4px solid var(--forest); }
+  .sheet::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; border-top: 1px solid var(--forest); }
+  .over { margin: 0 0 .3rem; font: 600 .68rem var(--font-sans); letter-spacing: .24em; text-transform: uppercase; color: var(--text-muted); }
+  h1 { margin: 0; font-family: var(--font-athletic); font-weight: 800; font-size: clamp(3rem, 8vw, 5.4rem); line-height: .85;
+    letter-spacing: .01em; text-transform: uppercase; color: var(--forest); }
+  .form { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+  .fields { display: flex; margin: 0; border: 1.5px solid var(--forest); background: rgb(255 255 255 / .55); }
+  .field { display: flex; flex-direction: column; min-width: 7rem; }
+  .field + .field { border-left: 1.5px solid var(--forest); }
+  .field label { padding: .2rem .6rem; border-bottom: 1px solid var(--forest); font: 700 .62rem var(--font-sans); letter-spacing: .2em; text-transform: uppercase;
+    color: var(--forest); background: rgb(31 61 43 / .07); }
+  .field select { appearance: none; border: 0; border-radius: 0; cursor: pointer; width: 100%;
+    padding: .25rem 1.9rem .3rem .7rem; font-family: var(--font-athletic); font-weight: 700; font-size: 2.3rem; line-height: 1;
+    color: var(--text); text-align: center; text-align-last: center; font-variant-numeric: lining-nums; text-transform: uppercase;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f3d2b' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right .6rem center; }
+  .field select:hover { background-color: rgb(31 61 43 / .06); }
+  .field select:focus-visible { outline: 2px solid var(--stat-gold); outline-offset: -2px; }
+  .field option { font-family: var(--font-sans); font-size: 1rem; text-transform: none; }
+  .round select { font-size: 1.7rem; padding-top: .45rem; padding-bottom: .4rem; }
+  .issue { font-family: var(--font-serif); font-size: .98rem; color: var(--forest); text-underline-offset: 3px; }
 
   .picker { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--rule); font-family: var(--font-serif); }
-  select { font: inherit; font-size: 1.05rem; padding: .4rem 2rem .4rem .75rem; border: 1px solid #b9b2a2; border-radius: 6px; color: var(--text);
-    background: #fdfbf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1a17' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right .7rem center;
-    appearance: none; cursor: pointer; }
-  .weeks { list-style: none; display: flex; flex: 1; justify-content: space-between; gap: .15rem; margin: 0; padding: 0 0 0 1rem; border-left: 1px solid var(--rule); overflow: hidden; }
+  .weeks { list-style: none; display: flex; flex: 1; justify-content: space-between; gap: .15rem; margin: 0; padding: 0; overflow: hidden; }
   .wk, .chev { display: inline-grid; place-items: center; min-width: 2.3rem; height: 2.2rem; border-radius: 5px; font-size: 1.1rem;
     text-decoration: none; color: var(--text); font-variant-numeric: lining-nums; }
   a.wk:hover, a.chev:hover { background: #ece6d6; }
@@ -85,8 +96,9 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
   .chev { font-size: 1.6rem; }
   .wk.po { font-family: var(--font-sans); font-size: .82rem; font-weight: 600; letter-spacing: .06em; padding: 0 .45rem; }
   @media (max-width: 700px) {
-    .plate { grid-template-columns: 1fr; grid-template-areas: "over" "title" "when" "link"; padding: .8rem 1rem; }
-    .when, .issue { text-align: left; justify-self: start; margin-top: .4rem; }
+    .sheet { flex-direction: column; align-items: flex-start; gap: .9rem; }
+    .form { align-items: flex-start; }
+    .field select { font-size: 1.9rem; }
     .picker { flex-wrap: wrap; }
     .weeks { border-left: 0; padding-left: 0; flex-basis: 100%; flex-wrap: wrap; justify-content: flex-start; }
     .wk, .chev { min-width: 2.1rem; height: 2rem; font-size: 1rem; }
