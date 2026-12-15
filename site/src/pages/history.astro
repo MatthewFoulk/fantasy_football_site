@@ -60,9 +60,8 @@ const board = [
 ---
 <Base title="The Fieldhouse" section="fieldhouse">
   <header class="room-title">
-    <div class="kicker">League history</div>
     <h1>The Fieldhouse</h1>
-    <p>Every champion since 2009, hanging in the rafters.</p>
+    <p>Champions and records since 2009</p>
   </header>
 
   <section aria-labelledby="rafters-h">
@@ -72,8 +71,10 @@ const board = [
       <ol class="banners">
         {banners.map((b) => (
           <li>
-            <ChampionPennant id={`banner-${b.season}`} season={b.season} open={!b.complete}
-              name={b.complete ? ownerName(b.owner) : "To be decided"} team={b.team} />
+            <a href={`/history/${b.season}/`} aria-label={`The ${b.season} season`}>
+              <ChampionPennant id={`banner-${b.season}`} season={b.season} open={!b.complete}
+                name={b.complete ? ownerName(b.owner) : "To be decided"} team={b.team} />
+            </a>
           </li>
         ))}
       </ol>
@@ -109,11 +110,13 @@ const board = [
     background: repeating-linear-gradient(90deg, #5b4026 0 3px, #6e4f31 3px 9px, #634629 9px 14px);
     box-shadow: 0 4px 6px -3px rgba(0, 0, 0, .5); border-radius: 2px; }
   .banners { list-style: none; margin: 0; padding: 0; display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 2.2rem 2rem; }
-  .banners > li { position: relative; }
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); grid-auto-rows: 1fr; gap: 2.2rem 2rem; }
+  .banners > li { position: relative; height: 100%; }
   .banners > li::before { /* hanging cord from the beam to the rod */
     content: ""; position: absolute; top: -1.2rem; left: 50%; width: 2px; height: 1.5rem; background: #3a2a19; }
   .banners :global(.pennant) { scroll-margin-top: 6rem; }
+  .banners a { display: block; height: 100%; text-decoration: none; transition: transform .15s ease; }
+  .banners a:hover { transform: translateY(-3px) rotate(-1deg); }
 
   /* ---- the record board ---- */
   .board { background-color: #5a3d22;

@@ -1,0 +1,218 @@
+---
+// The Fieldhouse: one page per season. The champion's banner and trophy, the season's
+// records ranked all-time, the final standings with how far each team got, and
+// links to every Scorebook week and newsletter issue of the season.
+import Base from "../../layouts/Base.astro";
+import ChampionPennant from "../../components/ChampionPennant.astro";
+import Trophy from "../../components/pressbox/Trophy.astro";
+import { seasons, fmt, ordinal } from "../../lib/data";
+import { seasonPage } from "../../lib/fieldhouse";
+import { getIssues } from "../../lib/issues";
+
+export function getStaticPaths() {
+  return seasons.map((s) => ({ params: { year: String(s.season) } }));
+}
+
+const season = Number(Astro.params.year);
+const v = seasonPage(season);
+const issues = (await getIssues()).filter((i) => i.data.season === season);
+const years = seasons.map((s) => s.season);
+const prev = years.includes(season - 1) ? season - 1 : null;
+const next = years.includes(season + 1) ? season + 1 : null;
+const cut = v.rows.filter((r) => r.seed).length;
+---
+<Base title={`The ${season} Season · The Fieldhouse`} section="fieldhouse">
+  <nav class="seasons" aria-label="Seasons">
+    {prev ? <a href={`/history/${prev}/`}>← {prev}</a> : <span></span>}
+    <a href="/history/">All seasons</a>
+    {next ? <a href={`/history/${next}/`}>{next} →</a> : <span></span>}
+  </nav>
+
+  <header class="room-title">
+    <div class="kicker">The Fieldhouse</div>
+    <h1>The {season} Season</h1>
+  </header>
+
+  <section class="champ" aria-label={v.champ ? `${season} champion` : `${season} season in progress`}>
+    {v.champ ? (
+      <>
+        <ChampionPennant size="hero" season={season} name={v.fullName} team={v.champ.team} />
+        <div class="who">
+          <p class="kick">League champion</p>
+          <h2>{v.fullName}</h2>
+          <p class="team">{v.champ.team}</p>
+          <p class="line">
+            No. {v.champ.seed} seed{v.champRow && <> · {v.champRow.record} in the regular season</>}
+          </p>
+          {v.runner && <p class="line">Beat {v.runner.name} {fmt(v.champ.points)}–{fmt(v.runner.points)} in the final</p>}
+          <a class="sb" href={`/season/${season}/week-${v.meta.final_week}/`}>The championship in the Scorebook →</a>
+        </div>
+        <Trophy size={250} />
+      </>
+    ) : (
+      <>
+        <ChampionPennant size="hero" season={season} name="To be decided" open />
+        <div class="who">
+          <p class="kick">{v.inPlayoffs ? "Playoffs under way" : "Season in progress"}</p>
+          <h2>To be decided</h2>
+          <p class="line">The banner goes up when the championship is played.</p>
+          <a class="sb" href="/season/">Follow it in the Scorebook →</a>
+        </div>
+        <Trophy size={250} />
+      </>
+    )}
+  </section>
+
+  {v.highlights.length > 0 && (
+    <section class="board-wrap" aria-labelledby="hl-h">
+      <div class="board">
+        <h2 id="hl-h">{season} Season Records</h2>
+        <p class="board-sub">Regular season and playoffs · ranked against every season since 2009</p>
+        <ul class="hls">
+          {v.highlights.map((h) => (
+            <li>
+              <a href={h.href}>
+                <span class="t">{h.title}</span>
+                <span class="v">{h.value}</span>
+                <span class="plate">{h.who}</span>
+                <span class="d">{h.detail}</span>
+                <span class:list={["r", { top: h.allTime <= 5 }]}>{h.allTime === 1 ? `All-time ${h.word}` : `${ordinal(h.allTime)} ${h.word} all-time`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="block" aria-labelledby="st-h">
+    <h2 id="st-h" class="sec">{v.complete ? "Final standings" : "Standings"}</h2>
+    <div class="scroll">
+      <table class="st">
+        <thead>
+          <tr><th class="num">Finish</th><th>Manager</th><th class="num">W–L</th><th class="num">PF</th><th class="num pa">PA</th><th class="num seedc">Seed</th><th>Playoffs</th></tr>
+        </thead>
+        <tbody>
+          {v.rows.map((r) => (
+            <tr class:list={{ gold: r.result === "Champion", silver: r.result === "Runner-up", out: r.result === "Missed playoffs" }}>
+              <td class="num fin">{v.complete ? ordinal(r.finish) : r.finish}</td>
+              <td><strong>{r.name}</strong><small>{r.team}</small></td>
+              <td class="num">{r.record}</td>
+              <td class="num">{fmt(r.pf)}</td>
+              <td class="num muted pa">{fmt(r.pa)}</td>
+              <td class="num seedc">{r.seed ?? "–"}</td>
+              <td class="res">{r.result}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      {v.complete ? "Finish is ESPN's final rank. " : ""}W–L, PF and PA are the regular season.
+      {cut > 0 && ` ${cut} teams made the playoffs.`}
+      {season < 2018 && " Seeds are as ESPN recorded them; the league's early playoff format (divisions) isn't shown yet."}
+      {season === 2011 && " Scores are shown as they were played, before the commissioner's after-the-fact adjustments."}
+      {season === 2024 && " The placeholder team is left out of the table; games against it count in the records."}
+    </p>
+  </section>
+
+  <section class="block links" aria-labelledby="wk-h">
+    <h2 id="wk-h" class="sec">Week by week</h2>
+    <p class="sub">Every week of {season} in the Scorebook.</p>
+    <ol class="weeks">
+      {v.weeks.map((w) => <li><a class:list={{ po: w.w > v.reg }} href={w.href}>{w.label}</a></li>)}
+    </ol>
+    {issues.length > 0 && (
+      <>
+        <h3>From the newsletter</h3>
+        <ul class="issues">
+          {issues.map((i) => <li><a href={`/times/${i.id}/`}><span>Week {i.data.week}</span> {i.data.headline}</a></li>)}
+        </ul>
+      </>
+    )}
+  </section>
+</Base>
+
+<style>
+  /* equal side columns keep "All seasons" centered over the title, with or without a next/previous link */
+  .seasons { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; font: .95rem var(--font-sans); margin-bottom: .5rem; }
+  .seasons > :last-child { justify-self: end; }
+  .seasons a { color: var(--text); text-underline-offset: 3px; }
+
+  /* ---- the champion ---- */
+  .champ { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2.5rem;
+    max-width: 62rem; margin: 0 auto 2.5rem; }
+  .kick { margin: 0; font: 700 .75rem var(--font-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+  .who h2 { margin: .2rem 0 0; font-family: var(--font-varsity); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: .02em; }
+  .team { margin: .15rem 0 .6rem; font: italic 1.2rem var(--font-serif); color: var(--text-muted); }
+  .line { margin: .15rem 0 0; font: 1rem var(--font-sans); }
+  .sb { display: inline-block; margin-top: 1rem; font-family: var(--font-serif); color: var(--text); text-underline-offset: 3px; }
+
+  /* ---- standings ---- */
+  .block { margin: 0 0 2.5rem; }
+  .sec { font-family: var(--font-varsity); font-weight: 400; font-size: clamp(1.6rem, 3.6vw, 2.2rem); letter-spacing: .04em; margin: 0 0 .9rem;
+    border-bottom: 2px solid var(--rule); padding-bottom: .3rem; }
+  .scroll { overflow-x: auto; }
+  .st { width: 100%; border-collapse: collapse; font: .98rem var(--font-sans); font-variant-numeric: tabular-nums; }
+  .st th { text-align: left; font: 700 .7rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted);
+    padding: .45rem .6rem; border-bottom: 1.5px solid var(--rule); }
+  .st td { padding: .45rem .6rem; border-bottom: 1px solid rgb(138 109 69 / .25); vertical-align: middle; }
+  .st td strong { display: block; }
+  .st td small { display: block; color: var(--text-muted); font-size: .76rem; }
+  .num { text-align: right; white-space: nowrap; }
+  .st th.num { text-align: right; }
+  .fin { font-family: var(--font-varsity); font-size: 1.05rem; width: 4rem; }
+  .muted { color: var(--text-muted); }
+  .res { white-space: nowrap; }
+  tr.gold td { background: rgb(201 162 39 / .2); }
+  tr.gold .res { font-weight: 700; color: #7a5a0c; }
+  tr.silver td { background: rgb(138 109 69 / .1); }
+  tr.out td { color: var(--text-muted); }
+  .note { font: .8rem var(--font-sans); color: var(--text-muted); margin: .6rem 0 0; line-height: 1.45; }
+
+  /* ---- highlights on the wooden board ---- */
+  .board-wrap { margin: 0 0 2.5rem; }
+  .board { background-color: #5a3d22;
+    background-image: var(--grain),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px, rgba(255,255,255,.03) 7px 9px, transparent 9px 16px);
+    border: 10px solid #3b2714; border-radius: 6px; padding: 1.5rem clamp(1rem, 3vw, 2rem) 1.75rem;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, .45), 0 12px 24px -14px rgba(0, 0, 0, .6); color: #f3ead7; }
+  .board h2 { font-family: var(--font-varsity); font-weight: 400; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+    color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+  .board-sub { text-align: center; font: .75rem var(--font-sans); color: #d7c7a6; margin: .2rem 0 1.25rem; }
+  .hls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.1rem 1.5rem; }
+  .hls a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "t v" "plate plate" "d d" "r r";
+    color: inherit; text-decoration: none; border-bottom: 1px solid rgb(243 234 215 / .2); padding-bottom: .7rem; }
+  .hls a:hover .plate { filter: brightness(1.08); }
+  .t { grid-area: t; font-family: var(--font-varsity); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; align-self: end; }
+  .v { grid-area: v; font: 700 1.55rem var(--font-sans); font-variant-numeric: tabular-nums; color: #fff; }
+  .plate { grid-area: plate; justify-self: start; margin-top: .35rem; background: linear-gradient(180deg, #e7c766, #b8902a 55%, #d7b24d); color: #2a1d0b;
+    font-family: var(--font-varsity); font-size: .8rem; letter-spacing: .05em; padding: .15rem .6rem; border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.5); }
+  .d { grid-area: d; font: .75rem var(--font-sans); color: #d7c7a6; margin-top: .3rem; }
+  .r { grid-area: r; font: italic .82rem var(--font-serif); color: #eadfbf; margin-top: .1rem; }
+  .r.top { color: var(--gold-light); font-weight: 700; }
+
+  /* ---- links ---- */
+  .sub { margin: -.4rem 0 .8rem; color: var(--text-muted); font-style: italic; }
+  .weeks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .weeks a { display: inline-grid; place-items: center; min-width: 2.4rem; height: 2.2rem; padding: 0 .5rem; border: 1px solid var(--rule); border-radius: 4px;
+    color: var(--text); text-decoration: none; font: 1rem var(--font-sans); background: rgb(255 255 255 / .25); }
+  .weeks a.po { font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
+  .weeks a:hover { background: #3b2714; color: #f3ead7; }
+  h3 { font: 700 .8rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; margin: 1.5rem 0 .5rem; color: var(--text-muted); }
+  .issues { list-style: none; margin: 0; padding: 0; }
+  .issues a { color: var(--text); font-family: var(--font-serif); font-size: 1.1rem; text-underline-offset: 3px; }
+  .issues span { font: 700 .72rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-right: .4rem; }
+
+  @media (max-width: 800px) {
+    .champ { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1.25rem; }
+    .champ :global(.trophy) { height: 180px; }
+    .st td small { display: none; }
+    .st .pa, .st .seedc { display: none; }
+    .res { white-space: normal; }
+    .st th, .st td { padding-left: .35rem; padding-right: .35rem; }
+    .st { font-size: .9rem; }
+    .fin { width: auto; }
+  }
+</style>

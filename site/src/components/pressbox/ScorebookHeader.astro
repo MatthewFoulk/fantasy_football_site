@@ -21,8 +21,8 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
 ---
 <header class="sheet">
   <div class="title">
-    <p class="over">Foulk Family Fantasy Football · Official Records</p>
     <h1>The Scorebook<span class="visually-hidden">: {long(week)}, {season}</span></h1>
+    <p class="tag">Weekly scores and standings since 2009</p>
   </div>
   <div class="form">
     <div class="fields">
@@ -67,9 +67,9 @@ const next = myDone.includes(week + 1) ? url(season, week + 1) : season < years.
   .sheet { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem;
     margin: 1.25rem 0 0; padding-bottom: 1rem; border-bottom: 4px solid var(--forest); }
   .sheet::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; border-top: 1px solid var(--forest); }
-  .over { margin: 0 0 .3rem; font: 600 .68rem var(--font-sans); letter-spacing: .24em; text-transform: uppercase; color: var(--text-muted); }
   h1 { margin: 0; font-family: var(--font-athletic); font-weight: 800; font-size: clamp(3rem, 8vw, 5.4rem); line-height: .85;
     letter-spacing: .01em; text-transform: uppercase; color: var(--forest); }
+  .tag { margin: .55rem 0 0; font: 600 .8rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--forest); opacity: .75; }
   .form { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
   .fields { display: flex; margin: 0; border: 1.5px solid var(--forest); background: rgb(255 255 255 / .55); }
   .field { display: flex; flex-direction: column; min-width: 7rem; }

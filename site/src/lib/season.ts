@@ -183,7 +183,7 @@ type G = { season: number; week: number; winner: number; loser: number; wPts: nu
 type S = { season: number; week: number; team_id: number; points: number; vs: number | null };
 let _hist: { games: G[]; scores: S[] } | null = null;
 /** Every completed game and team-score between real teams, all seasons (regular + playoffs). */
-function history() {
+export function history() {
   if (_hist) return _hist;
   const games: G[] = [], scores: S[] = [];
   for (const { season } of seasons) {
