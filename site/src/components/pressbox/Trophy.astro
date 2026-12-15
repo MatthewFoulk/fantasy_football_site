@@ -1,51 +1,13 @@
 ---
-// The championship trophy: a gold football on a stepped pedestal, framed by laurels.
-// Drawn in SVG for now; can be swapped for an illustration run through prepare_art.py.
+// The FFFF championship trophy (the league's illustration; original kept privately in
+// data/raw/art/brand/). `size` is the height in px; width follows the image.
+import trophy from "../../assets/brand/trophy.webp";
+
 interface Props { size?: number; uid?: string }
-const { size = 170, uid = "t" } = Astro.props;
-const g = `${uid}-gold`, gd = `${uid}-gold-dark`;
-const leaves = Array.from({ length: 6 }, (_, i) => i);
+const { size = 200 } = Astro.props;
+const width = Math.round((size * trophy.width) / trophy.height);
 ---
-<svg class="trophy" width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
-  <defs>
-    <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f6e39a" /><stop offset=".45" stop-color="#c99b2e" /><stop offset="1" stop-color="#8a6416" />
-    </linearGradient>
-    <linearGradient id={gd} x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9b7419" /><stop offset=".35" stop-color="#e8c869" /><stop offset=".7" stop-color="#b88a22" /><stop offset="1" stop-color="#7c5a12" />
-    </linearGradient>
-  </defs>
-  <!-- laurels -->
-  <g fill="none" stroke="#b98f24" stroke-width="2.4" stroke-linecap="round">
-    <path d="M46 150 C28 120 30 82 50 56" />
-    <path d="M154 150 C172 120 170 82 150 56" />
-  </g>
-  <g fill={`url(#${g})`}>
-    {leaves.map((i) => {
-      const t = i / 5, y = 146 - t * 88, x = 44 - Math.sin(t * Math.PI) * 13 + t * 8;
-      return <>
-        <ellipse cx={x - 7} cy={y - 2} rx="8" ry="3.6" transform={`rotate(${-50 + t * 30} ${x - 7} ${y - 2})`} />
-        <ellipse cx={x + 6} cy={y - 6} rx="8" ry="3.6" transform={`rotate(${-120 + t * 30} ${x + 6} ${y - 6})`} />
-        <ellipse cx={200 - x + 7} cy={y - 2} rx="8" ry="3.6" transform={`rotate(${50 - t * 30} ${200 - x + 7} ${y - 2})`} />
-        <ellipse cx={200 - x - 6} cy={y - 6} rx="8" ry="3.6" transform={`rotate(${120 - t * 30} ${200 - x - 6} ${y - 6})`} />
-      </>;
-    })}
-  </g>
-  <!-- football -->
-  <g transform="rotate(-28 100 62)">
-    <ellipse cx="100" cy="62" rx="38" ry="22" fill={`url(#${g})`} stroke="#7c5a12" stroke-width="1.5" />
-    <path d="M72 50 Q100 40 128 50 M72 74 Q100 84 128 74" fill="none" stroke="#7c5a12" stroke-width="1" opacity=".55" />
-    <path d="M84 62 H116" stroke="#fbf3d4" stroke-width="2.2" stroke-linecap="round" />
-    {[-12, -6, 0, 6, 12].map((dx) => <path d={`M${100 + dx} 57 V67`} stroke="#fbf3d4" stroke-width="2" stroke-linecap="round" />)}
-  </g>
-  <!-- stem and pedestal -->
-  <path d="M93 92 Q100 98 107 92 L104 122 H96 Z" fill={`url(#${gd})`} stroke="#7c5a12" stroke-width="1" />
-  <ellipse cx="100" cy="91" rx="11" ry="3.5" fill={`url(#${gd})`} stroke="#7c5a12" stroke-width="1" />
-  <rect x="84" y="122" width="32" height="9" rx="2" fill={`url(#${gd})`} stroke="#7c5a12" stroke-width="1" />
-  <rect x="76" y="131" width="48" height="12" rx="2" fill={`url(#${gd})`} stroke="#7c5a12" stroke-width="1" />
-  <rect x="68" y="143" width="64" height="16" rx="2.5" fill={`url(#${gd})`} stroke="#7c5a12" stroke-width="1" />
-  <rect x="80" y="147" width="40" height="8" rx="1" fill="#f3e4a8" opacity=".55" />
-</svg>
+<img class="trophy" src={trophy.src} width={width} height={size} alt="" loading="lazy" decoding="async" />
 <style>
-  .trophy { display: block; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .18)); }
+  .trophy { display: block; width: auto; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .2)); }
 </style>
