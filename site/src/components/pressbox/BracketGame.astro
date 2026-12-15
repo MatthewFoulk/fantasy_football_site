@@ -1,0 +1,51 @@
+---
+// One game in the bracket. Played: scores, winner in green, pre-game odds underneath.
+// Still to come: each side's chance from the FFFF model (when the model has one).
+import type { BGame } from "../../lib/playoffs";
+import { fmt } from "../../lib/data";
+
+interface Props { g: BGame; week: number }
+const { g, week } = Astro.props;
+const pct = (x: number) => (x > 0.99 ? ">99%" : x < 0.01 ? "<1%" : `${Math.round(x * 100)}%`);
+const chance = (k: "a" | "b") => (g.chanceA == null ? null : k === "a" ? g.chanceA : 1 - g.chanceA);
+const fav = g.chanceA == null || !g.a || !g.b ? null : g.chanceA >= 0.5 ? { s: g.a, c: g.chanceA } : { s: g.b, c: 1 - g.chanceA };
+const next = !g.played && g.week === week + 1 && g.a && g.b;
+---
+<div class:list={["game", { next, played: g.played }]}>
+  {g.upset && <span class="upset">Upset</span>}
+  {(["a", "b"] as const).map((k) => {
+    const s = g[k];
+    const c = chance(k);
+    return (
+      <div class:list={["side", { won: s?.won, lost: g.played && !s?.won, tbd: !s }]}>
+        <span class="seed">{s?.seed ?? ""}</span>
+        <span class="nm" title={s?.team}>{s?.name ?? "TBD"}</span>
+        <span class="val">{g.played ? fmt(s?.points) : s && c != null ? pct(c) : ""}</span>
+      </div>
+    );
+  })}
+  {g.played && fav && <p class="pre">Pre-game: {fav.s.name} {pct(fav.c)}</p>}
+</div>
+
+<style>
+  .game { position: relative; z-index: 1; border: 1px solid #d6cdb6; border-radius: 6px; background: #fdfbf6; font-family: var(--font-sans);
+    box-shadow: 0 1px 0 rgb(0 0 0 / .04); }
+  .game.next { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest); }
+  .side { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; gap: .45rem; align-items: center; padding: .42rem .6rem; }
+  .side + .side { border-top: 1px solid #e6e0d2; }
+  .seed { color: var(--stat-gold); font-weight: 700; font-size: .8rem; }
+  .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-serif); font-weight: 700; font-size: 1.08rem; }
+  .val { font-family: var(--font-athletic); font-weight: 700; font-size: 1.3rem; line-height: 1; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .side.won .nm, .side.won .val { color: var(--win); }
+  .side.lost .nm { color: var(--text-muted); font-weight: 500; }
+  .side.tbd .nm { color: var(--text-muted); font: 600 .8rem var(--font-sans); letter-spacing: .14em; }
+  .pre { margin: 0; padding: .25rem .6rem .35rem; border-top: 1px dashed #e3dccb; font-size: .7rem; color: var(--text-muted); }
+  .upset { position: absolute; top: -.62rem; right: .5rem; background: var(--surface); padding: 0 .3rem; font: 700 .62rem var(--font-sans);
+    letter-spacing: .14em; text-transform: uppercase; color: var(--stat-red); }
+  @media (max-width: 640px) {
+    .side { padding: .35rem .45rem; gap: .3rem; }
+    .nm { font-size: .95rem; }
+    .val { font-size: 1.1rem; }
+    .pre { font-size: .64rem; padding: .2rem .45rem .3rem; }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 // Thin single-colour line icons for stat categories (stroke = currentColor).
-interface Props { name: "football" | "down" | "goalpost" | "stopwatch"; size?: number }
+interface Props { name: "football" | "down" | "goalpost" | "stopwatch" | "climb" | "out"; size?: number }
 const { name, size = 30 } = Astro.props;
 ---
 <svg class="icon" width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -16,5 +16,11 @@ const { name, size = 30 } = Astro.props;
   </>)}
   {name === "stopwatch" && (<>
     <circle cx="16" cy="18" r="10" /><path d="M16 18l4-5M13 4h6M16 4v4M25 9l2-2" />
+  </>)}
+  {name === "climb" && (<>
+    <path d="M4 25l8-8 5 5 11-12M20 10h8v8" />
+  </>)}
+  {name === "out" && (<>
+    <path d="M9 6h14l-2 9a5 5 0 0 1-10 0Z M16 20v5M11 27h10" /><path d="M6 4l20 24" />
   </>)}
 </svg>

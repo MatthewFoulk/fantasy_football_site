@@ -1,0 +1,68 @@
+---
+// The championship bracket, mirrored around the trophy: the 1/8–4/5 half on the left,
+// the 2/7–3/6 half on the right, the championship game under the trophy. The same
+// view runs from the playoff preview (week 14) through the semifinals, filling in as
+// games are played.
+import { playoffView } from "../../lib/playoffs";
+import BracketGame from "./BracketGame.astro";
+import Trophy from "./Trophy.astro";
+
+interface Props { season: number; week: number; trophy?: boolean }
+const { season, week, trophy = true } = Astro.props;
+const p = playoffView(season, week);
+const [q0, q1, q2, q3] = p.qf;
+---
+<div class="br" role="group" aria-label={`${season} playoff bracket`}>
+  <div class="half left">
+    <div class="pair"><BracketGame g={q0} week={week} /><BracketGame g={q1} week={week} /></div>
+    <div class="semi"><BracketGame g={p.sf[0]} week={week} /></div>
+  </div>
+  <div class="center">
+    {trophy && <Trophy uid={`br-${season}-${week}`} />}
+    <p class="lbl">Championship</p>
+    <BracketGame g={p.fin[0]} week={week} />
+    {p.champion && <p class="champ">Champion · <b>{p.champion.name}</b></p>}
+  </div>
+  <div class="half right">
+    <div class="semi"><BracketGame g={p.sf[1]} week={week} /></div>
+    <div class="pair"><BracketGame g={q2} week={week} /><BracketGame g={q3} week={week} /></div>
+  </div>
+</div>
+<p class="key">
+  {p.hasModel
+    ? "Percentages: each side's chance to win that game, from the FFFF model (ESPN projections of each team's best lineup). Upset: the lower seed won."
+    : "Win chances start in 2018, when ESPN projections begin. Upset: the lower seed won."}
+</p>
+
+<style>
+  .br { --g: 1.7rem; --h: 1.5rem; --line: 2px solid #c9a227;
+    display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem minmax(0, 1fr); gap: var(--h); align-items: center; }
+  .half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--h); align-items: center; }
+  .pair { position: relative; display: flex; flex-direction: column; gap: var(--g); }
+  .semi { position: relative; }
+  /* ⊐ joining the two quarterfinals, then a stub into the semifinal and on to the trophy */
+  .pair::after { content: ""; position: absolute; top: calc((100% - var(--g)) / 4); bottom: calc((100% - var(--g)) / 4);
+    width: calc(var(--h) / 2); border: var(--line); }
+  .semi::before, .semi::after { content: ""; position: absolute; top: 50%; border-top: var(--line); }
+  .semi::before { width: calc(var(--h) / 2); }
+  .semi::after { width: var(--h); }
+  .left .pair::after { right: calc(var(--h) / -2); border-left: 0; }
+  .left .semi::before { left: calc(var(--h) / -2); }
+  .left .semi::after { right: calc(var(--h) * -1); }
+  .right .pair::after { left: calc(var(--h) / -2); border-right: 0; }
+  .right .semi::before { right: calc(var(--h) / -2); }
+  .right .semi::after { left: calc(var(--h) * -1); }
+  .center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .center :global(.game) { width: 100%; text-align: left; }
+  .lbl { margin: .1rem 0 .4rem; font: 700 .68rem var(--font-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--stat-gold); }
+  .champ { margin: .5rem 0 0; font: .82rem var(--font-sans); color: var(--text-muted); }
+  .champ b { color: var(--text); }
+  .key { font: .76rem var(--font-sans); color: var(--text-muted); margin: 1rem 0 0; }
+  @media (max-width: 900px) {
+    .br { grid-template-columns: 1fr; gap: 1.25rem; }
+    .center { order: 2; max-width: 15rem; margin: 0 auto; width: 100%; }
+    .center :global(.trophy) { width: 120px; height: 120px; }
+    .right { order: 3; }
+    .semi::after { display: none; }
+  }
+</style>

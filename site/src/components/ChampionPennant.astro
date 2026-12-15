@@ -1,0 +1,54 @@
+---
+// The championship banner: one design everywhere it appears (the Fieldhouse rafters,
+// the Scorebook's championship page). Forest felt, gold trim and lettering on a gold
+// hanging rod. Reserved for champions: no other page uses banners or pennants.
+interface Props {
+  season: number;
+  name: string;            // champion's name as shown on the banner
+  team?: string;
+  open?: boolean;          // season still being played
+  size?: "rafter" | "hero";
+  id?: string;
+}
+const { season, name, team, open = false, size = "rafter", id } = Astro.props;
+---
+<div class:list={["pennant", size, { open }]} id={id}>
+  <span class="rod" aria-hidden="true"></span>
+  <div class="trim">
+    <div class="cloth">
+      <span class="assoc">FFFF</span>
+      <span class="champs">{open ? "In progress" : "Champions"}</span>
+      <span class="year">{season}</span>
+      <span class="rule" aria-hidden="true"></span>
+      <span class="who">{name}</span>
+      {team && <span class="team">{team}</span>}
+    </div>
+  </div>
+</div>
+
+<style>
+  .pennant { position: relative; display: flex; flex-direction: column; align-items: center; font-size: 16px; padding-top: .55em; }
+  .pennant.hero { font-size: 21px; width: 11em; }
+  .rod { position: absolute; top: .3em; left: -.45em; right: -.45em; height: .38em; border-radius: .2em; z-index: 1;
+    background: linear-gradient(180deg, #f2dc8c, #b98f24 55%, #8a6714); box-shadow: 0 2px 3px rgb(0 0 0 / .35); }
+  .rod::before, .rod::after { content: ""; position: absolute; top: 50%; width: .62em; height: .62em; margin-top: -.31em; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fbeeb6, #c89c2c 55%, #7d5d12); }
+  .rod::before { left: -.4em; }
+  .rod::after { right: -.4em; }
+  .trim, .cloth { clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%); }
+  .trim { width: 100%; padding: .22em; background: linear-gradient(160deg, #e9cd6c, #a98019 50%, #d9b54a);
+    filter: drop-shadow(0 6px 6px rgb(0 0 0 / .25)); }
+  .cloth { display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 14em;
+    padding: 1.1em .5em 2.9em; color: #e6c766; background-color: #1f3d2b;
+    background-image: var(--grain), repeating-linear-gradient(0deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, rgb(255 255 255 / .05), transparent 40%, rgb(0 0 0 / .18));
+    box-shadow: inset 0 .5em 0 -.3em rgb(0 0 0 / .25); }
+  .pennant.open .cloth { background-color: #6f6a5c; color: #ece5d2; }
+  .pennant.open .trim { background: #a59d88; }
+  .assoc { font-family: var(--font-sans); font-size: .55em; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }
+  .champs { font-family: var(--font-varsity); font-size: .78em; letter-spacing: .1em; text-transform: uppercase; margin-top: .3em; }
+  .year { font-family: var(--font-varsity); font-size: 2.35em; line-height: 1.05; margin: .25em 0 .15em; text-shadow: 0 1px 0 rgb(0 0 0 / .4); }
+  .rule { width: 2.6em; height: 1px; background: currentColor; opacity: .6; margin: 0 0 .5em; }
+  .who { font-family: var(--font-varsity); font-size: .84em; line-height: 1.2; color: #f6efdd; letter-spacing: .03em; }
+  .team { font-family: var(--font-serif); font-style: italic; font-size: .72em; line-height: 1.25; margin-top: .4em; color: #e3d6b2; }
+</style>

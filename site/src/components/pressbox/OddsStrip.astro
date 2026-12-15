@@ -1,0 +1,55 @@
+---
+// Title odds in one strip (teams still alive, best first), with the round-by-round
+// table one click away.
+import { playoffView } from "../../lib/playoffs";
+import TitleOdds from "./TitleOdds.astro";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const alive = p.odds.filter((o) => o.title > 0);
+const pct = (x: number) => (x >= 0.995 && x < 1 ? ">99%" : x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`);
+const when = week === p.reg ? "Before the quarterfinals" : week === p.reg + 1 ? "Before the semifinals" : "Before the championship";
+---
+{alive.length > 0 && (
+  <div class="os">
+    <div class="strip">
+      <p class="tag"><span>Title odds</span><small>{when}</small></p>
+      <ol>
+        {alive.map((o) => <li><span class="nm">{o.name}</span> <b>{pct(o.title)}</b></li>)}
+      </ol>
+    </div>
+    <details>
+      <summary>Round by round</summary>
+      <TitleOdds season={season} week={week} />
+    </details>
+  </div>
+)}
+
+<style>
+  .os { padding: .5rem 0 1.5rem; }
+  .strip { display: flex; align-items: stretch; border: 1.5px solid var(--forest); border-radius: 6px; overflow: hidden; background: #fdfbf6; }
+  .tag { margin: 0; flex: none; display: flex; flex-direction: column; justify-content: center; padding: .6rem 2.2rem .6rem 1.2rem;
+    background: var(--forest); color: #f3ead7; clip-path: polygon(0 0, calc(100% - 1.2rem) 0, 100% 50%, calc(100% - 1.2rem) 100%, 0 100%); }
+  .tag span { font: italic 700 1.6rem var(--font-serif); line-height: 1.05; }
+  .tag small { font: 600 .62rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: #d9c98f; margin-top: .2rem; }
+  ol { list-style: none; margin: 0; padding: .5rem 1rem; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; gap: .3rem 0; }
+  li { padding: .15rem 1rem; white-space: nowrap; text-align: center; }
+  li:not(:nth-child(4n + 1)) { border-left: 1px solid var(--rule); }
+  .nm { font: 700 1.2rem var(--font-serif); }
+  b { font-family: var(--font-athletic); font-weight: 700; font-size: 1.6rem; color: var(--stat-gold); margin-left: .3rem; }
+  details { margin-top: .6rem; }
+  summary { cursor: pointer; font: 600 .82rem var(--font-sans); color: var(--forest); width: max-content; }
+  details[open] summary { margin-bottom: .8rem; }
+  details :global(.to) { max-width: 48rem; }
+  @media (max-width: 700px) {
+    .strip { flex-direction: column; }
+    .tag { clip-path: none; padding: .5rem .9rem; flex-direction: row; align-items: baseline; gap: .7rem; }
+    .tag span { font-size: 1.25rem; }
+    ol { grid-template-columns: 1fr 1fr; padding: .4rem .5rem; }
+    li { padding: .15rem .6rem; text-align: left; }
+    li:not(:nth-child(4n + 1)) { border-left: 0; }
+    .nm { font-size: 1.05rem; }
+    b { font-size: 1.3rem; }
+  }
+</style>

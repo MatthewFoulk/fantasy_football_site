@@ -1,0 +1,63 @@
+---
+// Playoff-only highlights for a round: top score, closest finish, the biggest seed
+// upset and the best score that still went home. Only this round's playoff games count.
+import { roundHighlights, ROUNDS, playoffView } from "../../lib/playoffs";
+import { fmt } from "../../lib/data";
+import Icon from "./Icon.astro";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const h = roundHighlights(season, week);
+const round = ROUNDS[week - playoffView(season, week).reg - 1] ?? "Round";
+---
+{h && (
+  <section class="rh" aria-labelledby="rh-h">
+    <h2 id="rh-h" class="sec"><span>{round} highlights</span></h2>
+    <div class="tiles">
+      <article class="tile" style="--c: var(--stat-gold)">
+        <h3><Icon name="football" /> <span>Top score</span></h3>
+        <div class="num">{fmt(h.top.points)}</div>
+        <p class="who">{h.top.name}</p>
+      </article>
+      <article class="tile" style="--c: var(--stat-blue)">
+        <h3><Icon name="stopwatch" /> <span>Closest finish</span></h3>
+        <div class="num">{fmt(h.closest.margin)}</div>
+        <p class="who">{h.closest.w.name} over {h.closest.l.name}</p>
+      </article>
+      <article class="tile" style="--c: var(--stat-orange)">
+        <h3><Icon name="climb" /> <span>Seed upset</span></h3>
+        {h.upset
+          ? <><div class="num">#{h.upset.w.seed} <small>over</small> #{h.upset.l.seed}</div><p class="who">{h.upset.w.name}</p></>
+          : <><div class="num none">None</div><p class="who">Every higher seed won</p></>}
+      </article>
+      <article class="tile" style="--c: var(--stat-red)">
+        <h3><Icon name="out" /> <span>Best score eliminated</span></h3>
+        <div class="num">{fmt(h.out.points)}</div>
+        <p class="who">{h.out.name}</p>
+      </article>
+    </div>
+  </section>
+)}
+
+<style>
+  .rh { padding: 1.75rem 0 1.5rem; }
+  .sec { display: flex; align-items: center; gap: 1.25rem; font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48;
+    font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.02em; color: var(--forest); margin: 0 0 1.1rem; }
+  .sec::before, .sec::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile { text-align: center; padding: .25rem 1rem; }
+  .tile + .tile { border-left: 1px solid var(--rule); }
+  h3 { display: flex; align-items: center; justify-content: center; gap: .55rem; margin: 0 0 .35rem; font: 600 .82rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; }
+  h3 :global(.icon) { color: var(--c); flex: none; }
+  .num { font-family: var(--font-athletic); font-weight: 800; font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: 1; color: var(--c); font-variant-numeric: lining-nums; }
+  .num small { font-size: .55em; font-weight: 600; }
+  .num.none { color: var(--text-muted); }
+  .who { margin: .4rem 0 0; font: italic 1.1rem var(--font-serif); }
+  @media (max-width: 800px) {
+    .tiles { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .tile:nth-child(3) { border-left: 0; }
+    .tile { padding: .25rem .5rem; }
+    h3 { font-size: .68rem; gap: .3rem; letter-spacing: .06em; }
+    h3 :global(.icon) { width: 22px; height: 22px; }
+  }
+</style>

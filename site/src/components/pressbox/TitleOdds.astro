@@ -1,16 +1,14 @@
 ---
-// Title odds by round for every playoff team, as of this week (FFFF model).
+// Title odds by round for every playoff team, as of this week (FFFF model). Sits under the odds strip.
 import { playoffView, backtest } from "../../lib/playoffs";
 
 interface Props { season: number; week: number }
 const { season, week } = Astro.props;
 const p = playoffView(season, week);
 const pct = (x: number) => (x >= 0.995 && x < 1 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`);
-const when = week === p.reg ? "before the quarterfinals" : week === p.reg + 1 ? "before the semifinals" : "before the championship";
 ---
 {p.odds.length > 0 && (
   <div class="to">
-    <h3>Path to the title <span>Odds {when}</span></h3>
     <table>
       <thead><tr><th class="num">Seed</th><th>Manager</th><th class="num">Semis</th><th class="num">Final</th><th>Champion</th></tr></thead>
       <tbody>
@@ -31,8 +29,6 @@ const when = week === p.reg ? "before the quarterfinals" : week === p.reg + 1 ? 
 
 <style>
   .to { font-family: var(--font-sans); }
-  h3 { font: 700 1.2rem var(--font-sans); margin: 0 0 .6rem; display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
-  h3 span { font: italic 400 1rem var(--font-serif); color: var(--text-muted); }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   thead th { background: var(--forest); color: #f3ead7; font: 600 .72rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; padding: .5rem; text-align: left; border: 0; }
   td { padding: .4rem .5rem; border-bottom: 1px solid #e3ddcf; }

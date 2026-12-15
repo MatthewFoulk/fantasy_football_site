@@ -3,7 +3,7 @@
 // Bracket shape (checked against every season): 1v8 and 4v5 meet in one semifinal,
 // 2v7 and 3v6 in the other. Model odds exist from 2018 (ESPN projections start then).
 import model from "../data/model.json";
-import { getSeason, seasons, shortName, teamMap } from "./data";
+import { getSeason, ownerName, seasons, shortName, teamMap } from "./data";
 
 const SD = model.params.game_spread_sd;
 const expected = new Map(model.expectations.rows.map((r) => [`${r[0]}-${r[1]}-${r[2]}`, r[3] as number]));
@@ -23,7 +23,7 @@ export function winChance(season: number, w: number, a: number, b: number) {
 }
 export const expectedScore = (season: number, w: number, t: number) => expected.get(`${season}-${w}-${t}`) ?? null;
 
-export type Side = { id: number; seed: number; name: string; team: string; points: number | null; won: boolean };
+export type Side = { id: number; seed: number; name: string; full: string; team: string; points: number | null; won: boolean };
 export type BGame = { round: number; week: number; a: Side | null; b: Side | null; played: boolean; chanceA: number | null; upset: boolean };
 
 // Back-test of the current model (leave one season out), for notes on the page.
@@ -51,7 +51,8 @@ export function playoffView(season: number, week: number) {
   const bySeed = new Map(data.teams.filter((t) => t.playoff_seed && t.playoff_seed <= 8).map((t) => [t.playoff_seed!, t.team_id]));
   const seedOf = (id: number) => teams.get(id)?.playoff_seed ?? 0;
   const side = (id: number, points: number | null, won: boolean): Side =>
-    ({ id, seed: seedOf(id), name: shortName(teams.get(id)?.owner_key), team: teams.get(id)?.team_name ?? "", points, won });
+    ({ id, seed: seedOf(id), name: shortName(teams.get(id)?.owner_key), full: ownerName(teams.get(id)?.owner_key),
+       team: teams.get(id)?.team_name ?? "", points, won });
 
   const findGame = (w: number, a: number) =>
     data.games.find((g) => g.week === w && g.game_type === "playoff" && (g.team_id === a || g.opponent_id === a));
@@ -73,8 +74,9 @@ export function playoffView(season: number, week: number) {
     const aWon = played && ((ap ?? 0) !== (bp ?? 0) ? (ap ?? 0) > (bp ?? 0)
       : advanced(x) || (!advanced(y) && (g!.team_id === x ? g!.result === "W" : g!.result === "L")));
     const chanceA = winChance(season, w, x, y);
+    // an upset is the lower seed winning (works for every season, model or not)
     return { round, week: w, a: side(x, ap, aWon), b: side(y, bp, played && !aWon), played, chanceA,
-      upset: played && chanceA != null && (aWon ? chanceA < 0.5 : chanceA > 0.5) };
+      upset: played && (aWon ? seedOf(x) > seedOf(y) : seedOf(y) > seedOf(x)) };
   };
   const scheduled = (w: number) => data.games.filter((g) => g.week === w && g.game_type === "playoff" && g.opponent_id != null)
     .map((g) => [g.team_id, g.opponent_id!] as [number, number]);
@@ -111,6 +113,38 @@ export function playoffView(season: number, week: number) {
     .map((r) => ({ ...side(r[2], null, false), semis: r[4], final: r[5], title: r[6] }))
     .sort((a, b) => b.title - a.title || a.seed - b.seed);
 
-  return { reg, games, qf, sf, fin, champion, thisRound, nextRound, odds, hasModel: season >= 2018 };
+  // the champion's road: regular-season record, then each playoff win
+  let road: { label: string; detail: string }[] = [];
+  if (champion) {
+    const st = data.standings[String(reg)]?.find((r) => r.team_id === champion.id);
+    const rec = st ? `${st.wins}–${st.losses}${st.ties ? `–${st.ties}` : ""}` : "";
+    road = [{ label: "Regular season", detail: `${rec}${rec ? " · " : ""}No. ${champion.seed} seed` },
+      ...[qf, sf, fin].map((round, i) => {
+        const g = round.find((x) => x.a?.id === champion.id || x.b?.id === champion.id)!;
+        const opp = g.a!.id === champion.id ? g.b! : g.a!;
+        const me = g.a!.id === champion.id ? g.a! : g.b!;
+        return { label: ROUNDS[i], detail: `Def. ${opp.name} ${fmtPts(me.points)}–${fmtPts(opp.points)}` };
+      })];
+  }
+
+  return { reg, games, qf, sf, fin, champion, thisRound, nextRound, odds, road, hasModel: season >= 2018 };
+}
+
+const fmtPts = (n: number | null) => (n == null ? "" : n.toFixed(2));
+
+/** Playoff-only highlights for a round's page: top score, closest finish, biggest seed upset, best losing score. */
+export function roundHighlights(season: number, week: number) {
+  const games = playoffView(season, week).thisRound.filter((g) => g.played);
+  if (!games.length) return null;
+  const sides = games.flatMap((g) => [g.a!, g.b!]);
+  const top = sides.reduce((x, y) => ((y.points ?? 0) > (x.points ?? 0) ? y : x));
+  const pairs = games.map((g) => {
+    const [w, l] = g.a!.won ? [g.a!, g.b!] : [g.b!, g.a!];
+    return { w, l, margin: Math.abs((w.points ?? 0) - (l.points ?? 0)), upset: g.upset };
+  });
+  const closest = pairs.reduce((x, y) => (y.margin < x.margin ? y : x));
+  const upset = pairs.filter((p) => p.upset).sort((x, y) => (y.w.seed - y.l.seed) - (x.w.seed - x.l.seed))[0] ?? null;
+  const out = pairs.map((p) => p.l).reduce((x, y) => ((y.points ?? 0) > (x.points ?? 0) ? y : x));
+  return { top, closest, upset, out };
 }
 export type PlayoffView = ReturnType<typeof playoffView>;

@@ -1,0 +1,105 @@
+---
+// Championship week: the champion, their banner (the same one that hangs in the
+// Fieldhouse), the final score, the road to the title, and the full bracket.
+// Only the champion gets a banner; the runner-up gets the plain treatment.
+import { playoffView } from "../../lib/playoffs";
+import { fmt } from "../../lib/data";
+import ChampionPennant from "../ChampionPennant.astro";
+import Trophy from "./Trophy.astro";
+import Bracket from "./Bracket.astro";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const f = p.fin[0];
+const champ = p.champion;
+const runner = champ && f.a && f.b ? (f.a.id === champ.id ? f.b : f.a) : null;
+---
+{champ && (
+  <section class="fin" aria-labelledby="fin-h">
+    <p class="kicker"><span>{season} <i aria-hidden="true">★</i> League champion</span></p>
+    <h2 id="fin-h">{champ.full}</h2>
+
+    <div class="duel">
+      <div class="pen"><ChampionPennant size="hero" season={season} name={champ.full} team={champ.team} /></div>
+      <div class="side win">
+        <p class="who">#{champ.seed} {champ.name}</p>
+        <p class="team">{champ.team}</p>
+        <p class="pts">{fmt(champ.points)}</p>
+      </div>
+      <div class="mid">
+        <Trophy size={190} uid={`fin-${season}`} />
+        <p class="lbl">Final</p>
+      </div>
+      {runner && (
+        <div class="side lose">
+          <p class="who">#{runner.seed} {runner.name}</p>
+          <p class="team">{runner.team}</p>
+          <p class="pts">{fmt(runner.points)}</p>
+        </div>
+      )}
+      <div class="spacer" aria-hidden="true"></div>
+    </div>
+
+    <h3 class="road-h"><span>The road to the title</span></h3>
+    <ol class="road">
+      {p.road.map((r) => (
+        <li><span class="dot" aria-hidden="true">★</span><b>{r.label}</b><em>{r.detail}</em></li>
+      ))}
+    </ol>
+
+    <p class="fh"><a href={`/history/#banner-${season}`}>See the {season} banner hanging in the Fieldhouse →</a></p>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <h3 id="how-h" class="road-h"><span>How the bracket played out</span></h3>
+    <Bracket season={season} week={week} trophy={false} />
+  </section>
+)}
+
+<style>
+  .fin { padding: 1.75rem 0 1rem; text-align: center; }
+  .kicker { display: flex; align-items: center; gap: 1rem; margin: 0 auto; max-width: 46rem;
+    font: 700 .95rem var(--font-serif); letter-spacing: .32em; text-transform: uppercase; color: var(--forest); }
+  .kicker::before, .kicker::after { content: ""; flex: 1; border-top: 1px solid #c9a227; }
+  .kicker i { color: var(--stat-gold); font-style: normal; margin: 0 .3em; }
+  h2 { margin: .7rem 0 1.4rem; font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: clamp(2.8rem, 8vw, 5.2rem); letter-spacing: -.035em; line-height: 1; color: var(--forest); }
+
+  /* banner | champion | trophy | runner-up | empty column the banner's width, so the score line sits centered */
+  .duel { display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto minmax(0, 1fr) 15rem; align-items: center; gap: 1.5rem; margin: 0 auto; }
+  .pen { justify-self: center; }
+  .side p { margin: 0; }
+  .who { font: 800 clamp(1.5rem, 3vw, 2.1rem) var(--font-serif); color: var(--forest); letter-spacing: -.02em; }
+  .team { font: italic 1.15rem var(--font-serif); color: var(--text-muted); padding-bottom: .5rem; border-bottom: 1px solid #c9a227; margin: .1rem auto .4rem !important; max-width: 14rem; }
+  .pts { font-family: var(--font-athletic); font-weight: 800; font-size: clamp(3.4rem, 7vw, 5.4rem); line-height: 1; font-variant-numeric: lining-nums; }
+  .win .pts { color: var(--win); }
+  .lose .who { color: var(--text); }
+  .lose .pts { color: var(--text-muted); }
+  .mid { display: flex; flex-direction: column; align-items: center; }
+  .lbl { margin: .2rem 0 0; display: flex; align-items: center; gap: .6rem; font: 700 .8rem var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--forest); }
+  .lbl::before, .lbl::after { content: ""; width: 1.6rem; border-top: 1px solid #c9a227; }
+
+  .road-h { display: flex; align-items: center; gap: 1.25rem; margin: 2.2rem 0 1.2rem; font: italic 800 clamp(1.5rem, 3.2vw, 2.2rem) var(--font-serif); color: var(--forest); letter-spacing: -.02em; }
+  .road-h::before, .road-h::after { content: ""; flex: 1; border-top: 1px solid #c9a227; }
+  .road { list-style: none; margin: 0 auto; padding: 0; max-width: 60rem; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+  .road::before { content: ""; position: absolute; top: 1.2rem; left: 12.5%; right: 12.5%; border-top: 2px solid #c9a227; }
+  .road li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 0 .4rem; }
+  .dot { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; color: #fff8dc;
+    background: radial-gradient(circle at 35% 30%, #f0d77f, #b98f24 70%); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px #c9a227; margin-bottom: .45rem; }
+  .road b { font: 700 .78rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; }
+  .road em { font: italic 1.05rem var(--font-serif); }
+  .fh { margin: 2rem 0 0; }
+  .fh a { font: 1.15rem var(--font-serif); color: var(--forest); text-underline-offset: 4px; }
+  .how { padding: .5rem 0 1rem; }
+
+  @media (max-width: 800px) {
+    .duel { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .pen { grid-column: 1 / -1; justify-self: center; }
+    .kicker { letter-spacing: .16em; font-size: .8rem; }
+    .pen :global(.pennant.hero) { font-size: 17px; }
+    .mid, .spacer { display: none; }
+    .road { grid-template-columns: 1fr 1fr; row-gap: 1.25rem; }
+    .road::before { display: none; }
+  }
+</style>

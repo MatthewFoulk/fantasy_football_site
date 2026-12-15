@@ -1,0 +1,37 @@
+---
+// The playoff view shared by the week 14 preview, the quarterfinals and the semifinals:
+// the bracket around the trophy, the round's playoff-only highlights, title odds.
+import { playoffView } from "../../lib/playoffs";
+import Bracket from "./Bracket.astro";
+import RoundHighlights from "./RoundHighlights.astro";
+import OddsStrip from "./OddsStrip.astro";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const odds = p.hasModel;
+const sub = week === p.reg
+  ? (odds ? "Quarterfinal win chances" : "The quarterfinal matchups")
+  : week === p.reg + 1
+    ? (odds ? "Quarterfinal results · semifinal win chances" : "Quarterfinal results")
+    : (odds ? "Semifinal results · championship win chances" : "Semifinal results");
+---
+<section class="pp" aria-labelledby="pp-h">
+  <header>
+    <h2 id="pp-h">The championship bracket</h2>
+    <p><span>{sub}</span></p>
+  </header>
+  <Bracket season={season} week={week} />
+  <RoundHighlights season={season} week={week} />
+  <OddsStrip season={season} week={week} />
+</section>
+
+<style>
+  .pp { padding: 1.5rem 0 .5rem; }
+  header { text-align: center; margin-bottom: 1.4rem; }
+  h2 { margin: 0; font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -.03em; color: var(--forest); line-height: 1.05; }
+  header p { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .4rem auto 0; max-width: 40rem;
+    font: italic 1.1rem var(--font-serif); color: var(--text-muted); }
+  header p::before, header p::after { content: ""; flex: 1; border-top: 1px solid #c9a227; opacity: .7; }
+</style>

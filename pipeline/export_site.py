@@ -38,10 +38,22 @@ def write(name, data):
     print(f"site/src/data/{name}: {path.stat().st_size / 1024:.0f} KB")
 
 
+def fix_text(s):
+    """Undo mojibake in ESPN text: UTF-8 bytes read as Latin-1 ("Ã\xa0 nouveau" -> "à nouveau")."""
+    if not isinstance(s, str) or "Ã" not in s:
+        return s
+    try:
+        return s.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return s
+
+
 def export_season(con, season):
     teams = rows(con, """
         SELECT team_id, team_name, abbrev, owner_key, is_placeholder, playoff_seed, final_rank
         FROM team_seasons WHERE season = ? ORDER BY team_id""", [season])
+    for t in teams:
+        t["team_name"] = fix_text(t["team_name"])
     games = rows(con, """
         SELECT week, matchup_id, team_id, opponent_id, points, opponent_points, result,
                game_type, is_complete

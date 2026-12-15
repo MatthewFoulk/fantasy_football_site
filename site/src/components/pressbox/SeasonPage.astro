@@ -2,8 +2,9 @@
 // The Scorebook: the statistical snapshot of one week, as it stood that week.
 // Regular weeks: header + week picker, the week's highlights, every score that week,
 // standings with season progression, and the season's leaders so far. The last
-// regular week adds the playoff picture; playoff rounds show only round results,
-// the bracket and title odds (consolation games appear nowhere on the site).
+// regular week (14) adds a toggle to the playoff preview; the quarterfinals and
+// semifinals show the same bracket view; the championship gets its own finale.
+// Consolation games appear nowhere on the site.
 import { seasonView, scorebookData } from "../../lib/season";
 import ScorebookHeader from "./ScorebookHeader.astro";
 import WeekHighlights from "./WeekHighlights.astro";
@@ -12,10 +13,8 @@ import StandingsBoard from "./StandingsBoard.svelte";
 import SeasonLeaders from "./SeasonLeaders.astro";
 import { weeksBySeason } from "../../lib/season";
 import { phaseOf } from "../../lib/playoffs";
-import PlayoffBracket from "./PlayoffBracket.astro";
-import TitleOdds from "./TitleOdds.astro";
-import RoundResults from "./RoundResults.astro";
-import ChampionBanner from "./ChampionBanner.astro";
+import PlayoffPanel from "./PlayoffPanel.astro";
+import ChampionFinale from "./ChampionFinale.astro";
 
 interface Props { season: number; week: number; issue?: { href: string; headline: string } }
 const { season, week, issue } = Astro.props;
@@ -48,33 +47,49 @@ const prevWeek = done.includes(week - 1) ? week - 1 : null;
 const label = (w: number) => (w <= v.meta.regular_season_weeks ? `Week ${w}` : ["Quarterfinals", "Semifinals", "Championship"][w - v.meta.regular_season_weeks - 1] ?? `Week ${w}`);
 ---
 <ScorebookHeader season={season} week={week} issueHref={issue?.href} />
-{phase === "champion" && <ChampionBanner season={season} week={week} />}
-{inSeason && <WeekHighlights season={season} week={week} />}
-{inSeason && <WeeklyScoring client:visible dots={d.dots} domain={d.domain} avg={d.avg} matchups={d.matchups} />}
-{!inSeason && <RoundResults season={season} week={week} />}
-{phase !== "regular" && (
-  <section class="po" aria-labelledby="po-h">
-    <h2 id="po-h" class="sec">{phase === "preview" ? "The playoff picture" : phase === "champion" ? "The bracket" : "The bracket so far"}</h2>
-    <div class:list={["po-grid", { solo: phase === "champion" }]}>
-      <PlayoffBracket season={season} week={week} />
-      {phase !== "champion" && <TitleOdds season={season} week={week} />}
-    </div>
-  </section>
+{phase === "preview" && (
+  <div class="views" role="tablist" aria-label="Week 14 view">
+    <button type="button" role="tab" data-view="regular" aria-selected="true">Regular season</button>
+    <button type="button" role="tab" data-view="playoffs" aria-selected="false">Playoff preview</button>
+  </div>
 )}
 {inSeason && (
-  <StandingsBoard client:visible rows={rows} series={d.series} weeks={d.weeks} cut={v.playoffSpots} week={week} final={phase === "preview"} />
+  <div id="view-regular" data-panel="regular">
+    <WeekHighlights season={season} week={week} />
+    <WeeklyScoring client:visible dots={d.dots} domain={d.domain} avg={d.avg} matchups={d.matchups} />
+    <StandingsBoard client:visible rows={rows} series={d.series} weeks={d.weeks} cut={v.playoffSpots} week={week} final={phase === "preview"} />
+    <SeasonLeaders season={season} week={week} />
+  </div>
 )}
-{inSeason && <SeasonLeaders season={season} week={week} />}
+{phase === "preview" && <div id="view-playoffs" data-panel="playoffs" hidden><PlayoffPanel season={season} week={week} /></div>}
+{phase === "playoffs" && <PlayoffPanel season={season} week={week} />}
+{phase === "champion" && <ChampionFinale season={season} week={week} />}
 <nav class="foot" aria-label="Page">
   {prevWeek ? <a href={`/season/${season}/week-${prevWeek}/`}>← {label(prevWeek)}</a> : <span></span>}
   <a href="#top">Back to top ↑</a>
 </nav>
 
+<script>
+  // Week 14: regular season by default, the playoff preview on #playoffs (linkable).
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".views [data-view]");
+  const show = (view: string) => {
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === view)));
+    document.querySelectorAll<HTMLElement>("[data-panel]").forEach((el) => (el.hidden = el.dataset.panel !== view));
+  };
+  if (tabs.length) {
+    tabs.forEach((t) => t.addEventListener("click", () => {
+      show(t.dataset.view!);
+      history.replaceState(null, "", t.dataset.view === "playoffs" ? "#playoffs" : location.pathname);
+    }));
+    if (location.hash === "#playoffs") show("playoffs");
+  }
+</script>
+
 <style>
   .foot { display: flex; justify-content: space-between; border-top: 1.5px solid var(--forest); margin-top: 1rem; padding-top: 1rem; font-family: var(--font-serif); font-size: 1.1rem; }
   .foot a { color: var(--text); text-underline-offset: 4px; }
-  .po { padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--rule); }
-  .sec { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 48; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.025em; color: var(--forest); margin: 0 0 1rem; }
-  .po-grid { display: grid; gap: 2rem; }
-  .po-grid > :global(.to) { max-width: 48rem; }
+  .views { display: flex; justify-content: center; gap: 0; margin: 1.25rem auto .25rem; width: max-content; border: 1.5px solid var(--forest); border-radius: 999px; padding: 3px; }
+  .views button { border: 0; background: none; cursor: pointer; padding: .5rem 1.3rem; border-radius: 999px; font: 600 .9rem var(--font-sans); color: var(--forest); letter-spacing: .02em; }
+  .views button[aria-selected="true"] { background: var(--forest); color: #f3ead7; }
+  .views button:focus-visible { outline: 2px solid var(--stat-gold); outline-offset: 2px; }
 </style>
