@@ -26,6 +26,8 @@
   });
   const lo = $derived(placed[0]);
   const hi = $derived(placed.at(-1));
+  // a label sits above the tallest stack under its own width, so nearby dots never cover it
+  const labelY = (e: { x: number; y: number }) => Math.min(e.y, ...placed.filter((o) => Math.abs(o.x - e.x) < 34).map((o) => o.y));
 </script>
 
 <section class="ws" aria-labelledby="ws-h">
@@ -48,8 +50,8 @@
       <text x={x(avg)} y={14} text-anchor="middle" class="lab">Average</text>
       {#each [lo, hi] as e}
         {#if e}
-          <text x={e.x} y={e.y - r - 22} text-anchor="middle" class="lab">{e.owner}</text>
-          <text x={e.x} y={e.y - r - 8} text-anchor="middle" class="lab">{f2(e.points)}</text>
+          <text x={e.x} y={labelY(e) - r - 22} text-anchor="middle" class="lab">{e.owner}</text>
+          <text x={e.x} y={labelY(e) - r - 8} text-anchor="middle" class="lab">{f2(e.points)}</text>
         {/if}
       {/each}
       {#each placed as d (d.id)}
