@@ -23,17 +23,27 @@ class EspnError(Exception):
     pass
 
 
+# Seasons that need another manager's cookies (a year the default account wasn't in
+# the league). The value names a suffix in .env: ESPN_S2_<suffix> / ESPN_SWID_<suffix>.
+COOKIE_PROFILE_BY_SEASON = {2019: "DAD"}
+
+
 def load_credentials(season: int | None = None) -> tuple[int, dict]:
     """Return (league_id, cookies) from .env, normalizing the SWID braces.
 
-    A season can use another manager's cookies (e.g. a year you weren't in the
-    league) via ESPN_S2_<season> and ESPN_SWID_<season>; otherwise the defaults apply.
+    A season can use another manager's cookies via ESPN_S2_<season> and
+    ESPN_SWID_<season>, or via a profile in COOKIE_PROFILE_BY_SEASON; otherwise
+    the defaults apply.
     """
     load_dotenv()
+    suffixes = [s for s in (season, COOKIE_PROFILE_BY_SEASON.get(season)) if s]
 
     def env(name):
-        value = os.environ.get(f"{name}_{season}") if season else None
-        return (value or os.environ.get(name, "")).strip().strip("\"'")
+        for suffix in suffixes:
+            value = os.environ.get(f"{name}_{suffix}")
+            if value:
+                return value.strip().strip("\"'")
+        return os.environ.get(name, "").strip().strip("\"'")
 
     league_id = env("ESPN_LEAGUE_ID")
     espn_s2 = env("ESPN_S2")

@@ -69,7 +69,7 @@ WITH checks AS (
     WHERE g.result <> w.result AND NOT g.is_placeholder_game
 
     UNION ALL
-    SELECT 'starters'' points add up to the game score (2018+; 2019 needs that season''s cookies)', 'warning',
+    SELECT 'starters'' points add up to the game score (2018+)', 'warning',
            COUNT(*), ANY_VALUE(g.season || ' wk ' || g.week || ' team ' || g.team_id || ': ' || l.starter_points || ' vs ' || g.points)
     FROM games g JOIN lineup_totals l USING (season, week, team_id)
     WHERE g.is_complete AND NOT g.is_placeholder_team AND g.season >= 2018

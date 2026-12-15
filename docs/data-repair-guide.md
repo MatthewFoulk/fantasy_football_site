@@ -81,9 +81,10 @@ for review before anything is overridden.
   the rest of the roster is listed as bench without points. ESPN has lost some
   old player records: in 14–27% of 2009–2016 team-weeks a starter is missing, so
   the lineup total falls short of the score. Game scores are unaffected.
-- **2019:** needs a manager who was in the league that season. With other
-  cookies, lineups don't reconcile. Fix: add `ESPN_S2_2019` / `ESPN_SWID_2019`
-  to `.env`, then run `pipeline/fetch_players.py 2019 --refresh`.
+- **2019:** needs cookies from a manager who was in the league that season; with
+  other cookies, lineups don't reconcile. Fixed: `.env` holds a second manager's
+  cookies as `ESPN_S2_DAD` / `ESPN_SWID_DAD`, and `COOKIE_PROFILE_BY_SEASON` in
+  `pipeline/espn_client.py` points 2019 at them. All 224 team-weeks now reconcile.
 
 ### 8. Current-season-only data
 ESPN serves the activity log (adds, drops, lineup moves, team name changes),
@@ -112,8 +113,8 @@ saves them; once ESPN starts a new season, earlier ones are gone.
 
 ## What ESPN provides, by year
 See `reports/espn_data_availability.md`. In short: scores, playoffs, drafts and
-settings for every season since 2009; lineups 2009–2018 and 2020+; projections
-and transactions 2018 and 2020+; 2019 has scores and playoffs only.
+settings for every season since 2009; lineups, projections and transactions 2018+
+(2019 via a second manager's cookies); lineups only, without projections, before 2018.
 
 ## To fix later: playoff format history
 
