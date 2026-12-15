@@ -35,10 +35,12 @@ copy .env.example .env   # then fill in your league ID and ESPN cookies
 ```
 .venv\Scripts\python pipeline\fetch_espn.py    # current season from ESPN (--all for every season)
 .venv\Scripts\python pipeline\fetch_players.py # rosters, player points, drafts, transactions (--all once)
+.venv\Scripts\python pipeline\fetch_projections.py # ESPN projections for the weeks left (dated snapshot)
 .venv\Scripts\python pipeline\stage_espn.py    # raw ESPN JSON -> data/espn/*.csv
 .venv\Scripts\python pipeline\stage_players.py # raw player data -> data/espn/*.csv
 .venv\Scripts\python pipeline\fetch_logos.py   # download team logos, log changes (after stage_espn)
 .venv\Scripts\python pipeline\build_db.py      # CSVs -> data/league.duckdb, then data checks
+.venv\Scripts\python pipeline\model_projections.py # FFFF projection model -> data/model/ (back-test, odds)
 ```
 
 ## Build the site

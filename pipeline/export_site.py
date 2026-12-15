@@ -10,10 +10,13 @@ Writes:
   scores.json        every completed game score (compact rows), for records and charts
   season_<year>.json teams, every game, and standings after each week
   playoff_odds.json  ESPN's playoff odds by week (saved since 2026 week 14)
+  model.json         FFFF projection model (pipeline/model_projections.py): expected score
+                     per team-week since 2018 and playoff bracket odds by round
 
 Usage:  python pipeline/export_site.py   (after build_db.py)
 """
 
+import csv
 import json
 
 import duckdb
@@ -64,6 +67,26 @@ def export_season(con, season):
     return {"season": season, "teams": teams, "games": games, "standings": by_week}
 
 
+def export_model():
+    """The projection model's outputs, read from data/model/ (skipped if the model hasn't run)."""
+    model = ROOT / "data" / "model"
+    if not (model / "model_params.json").exists():
+        return
+    params = json.loads((model / "model_params.json").read_text(encoding="utf-8"))
+    with (model / "team_expectations.csv").open(encoding="utf-8", newline="") as f:
+        exp = [[int(r["season"]), int(r["week"]), int(r["team_id"]), float(r["expected"]),
+                float(r["espn_best_lineup"]), float(r["team_form"])] for r in csv.DictReader(f)]
+    with (model / "bracket_odds.csv").open(encoding="utf-8", newline="") as f:
+        bracket = [[int(r["season"]), int(r["as_of_week"]), int(r["team_id"]), int(r["seed"]),
+                    float(r["reach_semis"]), float(r["reach_final"]), float(r["win_title"])] for r in csv.DictReader(f)]
+    write("model.json", {
+        "params": {k: params[k] for k in ("version", "fitted_on", "expected_score", "weights", "game_spread_sd",
+                                          "projection_snapshot", "backtest_leave_one_season_out")},
+        "expectations": {"columns": ["season", "week", "team_id", "expected", "espn_best_lineup", "team_form"], "rows": exp},
+        "bracket": {"columns": ["season", "as_of_week", "team_id", "seed", "reach_semis", "reach_final", "win_title"], "rows": bracket},
+    })
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(DB_PATH), read_only=True)
@@ -85,6 +108,7 @@ def main():
         write(f"season_{season}.json", export_season(con, season))
 
     write("playoff_odds.json", rows(con, "SELECT * FROM playoff_odds ORDER BY season, as_of_week, team_id"))
+    export_model()
 
 
 if __name__ == "__main__":
