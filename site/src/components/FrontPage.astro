@@ -46,8 +46,8 @@ const pools = scorePools(season, week);
 const hasOdds = odds.some((o) => o.season === season && o.as_of_week === week);
 const lateSeason = week >= meta.regular_season_weeks - 3 && week < meta.regular_season_weeks;
 const cards = sidebar ?? (hasOdds || playoff_odds || lateSeason
-  ? ["standings", "playoff-race", "accolades"]
-  : ["standings", "accolades"]);
+  ? ["accolades", "matchups", "standings", "playoff-race"]
+  : ["accolades", "matchups", "standings"]);
 
 // ---- fill the {{stat}} markers: all-time rank and spot illustration ----
 async function spotHtml(key: string) {
@@ -133,12 +133,11 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
       {cards.map((c) =>
         c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={!cards.includes("standings")} />
         : c === "standings" ? <Standings season={season} week={week} />
+        : c === "matchups" ? <MatchupBoxes season={season} week={week} />
         : <Accolades season={season} week={week} />
       )}
     </aside>
   </div>
-
-  <MatchupBoxes season={season} week={week} />
 
   <nav class="issue-nav bottom" aria-label="More issues">
     {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span />}
