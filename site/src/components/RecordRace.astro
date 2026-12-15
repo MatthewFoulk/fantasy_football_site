@@ -1,0 +1,108 @@
+---
+// A newspaper-style figure: games above/below .500 after each week for a few
+// owners, drawn in ink with halftone tints between each line and .500. Identity never relies on color:
+// filled vs open markers, plus a name label at each line's end.
+import { getSeason, teamMap, firstName } from "../lib/data";
+
+interface Props { season: number; week: number; owners: string[]; caption?: string; title?: string }
+const { season, week, owners, caption, title = "Games above .500" } = Astro.props;
+
+const data = getSeason(season);
+const teams = teamMap(data);
+const idOf = (k: string) => data.teams.find((t) => t.owner_key === k)?.team_id;
+
+const series = owners.map((k, i) => {
+  const id = idOf(k);
+  const pts = Object.keys(data.standings).map(Number).filter((w) => w <= week).sort((a, b) => a - b).map((w) => {
+    const r = data.standings[String(w)].find((s) => s.team_id === id)!;
+    return { week: w, diff: r.wins - r.losses, rec: `${r.wins}–${r.losses}${r.ties ? `–${r.ties}` : ""}` };
+  });
+  return { key: k, name: firstName(k), team: teams.get(id!)?.team_name ?? "", pts, filled: i === 0 };
+});
+
+const W = 720, H = 300, m = { top: 22, right: 104, bottom: 34, left: 44 };
+const all = series.flatMap((s) => s.pts.map((p) => p.diff));
+const lo = Math.min(-2, ...all), hi = Math.max(2, ...all);
+const yMin = Math.floor(lo / 2) * 2, yMax = Math.ceil(hi / 2) * 2;
+const x = (w: number) => m.left + ((w - 1) / Math.max(1, week - 1)) * (W - m.left - m.right);
+const y = (d: number) => m.top + ((yMax - d) / (yMax - yMin)) * (H - m.top - m.bottom);
+const ticks: number[] = []; for (let t = yMin; t <= yMax; t += 2) ticks.push(t);
+const label = (d: number) => (d === 0 ? ".500" : d > 0 ? `+${d}` : `−${-d}`);
+
+// Annotate each line's best and worst moment (only when it isn't the endpoint)
+const notes = series.flatMap((s) => {
+  const hiP = s.pts.reduce((a, b) => (b.diff > a.diff ? b : a));
+  const loP = s.pts.reduce((a, b) => (b.diff < a.diff ? b : a));
+  return [hiP, loP].filter((p, i, arr) => p.week !== week && arr.indexOf(p) === i && Math.abs(p.diff) >= 2)
+    .map((p) => ({ ...p, name: s.name, above: p === hiP }));
+});
+
+// End labels: keep at least 16px apart
+const ends = series.map((s) => ({ s, y: y(s.pts.at(-1)!.diff) })).sort((a, b) => a.y - b.y);
+for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
+---
+<figure class="race">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="race-title race-desc">
+    <title id="race-title">{title}, {season} weeks 1–{week}</title>
+    <desc id="race-desc">{series.map((s) => `${s.name}: ${s.pts.map((p) => p.rec).join(", ")}`).join(". ")}</desc>
+    <defs>
+      {series.map((s, i) => (
+        <pattern id={`ht-${s.key}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <circle cx="3" cy="3" r={s.filled ? 1.7 : 1.05} fill="#1d1b18" />
+        </pattern>
+      ))}
+    </defs>
+    {series.map((s) => (
+      <path class="tint" fill={`url(#ht-${s.key})`}
+        d={`M${x(s.pts[0].week)},${y(0)} ` + s.pts.map((p) => `L${x(p.week)},${y(p.diff)}`).join(" ") + ` L${x(s.pts.at(-1)!.week)},${y(0)} Z`} />
+    ))}
+    {ticks.map((t) => (
+      <g>
+        <line class:list={["grid", { zero: t === 0 }]} x1={m.left} x2={W - m.right + 8} y1={y(t)} y2={y(t)} />
+        <text class="tick" x={m.left - 8} y={y(t)} dy="0.32em" text-anchor="end">{label(t)}</text>
+      </g>
+    ))}
+    {Array.from({ length: week }, (_, i) => i + 1).filter((w) => w === 1 || w % 2 === 1 || w === week).map((w) => (
+      <text class="tick" x={x(w)} y={H - m.bottom + 18} text-anchor="middle">Wk {w}</text>
+    ))}
+    {series.map((s) => (
+      <g>
+        <polyline class="line" points={s.pts.map((p) => `${x(p.week)},${y(p.diff)}`).join(" ")} />
+        {s.pts.map((p) => (
+          <circle class:list={["dot", { open: !s.filled }]} cx={x(p.week)} cy={y(p.diff)} r="4.5">
+            <title>{s.name}, week {p.week}: {p.rec}</title>
+          </circle>
+        ))}
+      </g>
+    ))}
+    {notes.map((n) => (
+      <text class="note" x={x(n.week)} y={y(n.diff) + (n.above ? -12 : 20)} text-anchor="middle">{n.name} {n.rec}</text>
+    ))}
+    {ends.map(({ s, y: ly }) => (
+      <text class="end" x={W - m.right + 14} y={ly} dy="0.32em">{s.name} <tspan class="end-rec">{s.pts.at(-1)!.rec}</tspan></text>
+    ))}
+  </svg>
+  <figcaption>
+    {caption ?? `${title} after each week of ${season}.`}
+    <span class="credit">Foulk Times graphic</span>
+  </figcaption>
+</figure>
+
+<style>
+  .race { position: relative; margin: 1.5rem 0 .5rem; }
+  /* halftone tints: how newspapers printed gray, used here to shade each record */
+  .tint { opacity: .9; }
+  svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+  .grid { stroke: #1d1b18; stroke-opacity: .18; stroke-width: 1; }
+  .grid.zero { stroke-opacity: .7; stroke-width: 1.25; }
+  .tick { font: 500 11px var(--font-sans); fill: #4a4337; font-variant-numeric: tabular-nums; }
+  .line { fill: none; stroke: #1d1b18; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .dot { fill: #1d1b18; stroke: #f6efdd; stroke-width: 2; }
+  .dot.open { fill: #f6efdd; stroke: #1d1b18; stroke-width: 2.25; }
+  .note { font: italic 13px var(--font-serif); fill: #1d1b18; paint-order: stroke; stroke: #f6efdd; stroke-width: 4px; }
+  .end { font: 700 14px var(--font-serif); fill: #1d1b18; }
+  .end-rec { font: 500 12px var(--font-sans); fill: #4a4337; }
+  figcaption { font-family: var(--font-sans); font-size: .78rem; line-height: 1.4; color: #3d372c;
+    border-top: 1px solid #1d1b18; padding-top: .35rem; margin-top: .4rem; }
+  .credit { float: right; text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; color: #6b6253; margin-left: 1rem; }
+</style>

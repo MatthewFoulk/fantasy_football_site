@@ -1,0 +1,13 @@
+---
+// Home: the latest issue of The Foulk Times (in the offseason, the season-ending special edition).
+import Base from "../layouts/Base.astro";
+import FrontPage from "../components/FrontPage.astro";
+import { getIssues } from "../lib/issues";
+
+const issues = await getIssues();
+const latest = issues.at(-1)!;
+const prev = issues.at(-2);
+---
+<Base title="The Foulk Times" section="times">
+  <FrontPage issue={latest} prev={prev} />
+</Base>

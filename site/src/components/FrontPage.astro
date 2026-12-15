@@ -1,0 +1,236 @@
+---
+// One issue of The Foulk Times: a feature-style front page. The stories are the
+// Commish's email word for word; the illustration comes from the issue's art brief;
+// the playoff race, record watch and the week's scores come from the league data.
+import type { CollectionEntry } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { parseIssue } from "../lib/newsletter";
+import { getSeason, teamMap, seasons, odds, scorePools, rankIn, rankPhrase, roman } from "../lib/data";
+import RecordRace from "./RecordRace.astro";
+import Accolades from "./times/Accolades.astro";
+import PlayoffRace from "./times/PlayoffRace.astro";
+import Standings from "./times/Standings.astro";
+import MatchupBoxes from "./times/MatchupBoxes.astro";
+
+interface Props {
+  issue: CollectionEntry<"newsletters">;
+  prev?: CollectionEntry<"newsletters">;
+  next?: CollectionEntry<"newsletters">;
+}
+const { issue, prev, next } = Astro.props;
+const { season, week, headline, deck, lead, hero, spots, figure, sidebar, playoff_odds } = issue.data;
+
+// ---- art: files live in src/assets/newsletters/<issue id>/ ----
+const assets = import.meta.glob<ImageMetadata>("../assets/newsletters/**/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
+const assetFor = (file?: string) => (file ? assets[`../assets/newsletters/${issue.id}/${file}`] : undefined);
+const heroImg = assetFor(hero?.file);
+const artHint = (name: string) => `Save to data/raw/art/${issue.id}/, then: python pipeline/prepare_art.py ${issue.id} <file> ${name}`;
+
+// ---- stories, lead first, then the rest in the order they were written ----
+const parsed = parseIssue(issue.body ?? "");
+const leadStory = parsed.stories.find((s) => s.title === lead) ?? parsed.stories[0];
+const stories = [leadStory, ...parsed.stories.filter((s) => s !== leadStory)];
+
+const data = getSeason(season);
+const teams = teamMap(data);
+const meta = seasons.find((s) => s.season === season)!;
+const isReal = (id: number | null) => id != null && !teams.get(id)?.is_placeholder;
+const weekScores = data.games.filter((g) => g.week === week && g.is_complete).flatMap((g) => [
+  { team_id: g.team_id, points: g.points },
+  ...(g.opponent_id != null ? [{ team_id: g.opponent_id, points: g.opponent_points ?? 0 }] : []),
+]).filter((s) => isReal(s.team_id));
+const pools = scorePools(season, week);
+
+// ---- sidebar: set per issue, or by the stage of the season ----
+const hasOdds = odds.some((o) => o.season === season && o.as_of_week === week);
+const lateSeason = week >= meta.regular_season_weeks - 3 && week < meta.regular_season_weeks;
+const cards = sidebar ?? (hasOdds || playoff_odds || lateSeason
+  ? ["standings", "playoff-race", "accolades"]
+  : ["standings", "accolades"]);
+
+// ---- fill the {{stat}} markers: all-time rank and spot illustration ----
+async function spotHtml(key: string) {
+  const spot = spots[key];
+  if (!spot) return "";
+  const src = assetFor(spot.file);
+  if (src) {
+    const img = await getImage({ src, width: 720 });
+    return `<img class="spot" src="${img.src}" alt="${spot.alt.replace(/"/g, "&quot;")}" width="${img.attributes.width ?? ""}" height="${img.attributes.height ?? ""}" loading="lazy" decoding="async">`;
+  }
+  return `<figure class="art-placeholder spot-placeholder"><span class="ph-label">Illustration to come</span>` +
+    `<span class="ph-brief">${spot.brief}</span><span class="ph-file">${artHint(`spot-${key}`)}</span></figure>`;
+}
+function rankHtml(value: string) {
+  const v = Number(value);
+  if (!Number.isFinite(v) || !weekScores.some((s) => Math.abs(s.points - v) < 0.005)) return "";
+  const low = rankIn(pools.allTime, v, "low").rank <= rankIn(pools.allTime, v, "high").rank;
+  const [dir, word] = low ? (["low", "lowest"] as const) : (["high", "highest"] as const);
+  const inSeason = rankPhrase(rankIn(pools.season, v, dir), word, `of ${season}`);
+  const allTime = rankPhrase(rankIn(pools.allTime, v, dir), word, "all-time");
+  return `<span class="stat-rank">${inSeason} · ${allTime}</span>`;
+}
+async function fill(html: string) {
+  let out = html.replace(/<!--rank:([^>]*?)-->/g, (_, v) => rankHtml(v));
+  for (const m of [...out.matchAll(/<!--spot:([\w-]+)-->/g)]) out = out.replace(m[0], await spotHtml(m[1]));
+  return out;
+}
+const storyHtml = await Promise.all(stories.map((s) => fill(s.html)));
+
+const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
+---
+<article class="issue">
+  <header class="mast">
+    <span class="mast-side">
+      <span class="vol">Vol. {roman(season - 2009 + 1)} · No. {week}</span>
+      Week {week} · {season}
+    </span>
+    <h1 class="nameplate">The Foulk Times</h1>
+    <span class="mast-side right">Price: One Waiver Claim</span>
+  </header>
+  <nav class="issue-nav" aria-label="Issues">
+    {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span class="muted">First issue</span>}
+    <span class="issue-nav-right">
+      {next && <a href={issueHref(next)}>Week {next.data.week} →</a>}
+      <a href="/times/">All issues ↗</a>
+    </span>
+  </nav>
+
+  <h2 class="headline">{headline}</h2>
+  {deck && <p class="deck">{deck}</p>}
+
+  {hero && (heroImg ? (
+    <figure class="hero">
+      <Image src={heroImg} alt={hero.alt} widths={[800, 1200, 1800, 2400]} sizes="(max-width: 1140px) 100vw, 1140px" loading="eager" />
+    </figure>
+  ) : (
+    <figure class="hero art-placeholder">
+      <span class="ph-label">Illustration to come</span>
+      <span class="ph-brief">{hero.brief}</span>
+      <span class="ph-file">{artHint("hero")}</span>
+    </figure>
+  ))}
+
+  <div class="cols">
+    <div class="main">
+      {parsed.intro && (
+        <section class="intro">
+          <p class="kicker">From the Commish</p>
+          <div class="body" set:html={parsed.intro} />
+        </section>
+      )}
+
+      {stories.map((s, i) => (
+        <section class="story" aria-labelledby={`story-${s.slug}`}>
+          <h2 id={`story-${s.slug}`}>{s.title}</h2>
+          <div class="body" set:html={storyHtml[i]} />
+          {s === leadStory && figure && (
+            <RecordRace season={season} week={week} owners={figure.owners} title={figure.title} caption={figure.caption} />
+          )}
+        </section>
+      ))}
+
+      {parsed.signoff && <p class="signoff" set:html={parsed.signoff} />}
+    </div>
+
+    <aside class="rail">
+      {cards.map((c) =>
+        c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={!cards.includes("standings")} />
+        : c === "standings" ? <Standings season={season} week={week} />
+        : <Accolades season={season} week={week} />
+      )}
+    </aside>
+  </div>
+
+  <MatchupBoxes season={season} week={week} />
+
+  <nav class="issue-nav bottom" aria-label="More issues">
+    {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span />}
+    <a href="/times/">All issues</a>
+    {next ? <a href={issueHref(next)}>Week {next.data.week} →</a> : <span />}
+  </nav>
+</article>
+
+<style>
+  .issue { max-width: 1140px; margin: 0 auto; color: var(--text); }
+
+  /* ---- masthead: one compact row ---- */
+  .mast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: .25rem 0 .6rem;
+    border-bottom: 1.5px solid var(--forest); }
+  .mast-side { font-family: var(--font-serif); font-size: .9rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .mast-side.right { text-align: right; font-size: .8rem; }
+  .vol { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .1em; color: var(--text-muted); margin-bottom: .15rem; }
+  .nameplate { font-family: var(--font-masthead); font-weight: 400; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; margin: 0; }
+  .issue-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    border-bottom: 1.5px solid var(--forest); padding: .45rem 0; font-size: 1rem; }
+  .issue-nav a { color: var(--forest); text-decoration: none; }
+  .issue-nav a:hover { text-decoration: underline; }
+  .issue-nav-right { display: flex; gap: 1.5rem; }
+
+  /* ---- headline ---- */
+  .headline { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: clamp(3rem, 10vw, 6.5rem); line-height: .95; letter-spacing: -.035em; margin: 1.5rem 0 .75rem; }
+  .deck { font-size: clamp(1.25rem, 2.6vw, 1.9rem); line-height: 1.25; margin: 0 0 1.5rem; max-width: 64rem; color: #2e2c27; }
+
+  /* ---- hero art ---- */
+  .hero { margin: 0 0 2rem; }
+  .hero :global(img) { display: block; width: 100%; height: auto; }
+  :global(.art-placeholder) { display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 1.5rem 2rem;
+    border: 2px dashed #9b927c; color: #3d3a32;
+    background-color: #f1ebdd;
+    background-image: radial-gradient(circle, rgba(31, 61, 43, .16) 1.2px, transparent 1.6px);
+    background-size: 7px 7px; }
+  .hero.art-placeholder { aspect-ratio: 3 / 1; min-height: 14rem; }
+  :global(.ph-label) { font-family: var(--font-sans); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  :global(.ph-brief) { font-style: italic; font-size: 1rem; line-height: 1.45; max-width: 52rem; background: rgba(241, 235, 221, .85); }
+  :global(.ph-file) { font-family: var(--font-sans); font-size: .72rem; color: #6b6556; background: rgba(241, 235, 221, .85); }
+
+  /* ---- reading column + rail ---- */
+  .cols { display: grid; grid-template-columns: minmax(0, 44rem) minmax(15rem, 17.5rem); justify-content: space-between; gap: 3rem; }
+  .body { font-size: 1.3rem; line-height: 1.55; }
+  .body :global(p) { margin: 0 0 1rem; }
+  .kicker { font-family: var(--font-serif); font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--red); margin: 0 0 .6rem; }
+  .intro { margin-bottom: 2rem; }
+
+  .story { padding-top: 1.75rem; margin-top: .5rem; }
+  .story + .story { border-top: 1.5px solid var(--forest); }
+  .story h2 { font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 60; color: var(--forest);
+    font-size: clamp(2rem, 4.6vw, 2.9rem); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 1rem; }
+
+  .body :global(p.scoreline) { font-family: var(--font-sans); font-weight: 700; font-size: 1.1rem; color: var(--forest);
+    font-variant-numeric: tabular-nums; margin: 1.25rem 0; }
+  .body :global(.inline-quote) { margin: 1.5rem 0; padding-left: 1rem; border-left: 4px solid var(--gold); }
+  .body :global(.inline-quote p) { font-style: italic; font-size: 1.6rem; line-height: 1.25; color: var(--forest); margin: 0; }
+
+  /* big-number callout */
+  .body :global(.stat) { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; margin: 1.25rem 0 1.5rem; }
+  .body :global(.stat:not(.has-spot)) { grid-template-columns: 1fr; }
+  .body :global(.stat-num) { display: block; font-family: var(--font-serif); font-weight: 800; font-variation-settings: "opsz" 72;
+    font-size: clamp(4.5rem, 12vw, 7.5rem); line-height: .85; letter-spacing: -.04em; color: var(--red); font-variant-numeric: lining-nums; }
+  .body :global(.stat-label) { display: block; font-family: var(--font-sans); font-weight: 700; font-size: .95rem;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--forest); margin-top: .6rem; }
+  .body :global(.stat-rank) { display: block; font-family: var(--font-sans); font-size: .85rem; color: var(--text-muted); margin-top: .25rem; }
+  .body :global(.spot) { width: 100%; max-width: 20rem; height: auto; justify-self: end; }
+  .body :global(.spot-placeholder) { aspect-ratio: 1; max-width: 17rem; width: 100%; justify-self: end; padding: 1rem; }
+  .body :global(.spot-placeholder .ph-brief) { font-size: .82rem; }
+
+  .signoff { font-size: 1.3rem; font-style: italic; margin: 1.5rem 0 0; }
+
+  .rail { align-self: start; display: flex; flex-direction: column; gap: 2rem; padding-top: 2.5rem; }
+  .issue-nav.bottom { margin-top: 2.5rem; border-top: 1.5px solid var(--forest); border-bottom: 0; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: 1fr; gap: 1rem; }
+    .rail { position: static; padding-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .mast { grid-template-columns: 1fr; text-align: center; gap: .3rem; }
+    .mast-side.right { display: none; }
+    .mast-side { order: 2; font-size: .75rem; }
+    .body { font-size: 1.15rem; }
+    .body :global(.stat) { grid-template-columns: 1fr; }
+    .body :global(.spot), .body :global(.spot-placeholder) { justify-self: start; max-width: 14rem; }
+    .hero.art-placeholder { aspect-ratio: auto; padding: 1.25rem; }
+  }
+</style>

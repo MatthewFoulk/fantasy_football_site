@@ -1,0 +1,77 @@
+---
+// The week's honors, each put in perspective twice: within the season so far,
+// and against every game since 2009 (as of that week, so old issues stay true).
+import {
+  getSeason, teamMap, firstName, fmt, scorePools, marginPools, rankIn, rankPhrase, allMatchups,
+} from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+
+const data = getSeason(season);
+const teams = teamMap(data);
+const who = (id: number) => firstName(teams.get(id)?.owner_key);
+const team = (id: number) => teams.get(id)?.team_name ?? "";
+
+const scored = data.games.filter((g) => g.week === week && g.is_complete).flatMap((g) => [
+  { id: g.team_id, pts: g.points },
+  ...(g.opponent_id != null ? [{ id: g.opponent_id, pts: g.opponent_points ?? 0 }] : []),
+]).filter((s) => !teams.get(s.id)?.is_placeholder).sort((a, b) => b.pts - a.pts);
+const games = allMatchups().filter((m) => m.season === season && m.week === week).sort((a, b) => b.margin - a.margin);
+
+const sp = scorePools(season, week), mp = marginPools(season, week);
+const firstWeek = week === Math.min(...data.games.map((g) => g.week));
+
+type Honor = { title: string; value: string; line: string; seasonRank?: string; allTime: string };
+const honors: Honor[] = [];
+if (scored.length) {
+  const top = scored[0], bottom = scored.at(-1)!;
+  honors.push({
+    title: "Top score", value: fmt(top.pts), line: `${who(top.id)} · ${team(top.id)}`,
+    seasonRank: firstWeek ? undefined : rankPhrase(rankIn(sp.season, top.pts, "high"), "highest", `of ${season}`),
+    allTime: rankPhrase(rankIn(sp.allTime, top.pts, "high"), "highest", "all-time"),
+  });
+  honors.push({
+    title: "Low score", value: fmt(bottom.pts), line: `${who(bottom.id)} · ${team(bottom.id)}`,
+    seasonRank: firstWeek ? undefined : rankPhrase(rankIn(sp.season, bottom.pts, "low"), "lowest", `of ${season}`),
+    allTime: rankPhrase(rankIn(sp.allTime, bottom.pts, "low"), "lowest", "all-time"),
+  });
+}
+if (games.length) {
+  const big = games[0], close = games.at(-1)!;
+  honors.push({
+    title: "Biggest win", value: fmt(big.margin), line: `${who(big.winner)} over ${who(big.loser)}`,
+    seasonRank: firstWeek ? undefined : rankPhrase(rankIn(mp.season, big.margin, "high"), "widest", `of ${season}`),
+    allTime: rankPhrase(rankIn(mp.allTime, big.margin, "high"), "widest", "all-time"),
+  });
+  honors.push({
+    title: "Closest call", value: fmt(close.margin), line: `${who(close.winner)} over ${who(close.loser)}`,
+    seasonRank: firstWeek ? undefined : rankPhrase(rankIn(mp.season, close.margin, "low"), "closest", `of ${season}`),
+    allTime: rankPhrase(rankIn(mp.allTime, close.margin, "low"), "closest", "all-time"),
+  });
+}
+---
+<section class="card accolades">
+  <h2>Week {week} accolades</h2>
+  <dl>
+    {honors.map((h) => (
+      <div class="honor">
+        <dt>{h.title}</dt>
+        <dd class="value">{h.value}</dd>
+        <dd class="line">{h.line}</dd>
+        <dd class="ranks">{[h.seasonRank, h.allTime].filter(Boolean).join(" · ")}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  dl { margin: .4rem 0 0; }
+  .honor { display: grid; grid-template-columns: 1fr auto; column-gap: .75rem; padding: .55rem 0; border-bottom: 1px solid #e6dfcf; }
+  .honor:last-child { border-bottom: 0; }
+  dt { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); align-self: end; }
+  .value { grid-row: 1 / span 2; grid-column: 2; margin: 0; align-self: center; font-weight: 600;
+    font-size: 1.1rem; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+  .line { margin: .1rem 0 0; font-size: .92rem; }
+  .ranks { grid-column: 1 / -1; margin: .15rem 0 0; font-size: .78rem; color: var(--text-muted); line-height: 1.35; }
+</style>

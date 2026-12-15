@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getIssues } from "../../lib/issues";
+
+const issues = (await getIssues()).reverse();
+const bySeason = Map.groupBy(issues, (i) => i.data.season);
+---
+<Base title="Archive · The Foulk Times" section="times">
+  <header class="room-title">
+    <div class="kicker">The Foulk Times</div>
+    <h1>The Archive</h1>
+    <p>Every issue, newest first.</p>
+  </header>
+  {[...bySeason].map(([season, list]) => (
+    <section class="season">
+      <h2>{season} Season</h2>
+      <ul>
+        {list.map((i) => (
+          <li>
+            <a href={`/times/${i.id}/`}><span class="wk">Week {i.data.week}</span> {i.data.headline}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="muted note">Back issues from 2024 and 2025 are coming soon.</p>
+</Base>
+
+<style>
+  .season { max-width: 48rem; margin: 0 auto 2rem; }
+  h2 { font-family: var(--font-serif); border-bottom: 3px double var(--ink); padding-bottom: .25rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { border-bottom: 1px solid #cfc2a2; }
+  li a { display: block; padding: .6rem 0; text-decoration: none; font-size: 1.15rem; }
+  .wk { display: inline-block; min-width: 5.5rem; font-family: var(--font-sans); font-size: .75rem;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+  .note { text-align: center; font-style: italic; }
+</style>

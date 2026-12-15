@@ -14,6 +14,11 @@ VIEWS = {
     "league": ["mTeam", "mSettings", "mStatus"],
     "matchup_scores": ["mMatchupScore"],  # schedule, scores and playoff labels
 }
+# ESPN only shows the current playoff odds, so they are fetched (and saved by
+# stage_espn.py into a running history) for the current season only.
+CURRENT_ONLY_VIEWS = {
+    "standings": ["mStandings"],
+}
 
 
 def main(seasons):
@@ -21,6 +26,9 @@ def main(seasons):
         client = EspnClient(*load_credentials(season))
         for name, views in VIEWS.items():
             save_raw(season, name, client.get(season, views))
+        if season == current_season():
+            for name, views in CURRENT_ONLY_VIEWS.items():
+                save_raw(season, name, client.get(season, views))
         print(f"fetched {season}")
 
 

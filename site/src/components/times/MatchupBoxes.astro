@@ -1,0 +1,68 @@
+---
+// The week's games, one box per matchup. When PUBLIC_ESPN_LEAGUE_ID is set at
+// build time, each box links to the ESPN box score (members only: ESPN asks
+// visitors to sign in to the private league).
+import { getSeason, teamMap, firstName, fmt } from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const data = getSeason(season);
+const teams = teamMap(data);
+const leagueId = import.meta.env.PUBLIC_ESPN_LEAGUE_ID as string | undefined;
+const label: Record<string, string> = { playoff: "Playoffs", consolation: "Consolation" };
+
+const games = data.games.filter((g) => g.week === week);
+const boxUrl = (teamId: number) => leagueId
+  ? `https://fantasy.espn.com/football/boxscore?leagueId=${leagueId}&matchupPeriodId=${week}&scoringPeriodId=${week}&seasonId=${season}&teamId=${teamId}&view=matchup`
+  : undefined;
+---
+<section class="matchups" aria-labelledby="matchups-h">
+  <h2 id="matchups-h">Week {week} matchups</h2>
+  <ul>
+    {games.map((g) => {
+      const sides = [
+        { id: g.team_id, pts: g.points },
+        { id: g.opponent_id, pts: g.opponent_points },
+      ];
+      const winner = g.is_complete ? (g.points > (g.opponent_points ?? 0) ? 0 : 1) : -1;
+      const href = boxUrl(g.team_id);
+      const Tag = href ? "a" : "div";
+      return (
+        <li>
+          <Tag class="box" href={href} target={href ? "_blank" : undefined} rel={href ? "noopener" : undefined}>
+            {label[g.game_type] && <span class="box-head">{label[g.game_type]}</span>}
+            {sides.map((s, i) => (
+              <span class:list={["row", { won: winner === i, lost: winner !== -1 && winner !== i }]}>
+                <span class="who">
+                  <b>{s.id == null ? "BYE" : teams.get(s.id)?.team_name}</b>
+                  <small>{s.id == null ? "" : firstName(teams.get(s.id)?.owner_key)}</small>
+                </span>
+                <span class="pts">{fmt(s.pts)}</span>
+              </span>
+            ))}
+            {href && <span class="box-foot">ESPN box score ↗</span>}
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .matchups { margin-top: 3rem; border-top: 1.5px solid var(--forest); padding-top: 1rem; font-family: var(--font-sans); }
+  h2 { font-size: 1.1rem; font-weight: 700; margin: 0 0 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .9rem; }
+  .box { display: block; height: 100%; border: 1.5px solid #cfc6b2; border-radius: 6px; background: #fff; padding: .55rem .8rem .6rem;
+    color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+  a.box:hover { border-color: var(--forest); box-shadow: 0 2px 10px -4px rgba(31, 61, 43, .35); color: inherit; }
+  .box-head { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .3rem; }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem; padding: .3rem 0; }
+  .row + .row { border-top: 1px solid #ebe4d4; }
+  .who b { display: block; font-size: .98rem; line-height: 1.25; }
+  .who small { display: block; font-size: .74rem; color: var(--text-muted); line-height: 1.25; }
+  .pts { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .row.won .pts, .row.won b { font-weight: 800; color: var(--forest); }
+  .row.won .pts::before { content: "▸ "; font-size: .8rem; }
+  .row.lost { color: var(--text-muted); }
+  .box-foot { display: block; margin-top: .35rem; font-size: .72rem; color: var(--forest); text-align: right; }
+</style>

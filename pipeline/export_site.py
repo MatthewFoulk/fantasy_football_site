@@ -1,0 +1,91 @@
+"""Export what the website needs from data/league.duckdb to site/src/data/*.json.
+
+The site never reads the database directly: this script is the only bridge, so
+what is public is exactly what is written here. The JSON files are committed, so
+the site can be built anywhere (Cloudflare, GitHub Actions) without ESPN access.
+
+Writes:
+  league.json        every season: size, schedule, champion and runner-up
+  owners.json        owner_key -> display name
+  scores.json        every completed game score (compact rows), for records and charts
+  season_<year>.json teams, every game, and standings after each week
+  playoff_odds.json  ESPN's playoff odds by week (saved since 2026 week 14)
+
+Usage:  python pipeline/export_site.py   (after build_db.py)
+"""
+
+import json
+
+import duckdb
+
+from config import DB_PATH, ROOT, all_seasons
+
+OUT = ROOT / "site" / "src" / "data"
+
+
+def rows(con, sql, params=None):
+    cur = con.execute(sql, params or [])
+    cols = [d[0] for d in cur.description]
+    return [dict(zip(cols, r)) for r in cur.fetchall()]
+
+
+def write(name, data):
+    path = OUT / name
+    path.write_text(json.dumps(data, separators=(",", ":"), default=str), encoding="utf-8", newline="\n")
+    print(f"site/src/data/{name}: {path.stat().st_size / 1024:.0f} KB")
+
+
+def export_season(con, season):
+    teams = rows(con, """
+        SELECT team_id, team_name, abbrev, owner_key, is_placeholder, playoff_seed, final_rank
+        FROM team_seasons WHERE season = ? ORDER BY team_id""", [season])
+    games = rows(con, """
+        SELECT week, matchup_id, team_id, opponent_id, points, opponent_points, result,
+               game_type, is_complete
+        FROM games WHERE season = ? AND is_home ORDER BY week, matchup_id""", [season])
+    # Regular-season standings after each completed week (placeholder team left out,
+    # but games against it still count, as decided for 2024).
+    standings = rows(con, """
+        WITH g AS (
+            SELECT * FROM games
+            WHERE season = ? AND game_type = 'regular' AND is_complete AND NOT is_placeholder_team
+        ), weeks AS (SELECT DISTINCT week FROM g)
+        SELECT w.week AS through_week, g.team_id,
+               count(*) FILTER (WHERE result = 'W') AS wins,
+               count(*) FILTER (WHERE result = 'L') AS losses,
+               count(*) FILTER (WHERE result = 'T') AS ties,
+               round(sum(points), 2) AS points_for,
+               round(sum(opponent_points), 2) AS points_against
+        FROM weeks w JOIN g ON g.week <= w.week
+        GROUP BY ALL ORDER BY through_week, wins DESC, points_for DESC""", [season])
+    by_week = {}
+    for r in standings:
+        by_week.setdefault(r.pop("through_week"), []).append(r)
+    return {"season": season, "teams": teams, "games": games, "standings": by_week}
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    con = duckdb.connect(str(DB_PATH), read_only=True)
+
+    write("league.json", rows(con, """
+        SELECT season, team_count, regular_season_weeks, playoff_team_count, final_week,
+               is_complete, champion_owner_key, champion_team_id, runner_up_owner_key
+        FROM seasons ORDER BY season"""))
+    write("owners.json", {r["owner_key"]: r["display_name"] for r in rows(con, "SELECT * FROM owners")})
+
+    # Compact: [season, week, team_id, owner_key, points, game_type]
+    scores = con.execute("""
+        SELECT season, week, team_id, owner_key, points, game_type FROM games
+        WHERE is_complete AND NOT is_placeholder_team ORDER BY season, week, team_id""").fetchall()
+    write("scores.json", {"columns": ["season", "week", "team_id", "owner_key", "points", "game_type"],
+                          "rows": [list(r) for r in scores]})
+
+    for season in all_seasons():
+        write(f"season_{season}.json", export_season(con, season))
+
+    write("playoff_odds.json", rows(con, "SELECT * FROM playoff_odds ORDER BY season, as_of_week, team_id"))
+
+
+if __name__ == "__main__":
+    main()

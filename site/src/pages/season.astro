@@ -1,0 +1,172 @@
+---
+// The Press Box: current-season headquarters. Scoreboard for the current week,
+// last week's finals, standings with ESPN's playoff odds, and season leaders.
+import Base from "../layouts/Base.astro";
+import { getSeason, teamMap, currentSeason, seasons, odds, firstName, fmt, record, type Game } from "../lib/data";
+
+const season = currentSeason;
+const data = getSeason(season);
+const teams = teamMap(data);
+const meta = seasons.find((s) => s.season === season)!;
+
+const weeks = [...new Set(data.games.map((g) => g.week))].sort((a, b) => a - b);
+const currentWeek = weeks.find((w) => data.games.some((g) => g.week === w && !g.is_complete)) ?? weeks.at(-1)!;
+const lastWeek = weeks.filter((w) => w < currentWeek).at(-1);
+const gamesIn = (w: number | undefined) => data.games.filter((g) => g.week === w);
+
+const regWeeks = Object.keys(data.standings).map(Number);
+const throughWeek = Math.max(...regWeeks);
+const table = data.standings[String(throughWeek)];
+const latestOddsWeek = Math.max(...odds.filter((o) => o.season === season).map((o) => o.as_of_week), -1);
+const oddsBy = new Map(odds.filter((o) => o.season === season && o.as_of_week === latestOddsWeek).map((o) => [o.team_id, o]));
+const clinchMark: Record<string, string> = { TOP_SEED: "*", PLAYOFFS: "x", ELIMINATED: "e" };
+
+// Season leaders (regular season + playoffs, real teams only)
+const scores = data.games.filter((g) => g.is_complete).flatMap((g) => [
+  { team_id: g.team_id, week: g.week, points: g.points },
+  ...(g.opponent_id != null ? [{ team_id: g.opponent_id, week: g.week, points: g.opponent_points ?? 0 }] : []),
+]).filter((s) => !teams.get(s.team_id)?.is_placeholder);
+const best = scores.reduce((a, b) => (b.points > a.points ? b : a));
+const worst = scores.reduce((a, b) => (b.points < a.points ? b : a));
+const mostPF = [...table].sort((a, b) => b.points_for - a.points_for)[0];
+
+// Longest win streak this regular season
+function streaks() {
+  let best = { team_id: 0, len: 0, from: 0, to: 0 };
+  for (const t of data.teams) {
+    const res = data.games
+      .filter((g) => g.game_type === "regular" && g.is_complete && (g.team_id === t.team_id || g.opponent_id === t.team_id))
+      .sort((a, b) => a.week - b.week)
+      .map((g) => ({ week: g.week, won: g.team_id === t.team_id ? g.result === "W" : g.result === "L" }));
+    let run = 0, start = 0;
+    for (const r of res) {
+      if (r.won) { if (!run) start = r.week; run++; if (run > best.len) best = { team_id: t.team_id, len: run, from: start, to: r.week }; }
+      else run = 0;
+    }
+  }
+  return best;
+}
+const streak = streaks();
+
+const name = (id: number | null) => (id == null ? "BYE" : teams.get(id)?.team_name ?? `Team ${id}`);
+const seedOf = (id: number | null) => (id == null ? null : teams.get(id)?.playoff_seed);
+const label: Record<string, string> = { playoff: "Playoffs", consolation: "Consolation", regular: "Regular season" };
+
+function status(g: Game) {
+  if (g.is_complete) return "Final";
+  if (!g.points && !g.opponent_points) return "Upcoming";
+  return "In progress";
+}
+---
+<Base title="The Press Box" section="pressbox">
+  <header class="room-title">
+    <div class="kicker">{season} Season</div>
+    <h1>The Press Box</h1>
+    <p>Matchups, standings and leaders, updated every week.</p>
+  </header>
+
+  {[{ w: currentWeek, title: `Week ${currentWeek}` }, ...(lastWeek ? [{ w: lastWeek, title: `Week ${lastWeek} finals` }] : [])].map(({ w, title }) => (
+    <section class="board-section">
+      <h2 class="section-h">{title} <span>{label[gamesIn(w)[0]?.game_type] ?? ""}</span></h2>
+      <div class="scoreboard">
+        {gamesIn(w).map((g) => {
+          const st = status(g);
+          const homeWon = g.is_complete && g.points > (g.opponent_points ?? 0);
+          const awayWon = g.is_complete && !homeWon;
+          return (
+            <div class:list={["game", g.game_type]}>
+              <div class="game-head"><span>{label[g.game_type]}</span><span class:list={["status", st.toLowerCase().replace(" ", "-")]}>{st}</span></div>
+              {[{ id: g.team_id, pts: g.points, won: homeWon }, { id: g.opponent_id, pts: g.opponent_points, won: awayWon }].map((s) => (
+                <div class:list={["line", { won: s.won, lost: g.is_complete && !s.won }]}>
+                  <span class="seed">{g.game_type !== "regular" && seedOf(s.id) ? seedOf(s.id) : ""}</span>
+                  <span class="team">{name(s.id)}<small>{firstName(teams.get(s.id ?? -1)?.owner_key)}</small></span>
+                  <span class="pts">{st === "Upcoming" ? "--" : fmt(s.pts)}</span>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <div class="two">
+    <section>
+      <h2 class="section-h">Standings <span>Regular season, final through week {throughWeek}</span></h2>
+      <table class="standings">
+        <thead>
+          <tr><th>#</th><th>Team</th><th class="num">W–L</th><th class="num">PF</th><th class="num">PA</th>{oddsBy.size > 0 && <th class="num">Playoff %</th>}</tr>
+        </thead>
+        <tbody>
+          {table.map((r, i) => {
+            const o = oddsBy.get(r.team_id);
+            return (
+              <tr class:list={{ cutline: i === meta.playoff_team_count - 1 }}>
+                <td>{i + 1}<span class="clinch">{o?.clinch_type ? clinchMark[o.clinch_type] ?? "" : ""}</span></td>
+                <td>{name(r.team_id)} <span class="muted owner">{firstName(teams.get(r.team_id)?.owner_key)}</span></td>
+                <td class="num">{record(r)}</td>
+                <td class="num">{fmt(r.points_for, 1)}</td>
+                <td class="num">{fmt(r.points_against, 1)}</td>
+                {oddsBy.size > 0 && <td class="num">{o ? Math.round(o.playoff_pct * 100) : "–"}</td>}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p class="muted legend sans">* clinched No. 1 seed · x clinched playoffs · e eliminated · Playoff odds from ESPN after week {latestOddsWeek}. Ties broken by points for.</p>
+    </section>
+
+    <section>
+      <h2 class="section-h">Season leaders</h2>
+      <div class="leaders">
+        <div class="leader"><span class="k">High score</span><span class="v">{fmt(best.points)}</span><span class="who">{name(best.team_id)} · week {best.week}</span></div>
+        <div class="leader"><span class="k">Low score</span><span class="v">{fmt(worst.points)}</span><span class="who">{name(worst.team_id)} · week {worst.week}</span></div>
+        <div class="leader"><span class="k">Most points for</span><span class="v">{fmt(mostPF.points_for, 1)}</span><span class="who">{name(mostPF.team_id)} · regular season</span></div>
+        <div class="leader"><span class="k">Longest win streak</span><span class="v">{streak.len}</span><span class="who">{name(streak.team_id)} · weeks {streak.from}–{streak.to}</span></div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .section-h { font-family: var(--font-sans); font-size: .95rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .12em; border-bottom: 3px solid var(--forest); padding-bottom: .3rem; margin: 2rem 0 1rem; }
+  .section-h span { font-weight: 500; color: var(--text-muted); letter-spacing: .06em; margin-left: .5rem; font-size: .78rem; }
+
+  /* scoreboard: dark panels with LED-style numbers */
+  .scoreboard { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
+  .game { background: var(--charcoal); color: #eeeae0; border-radius: 6px; padding: .55rem .75rem .65rem;
+    border-top: 4px solid #6b6b6b; font-family: var(--font-sans); box-shadow: inset 0 0 0 1px #3c3c3c; }
+  .game.playoff { border-top-color: var(--gold); }
+  .game.regular { border-top-color: var(--forest); }
+  .game-head { display: flex; justify-content: space-between; font-size: .65rem; letter-spacing: .14em;
+    text-transform: uppercase; color: #b8b3a6; margin-bottom: .3rem; }
+  .status.final { color: #eeeae0; }
+  .status.upcoming { color: var(--gold-light); }
+  .status.in-progress { color: #ff8a73; }
+  .line { display: grid; grid-template-columns: 1.4rem 1fr auto; align-items: center; gap: .4rem; padding: .15rem 0; }
+  .line + .line { border-top: 1px solid #3f3f3f; }
+  .seed { font-size: .7rem; color: var(--gold-light); text-align: center; }
+  .team { font-size: .88rem; font-weight: 600; line-height: 1.2; }
+  .team small { display: block; font-weight: 400; font-size: .7rem; color: #a9a497; }
+  .pts { font-family: var(--font-scoreboard); font-size: 1.9rem; line-height: 1; color: #ffc94a;
+    text-shadow: 0 0 6px rgba(255, 190, 60, .35); font-variant-numeric: tabular-nums; min-width: 4.5ch; text-align: right; }
+  .line.lost { opacity: .6; }
+  .line.won .team { color: #fff; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; }
+  .standings td { padding: .45rem .5rem; }
+  .standings .owner { font-size: .78rem; }
+  .clinch { display: inline-block; width: 1ch; margin-left: .25rem; color: var(--forest); font-weight: 700; }
+  tr.cutline td { border-bottom: 2px dashed var(--forest); }
+  .legend { font-size: .75rem; margin-top: .5rem; }
+
+  .leaders { display: grid; gap: .75rem; }
+  .leader { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--gold); border-radius: 4px;
+    padding: .6rem .8rem; font-family: var(--font-sans); display: grid; }
+  .leader .k { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); }
+  .leader .v { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .leader .who { font-size: .82rem; }
+
+  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+</style>

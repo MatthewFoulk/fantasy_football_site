@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import FrontPage from "../../components/FrontPage.astro";
+import { getIssues } from "../../lib/issues";
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((issue, i) => ({
+    params: { slug: issue.id },
+    props: { issue, prev: issues[i - 1], next: issues[i + 1] },
+  }));
+}
+const { issue, prev, next } = Astro.props;
+---
+<Base title={`${issue.data.headline} · Week ${issue.data.week}, ${issue.data.season}`} section="times">
+  <FrontPage issue={issue} prev={prev} next={next} />
+</Base>

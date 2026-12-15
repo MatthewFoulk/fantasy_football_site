@@ -1,0 +1,173 @@
+/* Foulk Family Fantasy Football (FFFF): one identity, four rooms.
+   Shared tokens first; each section ("data-section" on <body>) re-maps the
+   surface and ink tokens to its own look. Numbers and tables always use the
+   interface sans, so stats stay easy to read in every room. */
+
+@import "@fontsource/manufacturing-consent/400.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource/graduate/400.css";
+@import "@fontsource/vt323/400.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/cabin-sketch/400.css";
+@import "@fontsource/cabin-sketch/700.css";
+
+:root {
+  /* palette */
+  --forest: #1f3d2b;
+  --forest-deep: #15291d;
+  --parchment: #f3ead7;
+  --parchment-dark: #e6d9bd;
+  --gold: #c9a227;
+  --gold-light: #e2c35b;
+  --red: #9e1b1b;
+  --charcoal: #2b2b2b;
+  --ink: #1d1b18;
+  --chalk: #ece6d6;
+
+  /* type */
+  --font-masthead: "Manufacturing Consent", "Old English Text MT", serif;
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-varsity: "Graduate", "Rockwell", serif;
+  --font-scoreboard: "VT323", "Courier New", monospace;
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-chalk: "Cabin Sketch", "Comic Sans MS", cursive;
+
+  /* section defaults (overridden per room) */
+  --surface: var(--parchment);
+  --surface-2: var(--parchment-dark);
+  --text: var(--ink);
+  --text-muted: #5d5546;
+  --rule: #2b2b2b;
+  --accent: var(--red);
+
+  --max: 1200px;
+  --nav-h: 3.25rem;
+
+  /* faint paper grain, drawn in code (no image files) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-section="times"] {
+  --surface: #fbf8f1;
+  --surface-2: #f1ebdd;
+  --text: #1a1a17;
+  --text-muted: #5f5b52;
+  --rule: #1f3d2b;
+  --accent: var(--red);
+}
+[data-section="times"] body, body[data-section="times"] { background-image: none; }
+
+[data-section="pressbox"] {
+  --surface: #f4f2ec;
+  --surface-2: #e7e3d8;
+  --text: #1c1f1d;
+  --text-muted: #5a605c;
+  --rule: #c9c4b6;
+  --accent: var(--forest);
+}
+
+[data-section="fieldhouse"] {
+  --surface: #efe4cc;
+  --surface-2: #e2d2ae;
+  --text: #2a1f14;
+  --text-muted: #6b5a44;
+  --rule: #8a6d45;
+  --accent: var(--red);
+}
+
+[data-section="filmroom"] {
+  --surface: #1b3324;
+  --surface-2: #234130;
+  --text: var(--chalk);
+  --text-muted: #b6b9a6;
+  --rule: #3d5b48;
+  --accent: var(--gold-light);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  background-image: var(--grain);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main { flex: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5rem; }
+
+/* tables and numbers: always the clean sans */
+table { border-collapse: collapse; width: 100%; font-family: var(--font-sans); font-size: .875rem; font-variant-numeric: tabular-nums; }
+th, td { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+td.num, th.num { text-align: right; }
+.sans { font-family: var(--font-sans); }
+.muted { color: var(--text-muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- site navigation (the same in every room) ---------- */
+.site-nav { background: var(--forest-deep); color: var(--parchment); font-family: var(--font-serif); }
+.site-nav .inner {
+  max-width: var(--max); margin: 0 auto; padding: 0 1rem;
+  display: flex; align-items: center; gap: 1.25rem; min-height: var(--nav-h);
+}
+.brand { display: flex; align-items: center; gap: 1.25rem; text-decoration: none; color: var(--parchment);
+  font-family: var(--font-masthead); font-size: 1.45rem; line-height: 1; padding-right: 1.25rem;
+  border-right: 1px solid rgba(243, 234, 215, .45); }
+.brand:hover { color: var(--gold-light); }
+.site-nav ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; flex: 1; justify-content: space-around; }
+.site-nav li a {
+  display: block; padding: .8rem .4rem .65rem; text-decoration: none; color: var(--parchment);
+  font-size: 1.05rem; font-weight: 500; white-space: nowrap; border-bottom: 3px solid transparent;
+}
+.site-nav li a:hover { color: var(--gold-light); }
+.site-nav li a[aria-current="page"] { border-bottom-color: var(--gold); }
+
+@media (max-width: 760px) {
+  .site-nav .inner { gap: .6rem; }
+  .brand { font-size: 1.1rem; padding-right: .6rem; }
+  .site-nav ul { overflow-x: auto; justify-content: space-between; }
+  .site-nav li a { font-size: .85rem; padding: .8rem .25rem .6rem; }
+}
+
+.site-footer {
+  background: var(--forest-deep); color: #b9c4b9; font-family: var(--font-sans); font-size: .78rem;
+  padding: 1.25rem 1rem; text-align: center; border-top: 3px solid var(--gold);
+}
+
+/* room titles */
+.room-title { text-align: center; margin: .5rem 0 1.75rem; }
+.room-title .kicker { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); }
+.room-title h1 { font-family: var(--font-varsity); font-weight: 400; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: .04em; margin: .2rem 0; }
+.room-title p { margin: 0; color: var(--text-muted); font-style: italic; }
+
+/* side cards (The Foulk Times rail) */
+.card { border-top: 2.5px solid var(--forest); padding-top: .75rem; font-family: var(--font-sans); }
+.card h2 { font-family: var(--font-sans); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; margin: 0; }
+.card .card-sub { color: var(--text-muted); font-size: .88rem; margin: .2rem 0 .6rem; line-height: 1.35; }
+.card table { font-size: 1rem; }
+.card td { border: 0; padding: .28rem 0; }
+.card td.num { text-align: right; }
+.card td.pf { color: var(--text-muted); font-size: .85rem; padding-left: .75rem; }
+.card .place { display: inline-block; width: 1.6rem; color: var(--text-muted); font-size: .85rem; }
+.card tr.cutline td { border-bottom: 2px dashed var(--red); }
+.card .card-note { font-size: .78rem; color: var(--text-muted); margin: .5rem 0 0; }
+.card .card-link { display: inline-block; margin-top: .9rem; color: var(--forest); font-weight: 500; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

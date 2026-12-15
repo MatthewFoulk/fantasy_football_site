@@ -1,0 +1,82 @@
+---
+// Playoff odds for the teams still on the bubble. Source, in order: odds the
+// Commish quoted in the issue, ESPN's odds saved that week, or our own model
+// (20,000 simulations of the remaining games). The source is always named.
+import { getSeason, teamMap, firstName, fmt, record, seasons, odds, simulatePlayoffOdds } from "../../lib/data";
+
+interface Props { season: number; week: number; quoted?: Record<string, number>; link?: boolean }
+const { season, week, quoted, link = true } = Astro.props;
+const data = getSeason(season);
+const teams = teamMap(data);
+const meta = seasons.find((s) => s.season === season)!;
+const cut = meta.playoff_team_count;
+const who = (id: number) => firstName(teams.get(id)?.owner_key);
+const idOf = (key: string) => data.teams.find((t) => t.owner_key === key)?.team_id;
+
+const table = data.standings[String(Math.min(week, meta.regular_season_weeks))] ?? [];
+const rec = new Map(table.map((r) => [r.team_id, r]));
+
+let pct = new Map<number, number>();
+let source = "";
+let partial = false;  // quoted odds only cover the teams the Commish mentioned
+const espn = odds.filter((o) => o.season === season && o.as_of_week === week);
+if (quoted) {
+  for (const [k, v] of Object.entries(quoted)) { const id = idOf(k); if (id != null) pct.set(id, v / 100); }
+  source = `ESPN odds entering Week ${week + 1}, as quoted above`;
+  partial = true;
+} else if (espn.length) {
+  pct = new Map(espn.map((o) => [o.team_id, o.playoff_pct]));
+  source = `ESPN odds entering Week ${week + 1}`;
+} else if (week < meta.regular_season_weeks) {
+  pct = simulatePlayoffOdds(season, week);
+  source = `FFFF model: 20,000 simulations of the games left`;
+}
+const bubble = [...pct].filter(([, p]) => p > 0 && p < 1).sort((a, b) => b[1] - a[1]);
+const clinched = partial ? [] : [...pct].filter(([, p]) => p >= 1).map(([id]) => who(id));
+const show = (p: number) => (p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : `${Math.round(p * 100)}%`);
+const near = table.map((r, i) => ({ ...r, place: i + 1 })).slice(Math.max(0, cut - 3), cut + 2);
+---
+<section class="card">
+  <h2>The playoff race</h2>
+  {bubble.length > 0 ? (
+    <>
+      <p class="card-sub">Odds of making the top {cut}</p>
+      <table>
+        <caption class="visually-hidden">Playoff odds for teams still on the bubble</caption>
+        <tbody>
+          {bubble.map(([id, p]) => (
+            <tr>
+              <td>{who(id)} <span class="rec">{rec.get(id) ? record(rec.get(id)!) : ""}</span></td>
+              <td class="num odds">{show(p)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {clinched.length > 0 && <p class="card-note">Clinched: {clinched.join(", ")}</p>}
+      <p class="card-note source">{source}</p>
+    </>
+  ) : (
+    <>
+      <p class="card-sub">{week >= meta.regular_season_weeks ? "The field is set" : `Entering Week ${week + 1}`} · top {cut} make it</p>
+      <table>
+        <caption class="visually-hidden">Standings around the playoff cut line</caption>
+        <tbody>
+          {near.map((r) => (
+            <tr class:list={{ cutline: r.place === cut }}>
+              <td><span class="place">{r.place}</span>{who(r.team_id)}</td>
+              <td class="num">{record(r)}</td>
+              <td class="num pf">{fmt(r.points_for, 0)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+  {link && <a class="card-link" href="/season/">Full standings →</a>}
+</section>
+
+<style>
+  .rec { color: var(--text-muted); font-size: .8rem; margin-left: .3rem; }
+  .odds { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .source { font-style: italic; }
+</style>

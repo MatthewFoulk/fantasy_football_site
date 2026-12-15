@@ -1,0 +1,49 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  section: "times" | "pressbox" | "fieldhouse" | "filmroom";
+  description?: string;
+}
+const { title, section, description = "Foulk Family Fantasy Football (FFFF), est. 2009." } = Astro.props;
+
+const rooms = [
+  { id: "times", href: "/", name: "Newsletter", sub: "The Foulk Times" },
+  { id: "pressbox", href: "/season/", name: "The Press Box", sub: "This season" },
+  { id: "fieldhouse", href: "/history/", name: "The Fieldhouse", sub: "History" },
+  { id: "filmroom", href: "/analysis/", name: "The Film Room", sub: "Analysis" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} · Foulk Family Fantasy Football</title>
+  </head>
+  <body data-section={section}>
+    <nav class="site-nav" aria-label="Main">
+      <div class="inner">
+        <a class="brand" href="/" aria-label="Foulk Family Fantasy Football, home">FFFF</a>
+        <ul>
+          {rooms.map((r) => (
+            <li>
+              <a href={r.href} aria-current={r.id === section ? "page" : undefined}>
+                {r.name.replace(/^The /, "")}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      Foulk Family Fantasy Football · FFFF · Est. 2009 · Scores from ESPN, cross-checked against the league spreadsheet
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+---
+// The Fieldhouse: championship banners in the rafters and the all-time record board.
+import Base from "../layouts/Base.astro";
+import { seasons, getSeason, teamMap, ownerName, scores, fmt } from "../lib/data";
+
+const banners = seasons.map((s) => {
+  const data = getSeason(s.season);
+  const champ = s.champion_team_id != null ? teamMap(data).get(s.champion_team_id) : undefined;
+  return { season: s.season, owner: s.champion_owner_key, team: champ?.team_name, complete: s.is_complete };
+});
+
+// Titles per owner
+const titles = new Map<string, number[]>();
+for (const s of seasons) if (s.champion_owner_key) titles.set(s.champion_owner_key, [...(titles.get(s.champion_owner_key) ?? []), s.season]);
+const mostTitles = [...titles].sort((a, b) => b[1].length - a[1].length)[0];
+
+// Single-game records (placeholder team already excluded from scores.json)
+const high = scores.reduce((a, b) => (b.points > a.points ? b : a));
+const low = scores.reduce((a, b) => (b.points < a.points ? b : a));
+const teamName = (season: number, id: number) => teamMap(getSeason(season)).get(id)?.team_name ?? "";
+
+// Season records: regular season only (win % decision), final standings of each season
+const seasonRows = seasons.flatMap((s) => {
+  const data = getSeason(s.season);
+  const weeks = Object.keys(data.standings).map(Number);
+  if (!weeks.length) return [];
+  const last = Math.max(...weeks);
+  const done = s.is_complete || last >= s.regular_season_weeks;
+  if (!done) return [];
+  const tm = teamMap(data);
+  return data.standings[String(last)].map((r) => ({
+    season: s.season, team: tm.get(r.team_id), ...r,
+    pct: (r.wins + r.ties / 2) / (r.wins + r.losses + r.ties),
+    ppg: r.points_for / (r.wins + r.losses + r.ties),
+  }));
+});
+const bestRecord = [...seasonRows].sort((a, b) => b.pct - a.pct || b.points_for - a.points_for)[0];
+const bestPPG = [...seasonRows].sort((a, b) => b.ppg - a.ppg)[0];
+
+// Career regular-season win % (at least 3 completed seasons)
+const career = new Map<string, { w: number; l: number; t: number; n: number }>();
+for (const r of seasonRows) {
+  const k = r.team?.owner_key; if (!k) continue;
+  const c = career.get(k) ?? { w: 0, l: 0, t: 0, n: 0 };
+  c.w += r.wins; c.l += r.losses; c.t += r.ties; c.n += 1; career.set(k, c);
+}
+const bestCareer = [...career].filter(([, c]) => c.n >= 3)
+  .map(([k, c]) => ({ k, ...c, pct: (c.w + c.t / 2) / (c.w + c.l + c.t) }))
+  .sort((a, b) => b.pct - a.pct)[0];
+
+const board = [
+  { label: "Most championships", value: String(mostTitles[1].length), who: ownerName(mostTitles[0]), when: mostTitles[1].join(", ") },
+  { label: "Highest score, one game", value: fmt(high.points), who: ownerName(high.owner_key), when: `${high.season} · week ${high.week} · ${teamName(high.season, high.team_id)}` },
+  { label: "Best regular season", value: `${bestRecord.wins}–${bestRecord.losses}${bestRecord.ties ? `–${bestRecord.ties}` : ""}`, who: ownerName(bestRecord.team?.owner_key), when: `${bestRecord.season} · ${bestRecord.team?.team_name}` },
+  { label: "Most points per game, one season", value: fmt(bestPPG.ppg), who: ownerName(bestPPG.team?.owner_key), when: `${bestPPG.season} · ${bestPPG.team?.team_name}` },
+  { label: "Best career win %, regular season", value: bestCareer.pct.toFixed(3).replace(/^0/, ""), who: ownerName(bestCareer.k), when: `${bestCareer.w}–${bestCareer.l}${bestCareer.t ? `–${bestCareer.t}` : ""} over ${bestCareer.n} seasons` },
+  { label: "Lowest score, one game", value: fmt(low.points), who: ownerName(low.owner_key), when: `${low.season} · week ${low.week} · ${teamName(low.season, low.team_id)}` },
+];
+---
+<Base title="The Fieldhouse" section="fieldhouse">
+  <header class="room-title">
+    <div class="kicker">League history</div>
+    <h1>The Fieldhouse</h1>
+    <p>Every champion since 2009, hanging in the rafters.</p>
+  </header>
+
+  <section aria-labelledby="rafters-h">
+    <h2 id="rafters-h" class="visually-hidden">The Rafters: champions by season</h2>
+    <div class="rafters">
+      <div class="beam" aria-hidden="true"></div>
+      <ol class="banners">
+        {banners.map((b, i) => (
+          <li class:list={["banner", i % 2 ? "red" : "green", { open: !b.complete }]}>
+            <span class="assoc">FFFF</span>
+            <span class="champs">{b.complete ? "Champions" : "In progress"}</span>
+            <span class="year">{b.season}</span>
+            <span class="who">{b.complete ? ownerName(b.owner) : "To be decided"}</span>
+            {b.team && <span class="team">{b.team}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="board-wrap" aria-labelledby="board-h">
+    <div class="board">
+      <h2 id="board-h">Record Board</h2>
+      <p class="board-sub">Regular season and playoffs · win % counts the regular season only</p>
+      <dl class="records">
+        {board.map((r) => (
+          <div class="record">
+            <dt>{r.label}</dt>
+            <dd class="value">{r.value}</dd>
+            <dd class="plate"><span class="name">{r.who}</span><span class="when">{r.when}</span></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <p class="footnote muted">
+      A note on 2011: the scores of a few games that year were "adjusted" by a creative commissioner
+      long after the season ended (+1,000 points here and there). The record board uses the scores
+      as they were actually played.
+    </p>
+  </section>
+</Base>
+
+<style>
+  /* ---- the rafters ---- */
+  .rafters { position: relative; padding-top: 1.2rem; margin-bottom: 3rem; }
+  .beam { position: absolute; top: 0; left: -1rem; right: -1rem; height: 1.1rem;
+    background: repeating-linear-gradient(90deg, #5b4026 0 3px, #6e4f31 3px 9px, #634629 9px 14px);
+    box-shadow: 0 4px 6px -3px rgba(0, 0, 0, .5); border-radius: 2px; }
+  .banners { list-style: none; margin: 0; padding: 0; display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 1.6rem .9rem; }
+  .banner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 1rem .5rem 2.6rem; min-height: 15rem; color: var(--gold-light);
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%);
+    box-shadow: inset 0 0 0 4px rgba(201, 162, 39, .55);
+    background-image: var(--grain), repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
+  .banner.green { background-color: var(--forest); }
+  .banner.red { background-color: var(--red); }
+  .banner.open { background-color: #6f6a5c; color: #e9e2cf; }
+  .banner::before { /* hanging cord */
+    content: ""; position: absolute; top: -1.2rem; left: 50%; width: 2px; height: 1.2rem; background: #3a2a19; }
+  .assoc { font-family: var(--font-sans); font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+  .champs { font-family: var(--font-varsity); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; margin-top: .3rem; }
+  .year { font-family: var(--font-varsity); font-size: 2.3rem; line-height: 1.05; margin: .35rem 0 .45rem;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+  .who { font-family: var(--font-varsity); font-size: .82rem; line-height: 1.2; color: #f6efdd; }
+  .team { font-family: var(--font-serif); font-style: italic; font-size: .72rem; line-height: 1.25; margin-top: .35rem; color: #eadfbf; }
+
+  /* ---- the record board ---- */
+  .board { background-color: #5a3d22;
+    background-image: var(--grain),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px, rgba(255,255,255,.03) 7px 9px, transparent 9px 16px);
+    border: 10px solid #3b2714; border-radius: 6px; padding: 1.5rem clamp(1rem, 3vw, 2rem) 1.75rem;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, .45), 0 12px 24px -14px rgba(0, 0, 0, .6); color: #f3ead7; }
+  .board h2 { font-family: var(--font-varsity); font-weight: 400; text-align: center; font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+  .board-sub { text-align: center; font-family: var(--font-sans); font-size: .75rem; color: #d7c7a6; margin: .2rem 0 1.25rem; }
+  .records { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem 1.5rem; margin: 0; }
+  .record { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label value" "plate plate";
+    border-bottom: 1px solid rgba(243, 234, 215, .2); padding-bottom: .75rem; }
+  .record dt { grid-area: label; font-family: var(--font-varsity); font-size: .85rem; letter-spacing: .06em;
+    text-transform: uppercase; color: #f3ead7; align-self: end; }
+  .record .value { grid-area: value; margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 1.6rem;
+    font-variant-numeric: tabular-nums; color: #fff; }
+  .plate { grid-area: plate; margin: .4rem 0 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .plate .name { background: linear-gradient(180deg, #e7c766, #b8902a 55%, #d7b24d); color: #2a1d0b;
+    font-family: var(--font-varsity); font-size: .8rem; letter-spacing: .06em; padding: .15rem .6rem; border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.5); }
+  .plate .when { font-family: var(--font-sans); font-size: .75rem; color: #d7c7a6; margin-top: .3rem; }
+
+  .footnote { font-style: italic; font-size: .9rem; max-width: 46rem; margin: 1rem auto 0; text-align: center; }
+</style>

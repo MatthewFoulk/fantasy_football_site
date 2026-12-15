@@ -41,6 +41,17 @@ copy .env.example .env   # then fill in your league ID and ESPN cookies
 .venv\Scripts\python pipeline\build_db.py      # CSVs -> data/league.duckdb, then data checks
 ```
 
+## Build the site
+
+```
+.venv\Scripts\python pipeline\export_site.py   # database -> site/src/data/*.json (all the site sees)
+cd site && npm install && npm run dev          # preview at http://localhost:4321
+```
+
+Newsletter issues go in `site/src/content/newsletters/` (one Markdown file each, the email
+word for word). Illustrations go through `pipeline\prepare_art.py`; see
+[docs/art-direction.md](docs/art-direction.md).
+
 One-time steps (already done; their outputs are committed):
 `pipeline\stage_sheet.py` (spreadsheet -> `data/sheet/`) and
 `pipeline\seed_manual.py` (starting files in `data/manual/`, then edited by hand).
