@@ -20,6 +20,18 @@ for review before anything is overridden.
   +1,000 to his own score in weeks 5, 8 and 10 (+200 to John G. in week 8, +999
   to Joe in week 10). Kept as a footnote on the site.
 
+- **Watch out:** ESPN changed how it stores adjustments. Up to at least 2011,
+  `totalPoints` excludes the adjustment; by 2024 it includes it (the placeholder's
+  85 points are both its total and its adjustment). We assume the switch happened
+  in 2018 (`ADJUSTMENT_INCLUDED_FROM` in `pipeline/stage_espn.py`); no adjustments
+  exist in between to confirm it.
+- **How it's enforced:** every adjustment needs a `keep` or `ignore` decision in
+  `data/manual/score_adjustments.csv`, or the build fails. Results in games with an
+  ignored adjustment are recomputed from the real scores; all other results come
+  from ESPN, which applies its playoff tiebreakers.
+- **Effect in 2011:** Matthew's real record is 11–2–1 (a 119–119 tie with Joe in
+  week 10, which the spreadsheet recorded as a win for Joe).
+
 ### 2. ESPN account ≠ actual owner
 - **Looks like:** the wrong person credited with a season (e.g. "chuck k" for Cade
   2012–16, Joe's account for Molly 2018–20, John G.'s account for Jeannie 2011–13).
@@ -27,6 +39,10 @@ for review before anything is overridden.
 - **Detect:** compare ESPN member names with the spreadsheet's owner per team-season.
 - **Decision:** owners come from the owner mapping (seeded from the spreadsheet),
   never from ESPN accounts.
+- **New seasons:** a season missing from `data/manual/owner_seasons.csv` carries
+  forward each team ID's previous owner, and the build warns until someone adds
+  confirmed rows. Check ESPN for new accounts first (2026: team 25 moved from
+  Molly's account to a new one).
 
 ### 3. Team IDs reused by different owners; owners returning with new IDs
 - **Looks like:** one team ID with several owners over the years (IDs 3, 10, 11,
@@ -37,7 +53,9 @@ for review before anything is overridden.
 - **Looks like:** team 26 scoring exactly 85 every week (ESPN stores it as an
   adjustment).
 - **Decision:** games against it count in official W–L records, but not in
-  scoring records, upsets or beatdowns.
+  scoring records, upsets or beatdowns. Listed in `data/manual/placeholder_teams.csv`.
+- **Note:** ESPN gives it 0 points in its consolation games (weeks 15–17); the
+  spreadsheet has 85. Irrelevant to stats, so ESPN's values stand.
 
 ### 5. Spreadsheet derived values out of date or wrong
 - 2025 final ranks were captured before the playoffs finished (champion was right).

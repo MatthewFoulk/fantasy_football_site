@@ -1,0 +1,243 @@
+season,team_id,abbrev,team_name,owner,playoff_seed,final_rank,draft_order,wins,losses,ties,points_for,points_against
+2009,1,FOUL,Where's Megan,Jeff Foulk,10,10,5,5,8,0,996.0,1122.0
+2009,2,bye,Take'em  Down,Matthew Foulk,9,9,9,5,8,0,1034.0,1138.0
+2009,3,POW!,Tampa Bay Sore Rockets,Kelly Foulk,4,4,1,7,6,0,1204.0,1089.0
+2009,4,JOHN,Out Numbered Dad,John Gagliano,11,11,6,3,10,0,1053.0,1092.0
+2009,5,GAGL,Team Shore Mom,Cindy Gagliano,12,12,4,3,10,0,868.0,1113.0
+2009,6,GAGL,Jersey Girl,Katie Gagliano,8,7,12,6,7,0,1059.0,1093.0
+2009,7,GAGL,kick the competition,Julia Gagliano,5,8,10,7,6,0,978.0,1039.0
+2009,8,AK,Virginia TerpWranglers,Alex Kuehler,1,2,7,12,1,0,1270.0,1007.0
+2009,9,TT,Testudo  Terminators,Hank Kuehler,6,3,2,6,7,0,1084.0,1056.0
+2009,10,HELF,Qui est ton papa! Ã  nouveau,Joe Helfrich,2,1,11,9,4,0,1193.0,1080.0
+2009,11,SHOR,Burning Spear,Ginger Helfrich,3,6,8,9,4,0,1099.0,1001.0
+2009,12,MOM,Raven Lunatic! Jean,Jean Foulk,7,5,3,6,7,0,1078.0,1086.0
+2010,1,FOUL,Ready for the Senior Tour,Jeff Foulk,3,3,8,9,4,0,1219.0,984.0
+2010,2,PlPl,Plan Playoff,Matthew Foulk,8,5,7,7,6,0,1009.0,1033.0
+2010,3,POW!,Guardians of the Night,Kelly Foulk,9,9,13,6,6,1,1024.0,1032.0
+2010,4,JOHN,Out Numbered Dad,John Gagliano,12,11,14,5,7,1,937.0,1063.0
+2010,6,GAGL,Jersey Girl,Katie Gagliano,7,8,15,7,6,0,1130.0,1135.0
+2010,7,GAGL,Fear the Julia,Julia Gagliano,15,16,12,3,10,0,930.0,1120.0
+2010,8,AK,Tiger Town Terp Wranglers,Alex Kuehler,11,12,11,5,7,1,1026.0,1101.0
+2010,9,OFF,Saw Em' Off,Hank Kuehler,1,7,16,11,2,0,1273.0,966.0
+2010,10,HELF,GooseMaster NXC,Joe Helfrich,16,15,5,2,11,0,872.0,1084.0
+2010,11,SHOR,Burning Spear,Ginger Helfrich,14,14,10,3,10,0,939.0,1111.0
+2010,13,JDK,Old Aggie,John Kuehler,2,1,2,9,4,0,1308.0,1171.0
+2010,14,Meg,Ravens  Rule,Megan Foulk,6,2,6,8,5,0,1167.0,1061.0
+2010,15,CR,Crazy Raven Jean,Jean Foulk,5,6,4,8,5,0,1222.0,1081.0
+2010,16,Fun,Funlovin Mama,Anne Kuehler,4,4,3,8,4,1,1253.0,1045.0
+2010,17,SHOR,Boynton Beach Goblins,Thomas Shorrock,10,10,1,6,7,0,972.0,1117.0
+2010,18,SHOR,Team Shorrock,Linda Shorrock,13,13,9,5,8,0,894.0,1071.0
+2011,1,FOUL,Angry Birds,Jeff Foulk,5,4,1,9,5,0,1078.0,1190.0
+2011,2,ME,Evening Earthquake,Matthew Foulk,1,6,5,11,3,0,1448.0,1278.0
+2011,3,Mexi,Mexican Chili Peppers,Kelly Foulk,3,3,7,11,3,0,1413.0,1142.0
+2011,4,JOHN,Out Numbered Dad,John Gagliano,14,10,12,4,10,0,1341.0,1191.0
+2011,6,KG,Jersey Girl,Katie Gagliano,12,12,14,4,10,0,1158.0,1345.0
+2011,7,GAGL,lax lover,Julia Gagliano,6,7,8,7,7,0,1306.0,1304.0
+2011,8,AK,Aggieland SECeders,Alex Kuehler,7,5,3,7,7,0,1175.0,1230.0
+2011,9,Iron,Big  Iron,Hank Kuehler,4,8,6,10,4,0,1208.0,1118.0
+2011,10,HELF,GooseMaster NXC,Joe Helfrich,8,2,13,6,7,1,1250.0,1268.0
+2011,11,POPS,Fantasticats Cats,Jim Foulk,11,11,11,5,9,0,1024.0,1247.0
+2011,13,JDK,Old Aggie,John Kuehler,9,9,4,5,9,0,1134.0,1235.0
+2011,14,New,Jeannie in the Sky,Jeannie Gagliano,13,14,2,3,10,1,1149.0,1234.0
+2011,15,CR,Crazy Raven Jean,Jean Foulk,2,1,9,9,5,0,1350.0,1166.0
+2011,16,Fun,Funlovin Mama,Anne Kuehler,10,13,10,5,9,0,1115.0,1201.0
+2012,1,FOUL,Angry Birds,Jeff Foulk,3,5,10,9,4,1,1334.0,1175.0
+2012,2,KK,Kuehler Killer,Matthew Foulk,8,8,3,7,6,1,1244.0,1211.0
+2012,3,ASAP,PARTY!!!! @thekeulergrave,Kelly Foulk,2,4,1,9,5,0,1421.0,1345.0
+2012,4,JOHN,Out Numbered Dad,John Gagliano,10,9,9,6,8,0,1252.0,1210.0
+2012,6,KG,Jersey Girl,Katie Gagliano,14,11,12,3,11,0,1015.0,1242.0
+2012,7,GAGL,Wild Child,Julia Gagliano,11,12,8,5,9,0,1107.0,1246.0
+2012,8,AK,Aggieland SECeders,Alex Kuehler,5,7,14,8,5,1,1253.0,1245.0
+2012,9,iron,Big  Iron,Hank Kuehler,9,6,7,6,7,1,1105.0,1189.0
+2012,10,HELF,Mollys  Monsters!,Joe Helfrich,13,13,13,3,10,1,1006.0,1261.0
+2012,11,FBO,Blazin' Beans Foulk BLOW-OUT,Cade Kuehler,7,1,2,8,6,0,1335.0,1207.0
+2012,13,JDK,Old Aggie Foulk Slayer,John Kuehler,4,2,6,9,4,1,1292.0,1147.0
+2012,14,JMG,Jeannie in the Sky,Jeannie Gagliano,12,14,4,4,10,0,969.0,1193.0
+2012,15,CR,Crazy Raven Jean,Jean Foulk,6,10,11,8,6,0,1339.0,1255.0
+2012,16,RCFS,Rojo Caliente! Foulk Smasher!!,Anne Kuehler,1,3,5,10,4,0,1465.0,1211.0
+2013,1,FOUL,Angry Birds,Jeff Foulk,13,13,4,5,8,1,1141.0,1112.0
+2013,2,HMN,Hakuna  Ma Ngata,Matthew Foulk,10,11,10,7,7,0,1076.0,1019.0
+2013,3,LOCO,La Salchicha Loco,Kelly Foulk,8,7,8,8,6,0,1164.0,1153.0
+2013,4,JOHN,Out Numbered Dad,John Gagliano,1,1,12,11,3,0,1247.0,1038.0
+2013,6,KG,Jersey Girl,Katie Gagliano,16,12,6,2,11,1,912.0,1214.0
+2013,7,GAGL,J gags,Julia Gagliano,4,8,11,9,5,0,1073.0,960.0
+2013,8,AK,This One is  Over Foulk's,Alex Kuehler,3,6,1,9,5,0,1202.0,1125.0
+2013,9,iron,Big  Iron,Hank Kuehler,9,9,5,7,7,0,1121.0,1138.0
+2013,10,HELF,Mollys  Monsters!,Joe Helfrich,11,10,13,6,8,0,1145.0,1188.0
+2013,11,FBO,Blazin' Beans Foulk BLOW-OUT,Cade Kuehler,6,2,16,8,6,0,1210.0,1084.0
+2013,13,JDK,VA Old Aggie,John Kuehler,14,14,2,4,10,0,982.0,1077.0
+2013,14,JMG,Jeannie in the Sky,Jeannie Gagliano,15,16,15,4,10,0,810.0,1049.0
+2013,15,CR,Crazy Raven Jean,Jean Foulk,7,5,14,8,6,0,1195.0,1141.0
+2013,16,RCFS,Rojo Caliente! Foulk Smasher!!,Anne Kuehler,5,4,7,8,6,0,1213.0,1111.0
+2013,17,Ging,Burning Spear,Ginger Helfrich,12,15,9,6,8,0,1005.0,1055.0
+2013,18,AWF,Fire Pants,Andrew Foulk,2,3,3,9,5,0,1107.0,1139.0
+2014,1,FOUL,Angry Birds,Jeff Foulk,4,3,9,8,5,0,1171.0,1107.0
+2014,2,PLZ,Lord  Help,Matthew Foulk,14,12,6,3,10,0,923.0,1150.0
+2014,3,KOOK,Kookie Muensters,Kelly Foulk,2,4,3,8,4,1,1148.0,1076.0
+2014,4,JOHN,Out Numbered Dad,John Gagliano,1,1,12,8,4,1,1284.0,1047.0
+2014,8,AK,This One is  Over Foulk's,Alex Kuehler,8,6,14,6,6,1,1032.0,1059.0
+2014,9,iron,Big  Iron,Hank Kuehler,7,2,8,7,6,0,1064.0,1017.0
+2014,10,HELF,Mollys  Monsters!,Joe Helfrich,6,10,13,8,5,0,1073.0,1038.0
+2014,11,#Bal,# Baller,Cade Kuehler,9,7,4,6,7,0,1052.0,1087.0
+2014,13,JDK,VA Old Aggie,John Kuehler,10,14,10,6,7,0,1017.0,1049.0
+2014,14,CAM,This One's Over Kuehlers!,Megan Foulk,13,13,1,3,9,1,906.0,1125.0
+2014,15,JMF,Crazy Raven Jean,Jean Foulk,3,5,11,8,4,1,1117.0,1004.0
+2014,16,GBL,GOBBLE GOBBLE GOBBLE!,Anne Kuehler,5,8,5,8,5,0,1089.0,1043.0
+2014,17,Ging,Burning Spear,Ginger Helfrich,11,9,7,5,7,1,1020.0,1020.0
+2014,18,AWF,Black Stache,Andrew Foulk,12,11,2,4,9,0,981.0,1055.0
+2015,1,FOUL,Angry Birds,Jeff Foulk,6,5,6,7,6,0,1166.0,1037.0
+2015,2,Me,Too Many Cooks,Matthew Foulk,4,1,12,8,5,0,1038.0,1009.0
+2015,3,KOOK,Kookie Muensters,Kelly Foulk,2,2,1,8,4,1,1073.0,965.0
+2015,4,JOHN,Out Numbered Dad,John Gagliano,3,4,8,9,4,0,1177.0,1071.0
+2015,8,AK,This One is  Over Foulk's,Alex Kuehler,5,8,3,7,5,1,1050.0,1117.0
+2015,9,iron,Big  Iron,Hank Kuehler,7,7,2,7,6,0,1085.0,992.0
+2015,10,HELF,Mollys  Monsters!,Joe Helfrich,10,9,13,6,7,0,1057.0,1095.0
+2015,11,#Bal,# WHY!!,Cade Kuehler,9,10,4,6,6,1,1029.0,1017.0
+2015,13,JDK,VA Old Aggie,John Kuehler,8,3,5,7,6,0,991.0,958.0
+2015,14,Meh,LIKE A  BOSS,Megan Foulk,11,11,9,5,8,0,909.0,1046.0
+2015,15,JMF,Crazy Raven Jean,Jean Foulk,1,6,7,9,4,0,1252.0,931.0
+2015,16,UU,UBER UBER,Anne Kuehler,13,14,14,3,9,1,932.0,1151.0
+2015,17,Ging,Burning Spear,Ginger Helfrich,12,13,10,4,9,0,965.0,1134.0
+2015,18,AWF,ð_x009f__x0098__x0088_El Diabloð_x009f__x0098__x0088_,Andrew Foulk,14,12,11,3,10,0,859.0,1060.0
+2016,1,FOUL,Angry Birds,Jeff Foulk,1,4,14,10,3,0,1211.0,1062.0
+2016,2,BOOM,Mr. Boombastic,Matthew Foulk,10,9,6,6,7,0,1101.0,1095.0
+2016,3,KOOK,Kookie Muensters,Kelly Foulk,11,12,10,5,8,0,1053.0,1066.0
+2016,4,JOHN,Out Numbered Dad,John Gagliano,7,10,2,7,6,0,1085.0,994.0
+2016,8,AK,This One is  Over Foulk's,Alex Kuehler,2,1,9,7,5,1,1123.0,1023.0
+2016,9,iron,Big  Iron,Hank Kuehler,8,6,4,7,6,0,1084.0,1013.0
+2016,10,HELF,Mollys  Monsters!,Joe Helfrich,13,14,13,4,9,0,866.0,1068.0
+2016,11,atwu,skunk breth,Cade Kuehler,6,3,12,7,5,1,954.0,887.0
+2016,13,JDK,VA Old Aggie,John Kuehler,12,11,8,5,8,0,1051.0,1119.0
+2016,14,Meh,Ms. Sassafras,Megan Foulk,14,13,5,2,11,0,868.0,1127.0
+2016,15,JMF,Crazy Raven Jean,Jean Foulk,3,8,1,8,5,0,1058.0,1021.0
+2016,16,fade,Shooting Star,Anne Kuehler,4,2,7,8,5,0,1008.0,1043.0
+2016,17,Ging,Burning Spear,Ginger Helfrich,5,5,11,8,5,0,983.0,977.0
+2016,18,AWF,ð_x009f__x0098__x0088_El Diabloð_x009f__x0098__x0088_,Andrew Foulk,9,7,3,6,7,0,1213.0,1163.0
+2017,1,FOUL,Angry Birds,Jeff Foulk,10,13,1,6,7,0,1017.0,974.0
+2017,2,BOOM,Mr. Boombastic,Matthew Foulk,1,4,4,10,3,0,1148.0,997.0
+2017,3,KOOK,Kookie Muensters,Kelly Foulk,4,8,7,8,5,0,961.0,851.0
+2017,4,JOHN,Out Numbered Dad,John Gagliano,9,10,14,6,7,0,1018.0,952.0
+2017,8,AK,This One is  Over Foulk's,Alex Kuehler,14,9,13,3,10,0,925.0,1141.0
+2017,9,iron,Big  Iron,Hank Kuehler,5,5,11,7,6,0,1020.0,1038.0
+2017,10,HELF,Mollys  Monsters!,Joe Helfrich,13,14,9,4,9,0,763.0,1063.0
+2017,11,bbb,BigBaller Brand,Cade Kuehler,12,11,8,6,7,0,929.0,961.0
+2017,13,JDK,VA Old Aggie,John Kuehler,8,6,5,6,7,0,1019.0,943.0
+2017,14,Meh,Ms. Sassafras,Megan Foulk,11,12,6,6,7,0,1014.0,950.0
+2017,15,JMF,Crazy Raven Jean,Jean Foulk,7,7,3,7,6,0,918.0,973.0
+2017,16,fade,Shooting Star,Anne Kuehler,2,2,2,7,6,0,979.0,923.0
+2017,17,Ging,Burning Spear,Ginger Helfrich,6,3,12,7,6,0,976.0,984.0
+2017,18,AWF,El diablo,Andrew Foulk,3,1,10,8,5,0,1114.0,1051.0
+2018,1,FOUL,Angry Birds,Jeff Foulk,7,1,7,7,5,1,1060.0,975.0
+2018,2,BOOM,Mr. Boombastic,Matthew Foulk,5,4,13,8,5,0,1011.0,941.0
+2018,3,LUB,Neil Carol,Neil and Carol Helfrich,2,5,2,9,4,0,1004.0,873.0
+2018,4,JOHN,Out Numbered Dad,John Gagliano,1,2,8,10,3,0,1045.0,857.0
+2018,8,AMK,This One is  Over Foulk's,Alex Kuehler,8,6,5,6,7,0,992.0,1028.0
+2018,9,iron,Big  Iron,Hank Kuehler,12,12,11,5,8,0,952.0,1027.0
+2018,10,HELF,Mollys  Monsters!,Molly Helfrich,14,14,10,4,9,0,865.0,991.0
+2018,11,bbb,BigBaller Brand,Cade Kuehler,16,11,12,4,9,0,710.0,869.0
+2018,13,JDK,VA Old Aggie,John Kuehler,10,10,3,6,7,0,859.0,953.0
+2018,14,Meh,Ms. Sassafras,Megan Foulk,15,15,15,4,9,0,849.0,1044.0
+2018,15,JMF,Crazy Raven Jean,Jean Foulk,6,3,14,8,5,0,955.0,908.0
+2018,16,yo,Nama' SLAY,Anne Kuehler,11,16,16,5,7,1,872.0,906.0
+2018,17,Ging,Burning Spear,Ginger Helfrich,3,8,9,9,4,0,998.0,899.0
+2018,18,AWF,Trophy Holder,Andrew Foulk,4,7,4,8,5,0,1068.0,919.0
+2018,19,hehe,Las Cucarachas,Kelly Foulk,9,9,1,6,7,0,930.0,911.0
+2018,20,Dave,Tai Chi,Dave Foulk,13,13,6,4,9,0,880.0,949.0
+2019,1,FOUL,Angry Birds,Jeff Foulk,8,2,3,7,5,1,1030.0,973.0
+2019,3,LUB,Neil Carol,Neil and Carol Helfrich,14,13,13,0,13,0,432.0,960.0
+2019,4,JOHN,Out Numbered Dad,John Gagliano,6,1,11,8,5,0,985.0,806.0
+2019,8,AMK,This One is  Over Foulk's,Alex Kuehler,2,4,6,8,5,0,1034.0,878.0
+2019,9,iron,Big  Iron,Hank Kuehler,5,6,12,8,5,0,987.0,952.0
+2019,10,HELF,Mollys  Monsters!,Molly Helfrich,11,11,14,5,8,0,832.0,914.0
+2019,11,bbb,BigBaller Brand,Cade Kuehler,7,8,8,8,5,0,890.0,819.0
+2019,13,JDK,VA Old Aggie,John Kuehler,13,14,1,4,8,1,858.0,937.0
+2019,14,Meh,Ms. Sassafras,Megan Foulk,12,12,10,5,8,0,829.0,1003.0
+2019,15,JMF,Crazy Raven Jean,Jean Foulk,4,3,7,8,5,0,1009.0,951.0
+2019,16,SLAY,Nama' SLAY,Anne Kuehler,1,7,4,9,4,0,900.0,809.0
+2019,17,Ging,Burning Spear,Ginger Helfrich,9,9,9,7,6,0,1060.0,1056.0
+2019,18,AWF,wanna  trade??,Andrew Foulk,3,5,5,8,5,0,1019.0,772.0
+2019,20,Dave,Tai Chi,Dave Foulk,10,10,2,5,8,0,966.0,1001.0
+2020,1,FOUL,Angry Birds,Jeff Foulk,2,2,13,9,4,0,1080.0,934.0
+2020,4,JOHN,Out Numbered Dad,John Gagliano,5,8,5,7,6,0,986.0,961.0
+2020,8,AMK,This One is  Over Foulk's,Alex Kuehler,12,12,2,4,9,0,895.0,991.0
+2020,9,iron,Big  Iron,Hank Kuehler,7,5,3,6,7,0,975.0,1033.0
+2020,10,non,The Mysteriooosss,Molly Helfrich,4,1,7,7,6,0,996.0,969.0
+2020,11,bbb,BigBaller Brand,Cade Kuehler,8,3,11,6,7,0,949.0,947.0
+2020,14,Meh,Ms. Sassafras,Megan Foulk,9,10,6,6,7,0,900.0,1024.0
+2020,15,JMF,Crazy Raven Jean,Jean Foulk,1,6,12,9,4,0,1214.0,1001.0
+2020,17,Ging,Burning Spear,Ginger Helfrich,6,7,8,6,7,0,1196.0,1131.0
+2020,18,AWF,Going Allen,Andrew Foulk,10,11,9,5,8,0,905.0,1005.0
+2020,21,RT,Rafiki Time,Matthew Foulk,3,4,4,8,4,1,1114.0,932.0
+2020,22,JTH,Joey Logano,JT Helfrich,11,9,1,4,8,1,842.0,1124.0
+2021,1,FOUL,Angry Birds,Jeff Foulk,3,1,13,9,4,0,949.0,967.0
+2021,4,JOHN,Out Numbered Dad,John Gagliano,8,2,5,6,7,0,1101.0,1049.0
+2021,8,AMK,This One is  Over Foulk's,Alex Kuehler,9,10,2,6,7,0,986.0,980.0
+2021,9,iron,Big  Iron,Hank Kuehler,4,8,3,8,5,0,837.0,888.0
+2021,10,MYST,The Mysteriooosss,Molly Helfrich,14,9,7,2,11,0,701.0,906.0
+2021,11,bbb,BigBaller Brand,Cade Kuehler,7,5,11,7,6,0,893.0,935.0
+2021,14,Meh,Ms. Sassafras,Megan Foulk,5,3,6,7,6,0,1008.0,1015.0
+2021,15,JMF,Crazy Raven Jean,Jean Foulk,6,7,12,7,6,0,993.0,998.0
+2021,17,Ging,Burning Spear,Ginger Helfrich,13,14,8,3,10,0,915.0,967.0
+2021,18,AWF,Going Allen,Andrew Foulk,2,4,9,10,3,0,959.0,807.0
+2021,21,BNR,Bass-man and Robin-son,Matthew Foulk,11,12,4,5,8,0,932.0,934.0
+2021,22,MILY,The Millsters,JT Helfrich,10,13,1,6,7,0,860.0,825.0
+2021,23,TM23,Phat Minnow,Joe Helfrich,1,6,10,10,3,0,1124.0,939.0
+2021,24,TOMs,Boynton Beach Just the Tua Us,Thomas Shorrock,12,11,14,5,8,0,896.0,944.0
+2022,1,FOUL,Angry Birds,Jeff Foulk,7,2,10,7,6,0,1122.84,1100.48
+2022,4,JOHN,Out Numbered Dad,John Gagliano,12,14,11,4,9,0,893.4,1112.34
+2022,8,AMK,This One is  Over Foulk's,Alex Kuehler,11,11,12,4,9,0,1130.04,1203.36
+2022,9,iron,Big  Iron,Hank Kuehler,10,9,2,5,8,0,964.1,1093.48
+2022,10,ANB,Above  n Beyond,Anne Kuehler,14,13,7,2,11,0,903.42,1214.12
+2022,11,bbb,BigBaller Brand,Cade Kuehler,3,5,5,9,4,0,1241.26,1122.58
+2022,14,Meh,Ms. Sassafras,Megan Foulk,1,8,8,11,2,0,1181.04,953.3399999999999
+2022,15,JMF,Crazy Raven,Jean Foulk,8,1,6,6,7,0,1162.26,1198.48
+2022,17,Ging,Burning Spear,Ginger Helfrich,2,6,13,10,3,0,1262.44,980.8199999999999
+2022,18,AWF,Trash Talker,Andrew Foulk,4,3,4,8,5,0,1125.42,1011.5
+2022,21,OT,Old Timer,Matthew Foulk,6,4,3,7,6,0,1233.9,1093.52
+2022,22,Dog,THE MILSTERS,JT Helfrich,9,10,14,6,7,0,1117.1,1095.54
+2022,23,TM23,Phat Minnow,Joe Helfrich,5,7,9,8,5,0,1079.56,1057.7
+2022,24,TOMs,Boynton Beach Just the Tua Us,Thomas Shorrock,13,12,1,4,9,0,872.8399999999999,1052.36
+2023,1,FOUL,Angry Birds,Jeff Foulk,2,4,5,10,4,0,1269.81,1068.9
+2023,4,JOHN,Out Numbered Dad,John Gagliano,3,2,7,9,5,0,1383.04,1126.76
+2023,8,AMK,This One is  Over Foulk's,Alex Kuehler,6,8,13,8,6,0,1286.74,1160.34
+2023,9,iron,Big  Iron,Hank Kuehler,4,3,4,9,5,0,1183.21,1230.39
+2023,10,SWG,SWING and a MISS,Anne Kuehler,5,6,10,8,6,0,1306.65,1173.29
+2023,11,bbb,BigBaller Brand,Cade Kuehler,9,12,2,6,8,0,1235.76,1281.22
+2023,14,Meh,Ms. Sassafras,Megan Foulk,14,13,9,3,11,0,822.45,1243.14
+2023,15,JMF,Crazy Raven,Jean Foulk,8,5,8,7,7,0,1188.78,1187.92
+2023,17,Ging,Cruel Summer,Ginger Helfrich,11,10,12,6,8,0,1204.07,1321.45
+2023,18,MEOW,Louis' Minions,Andrew Foulk,10,14,14,6,8,0,1207.56,1288.21
+2023,21,OT,Birbie and Ozball,Matthew Foulk,12,11,11,5,9,0,1158.52,1166.37
+2023,22,Dog,THE MILSTERS,JT Helfrich,7,7,3,8,6,0,1267.93,1190.37
+2023,23,TM23,Phat Minnow,Joe Helfrich,13,9,6,3,11,0,1096.99,1259.57
+2023,24,TOMs,Boynton Beach Just the Tua Us,Thomas Shorrock,1,1,1,10,4,0,1305.04,1218.62
+2024,1,FOUL,Angry Birds,Jeff Foulk,13,14,13,5,9,0,1146.17,1223.7
+2024,4,JOHN,Out Numbered Dad,John Gagliano,5,7,1,9,5,0,1296.51,1164.36
+2024,8,AMK,This One is  Over Foulk's,Alex Kuehler,10,10,8,6,8,0,1234.52,1254.89
+2024,9,iron,Big  Iron,Hank Kuehler,1,8,7,11,3,0,1310.7,1209.03
+2024,10,SWG,FISH FRYER for HIRE,Anne Kuehler,4,4,6,9,5,0,1364.39,1219.0
+2024,11,bbb,BigBaller Brand,Cade Kuehler,8,2,12,8,6,0,1155.92,1101.34
+2024,14,Meh,Ms. Sassafras,Megan Foulk,3,6,11,10,4,0,1272.8,1129.01
+2024,15,JMF,Crazy Raven,Jean Foulk,2,1,9,10,4,0,1365.31,1263.91
+2024,17,Ging,Cruel Summer,Ginger Helfrich,14,13,16,4,10,0,1001.66,1207.32
+2024,18,MEOW,Louis' Minions,Andrew Foulk,9,11,3,7,7,0,1146.27,1160.23
+2024,21,ACC,Abingdon Cool Cats,Matthew Foulk,11,12,2,6,8,0,1171.97,1161.32
+2024,22,Dog,THE MILSTERS,JT Helfrich,12,9,4,5,9,0,1301.64,1313.83
+2024,23,TM23,Phat Minnow,Joe Helfrich,6,3,14,9,5,0,1178.3,1160.98
+2024,24,TOMs,Boynton Beach Just the Tua Us,Thomas Shorrock,15,15,15,3,11,0,1125.47,1332.18
+2024,25,sba,sirbarksalot,Molly Helfrich,7,5,10,8,6,0,1245.33,1244.73
+2024,26,BYE,Middle of the Pack,(no owner),16,16,5,2,12,0,1190.0,1361.13
+2025,1,FOUL,Angry Birds,Jeff Foulk,1,1,1,11,3,0,1399.89,1280.7
+2025,4,JOHN,Out Numbered Dad,John Gagliano,9,9,2,6,8,0,1268.4,1219.76
+2025,8,AMK,This One is  Over Foulk's,Alex Kuehler,13,9,3,5,9,0,1119.12,1192.57
+2025,9,iron,Big  Iron,Hank Kuehler,11,9,4,5,9,0,1210.76,1267.1
+2025,11,bbb,BigBaller Brand,Cade Kuehler,8,8,5,7,7,0,1201.39,1263.54
+2025,14,Meh,Ms. Sassafras,Megan Foulk,7,2,6,7,7,0,1515.33,1302.71
+2025,15,JMF,Crazy Raven,Jean Foulk,12,9,7,5,9,0,1182.24,1312.37
+2025,17,Ging,Cruel Summer,Ginger Helfrich,10,9,8,6,8,0,1247.96,1308.9
+2025,18,awf,This One is Over Kuehlers,Andrew Foulk,6,8,9,8,6,0,1199.3,1242.33
+2025,21,ACC,Arlington Cool Cats,Matthew Foulk,3,8,10,9,5,0,1320.27,1183.68
+2025,22,him,LI'L BOSS,JT Helfrich,5,8,11,8,6,0,1301.43,1203.65
+2025,23,TM23,Phat Minnow,Joe Helfrich,4,8,12,8,6,0,1396.72,1322.42
+2025,24,TOMs,Boynton Beach Just the Tua Us,Thomas Shorrock,2,8,13,10,4,0,1403.08,1249.77
+2025,25,sba,sirbarksalot,Molly Helfrich,14,9,14,3,11,0,938.95,1355.34

@@ -244,9 +244,9 @@ def main():
                                       else "yes" if sheet_champ == champ else "NO"),
         })
 
-    pd.DataFrame(game_diffs).to_csv(OUT / "spike_game_mismatches.csv", index=False)
+    pd.DataFrame(game_diffs).to_csv(OUT / "spike_game_mismatches.csv", index=False, lineterminator="\n")
     sdf = pd.DataFrame(season_diffs)
-    sdf.to_csv(OUT / "spike_season_mismatches.csv", index=False)
+    sdf.to_csv(OUT / "spike_season_mismatches.csv", index=False, lineterminator="\n")
     write_markdown(pd.DataFrame(summary), sdf, rule_rows, len(game_diffs), adjustments)
     print(pd.DataFrame(summary).to_string(index=False))
 

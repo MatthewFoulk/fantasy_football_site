@@ -1,0 +1,124 @@
+"""Turn raw ESPN responses into clean CSVs (committed, so builds never depend on ESPN history).
+
+Reads data/raw/espn/<season>/{league,matchup_scores}.json and writes data/espn/:
+  games.csv         one row per team per game, with ESPN's adjustment kept separate
+  team_seasons.csv  one row per team per season (ESPN's own records, for comparison)
+  settings.csv      one row per season: league size, schedule, lineup, scoring (JSON)
+
+No personal data beyond team names is written: ESPN account names and member IDs stay in raw/.
+
+Usage:  python pipeline/stage_espn.py
+"""
+
+import json
+
+import pandas as pd
+from espn_api.football.constant import PLAYER_STATS_MAP, POSITION_MAP
+
+from config import ESPN_DIR, RAW_ESPN, all_seasons
+
+# ESPN changed how it stores manual adjustments: in older seasons totalPoints excludes
+# the adjustment, in newer seasons it includes it. Verified for 2011 (excluded) and
+# 2024 (included); seasons in between have no adjustments, so the cutover is assumed.
+ADJUSTMENT_INCLUDED_FROM = 2018
+
+
+def load(season, name):
+    path = RAW_ESPN / str(season) / f"{name}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"missing {path}; run fetch_espn.py first")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def stage_games(season):
+    rows = []
+    for g in load(season, "matchup_scores").get("schedule", []):
+        for side, other in (("home", "away"), ("away", "home")):
+            if side not in g:
+                continue
+            me, opp = g[side], g.get(other)
+            adjustment = me.get("adjustment") or 0.0
+            total = me.get("totalPoints") or 0.0
+            base = total - adjustment if season >= ADJUSTMENT_INCLUDED_FROM else total
+            winner = g.get("winner")
+            rows.append({
+                "season": season,
+                "week": g["matchupPeriodId"],
+                "matchup_id": g["id"],
+                "team_id": me["teamId"],
+                "opponent_id": opp["teamId"] if opp else None,
+                "is_home": side == "home",
+                "points_base": round(base, 2),       # score from players only
+                "adjustment": round(adjustment, 2),  # manual adjustment, if any
+                "espn_result": (None if winner in (None, "UNDECIDED") else
+                                "T" if winner == "TIE" else
+                                "W" if winner.lower() == side else "L"),
+                "playoff_tier": g.get("playoffTierType") or "NONE",
+                "is_complete": winner not in (None, "UNDECIDED"),
+            })
+    return rows
+
+
+def stage_team_seasons(season):
+    rows = []
+    for t in load(season, "league").get("teams", []):
+        rec = t.get("record", {}).get("overall", {})
+        rows.append({
+            "season": season,
+            "team_id": t["id"],
+            "team_name": (t.get("name") or "").strip(),
+            "abbrev": t.get("abbrev"),
+            "playoff_seed": t.get("playoffSeed"),
+            "final_rank": t.get("rankCalculatedFinal") or None,
+            "draft_day_projected_rank": t.get("draftDayProjectedRank") or None,
+            "espn_wins": rec.get("wins"),
+            "espn_losses": rec.get("losses"),
+            "espn_ties": rec.get("ties"),
+            "espn_points_for": round(rec.get("pointsFor", 0), 2),
+            "espn_points_against": round(rec.get("pointsAgainst", 0), 2),
+            "acquisitions": t.get("transactionCounter", {}).get("acquisitions"),
+            "trades": t.get("transactionCounter", {}).get("trades"),
+        })
+    return rows
+
+
+def stage_settings(season):
+    league = load(season, "league")
+    s = league.get("settings", {})
+    sched = s.get("scheduleSettings", {})
+    acq = s.get("acquisitionSettings", {})
+    lineup = {POSITION_MAP.get(int(k), k): v
+              for k, v in s.get("rosterSettings", {}).get("lineupSlotCounts", {}).items() if v}
+    scoring = {}
+    for item in s.get("scoringSettings", {}).get("scoringItems", []):
+        name = PLAYER_STATS_MAP.get(item["statId"], f"stat_{item['statId']}")
+        overrides = {POSITION_MAP.get(int(k), k): v for k, v in item.get("pointsOverrides", {}).items()}
+        scoring[name] = {"points": item.get("points"), **({"by_slot": overrides} if overrides else {})}
+    return {
+        "season": season,
+        "team_count": s.get("size"),
+        "regular_season_weeks": sched.get("matchupPeriodCount"),
+        "playoff_team_count": sched.get("playoffTeamCount"),
+        "playoff_seeding_rule": sched.get("playoffSeedingRule"),
+        "final_week": league.get("status", {}).get("finalScoringPeriod"),
+        "waiver_type": acq.get("acquisitionType"),
+        "faab_budget": acq.get("acquisitionBudget") if acq.get("isUsingAcquisitionBudget") else None,
+        "lineup_json": json.dumps(lineup, sort_keys=True),
+        "scoring_json": json.dumps(scoring, sort_keys=True),
+    }
+
+
+def main():
+    ESPN_DIR.mkdir(parents=True, exist_ok=True)
+    games, teams, settings = [], [], []
+    for season in all_seasons():
+        games += stage_games(season)
+        teams += stage_team_seasons(season)
+        settings.append(stage_settings(season))
+    for name, rows in (("games", games), ("team_seasons", teams), ("settings", settings)):
+        pd.DataFrame(rows).to_csv(ESPN_DIR / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
+        print(f"data/espn/{name}.csv: {len(rows)} rows")
+
+
+if __name__ == "__main__":
+    main()
