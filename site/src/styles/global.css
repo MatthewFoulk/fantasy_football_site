@@ -161,6 +161,8 @@ td.num, th.num { text-align: right; }
   font-family: var(--font-masthead); font-size: 1.45rem; line-height: 1; padding-right: 1.25rem;
   border-right: 1px solid rgba(243, 234, 215, .45); }
 .brand:hover { color: var(--gold-light); }
+.brand img { display: block; height: 34px; width: auto; transition: transform .15s ease; }
+.brand:hover img { transform: rotate(-6deg) scale(1.04); }
 .site-nav ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; flex: 1; justify-content: space-around; }
 .site-nav li a {
   display: block; padding: .8rem .4rem .65rem; text-decoration: none; color: var(--parchment);
@@ -172,6 +174,7 @@ td.num, th.num { text-align: right; }
 @media (max-width: 760px) {
   .site-nav .inner { gap: .6rem; }
   .brand { font-size: 1.1rem; padding-right: .6rem; }
+  .brand img { height: 26px; }
   .site-nav ul { overflow-x: auto; justify-content: space-between; }
   .site-nav li a { font-size: .85rem; padding: .8rem .25rem .6rem; }
 }

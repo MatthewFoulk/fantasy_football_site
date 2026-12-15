@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import logo from "../assets/brand/ffff-football.webp";
 
 interface Props {
   title: string;
@@ -21,13 +22,15 @@ const rooms = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title} · Foulk Family Fantasy Football</title>
   </head>
   <body data-section={section} id="top">
     <nav class="site-nav" aria-label="Main">
       <div class="inner">
-        <a class="brand" href="/" aria-label="Foulk Family Fantasy Football, home">FFFF</a>
+        <a class="brand" href="/" aria-label="Foulk Family Fantasy Football, home"><img src={logo.src} width={logo.width} height={logo.height} alt="" /></a>
         <ul>
           {rooms.map((r) => (
             <li>
