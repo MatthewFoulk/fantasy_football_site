@@ -93,8 +93,9 @@ Title case, an idiom or play on words tied to the story, and never a plain
   "Crazy Raven (Jean)". After that, the first name alone: "Jean".
 - **Matt's own team:** "Arlington Cool Cats (Me)" in the text, with "I" and "my".
   In tables, lists and Games to Watch, use "(Matt)".
-- **John Gagliano** always gets his full name, because the league has had more than
-  one John. Tom Shorrock is "Tom".
+- **The two Johns:** John Kuehler is "John K" and John Gagliano is "John G". Both
+  are "Uncle John" to the family, so never write "Uncle John" or a bare "John"
+  without the letter. Tom Shorrock is "Tom".
 - **Scores:** two decimals, winner first, an en dash with spaces: `118.03 – 61.82`.
   When the reader might not know whose score is whose, add the team names:
   `The Carl 85.88 – Arlington Cool Cats 80.74`. Big results get their own line.
@@ -189,6 +190,9 @@ These go in the issue's frontmatter and appear on the site, not in the email.
 
 - Every team score, margin, rank and streak is checked against the league database
   before an issue goes up. Small slips are corrected to the ESPN number.
+- Use the database's results, not ESPN's raw win/loss column. In 2011, ESPN still
+  carries Matt's after-the-season score adjustments (it shows him 14–0); the real
+  record is 11–2–1. See [data-repair-guide.md](data-repair-guide.md).
 - Claims like "first ever", "league record" or "only manager to…" are checked against
   league history. If one is wrong, it's raised with Matt, not quietly reworded.
 - Player points come from ESPN and are checked where possible.
