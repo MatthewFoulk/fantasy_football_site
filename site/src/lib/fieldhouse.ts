@@ -1,19 +1,31 @@
 // The Fieldhouse's season pages: the champion, final standings with how far each team
 // got, and the season's records (top 5 each, the leader ranked against every season since 2009).
 // Consolation games are already left out of the site data.
-import { getSeason, ownerName, seasons, shortName, teamMap, record, fmt, ordinal, type StandingRow } from "./data";
+import { getSeason, ownerName, seasons, shortName, teamMap, record, ordinal, type StandingRow } from "./data";
 import { topLines, type Entry, type Record } from "./records";
 import { history, weeksBySeason } from "./season";
 import { playoffView, ROUNDS } from "./playoffs";
 
 export const metaOf = (season: number) => seasons.find((s) => s.season === season)!;
 
-/** Final regular-season standings of every season that finished its regular season. */
-function finalStandings() {
-  return seasons.flatMap((m) => {
-    const rows = getSeason(m.season).standings[String(m.regular_season_weeks)];
-    return rows ? rows.map((r) => ({ season: m.season, ...r, pct: (r.wins + r.ties / 2) / Math.max(1, r.wins + r.losses + r.ties) })) : [];
-  });
+/** Weekly high scores: for each regular-season week, the team(s) with the week's top
+ *  score (a tie credits everyone tied). One row per team per season, with the weeks. */
+function weeklyHighs() {
+  const top = new Map<string, number>();  // "season-week" -> top score
+  const regWeeks = new Map(seasons.map((m) => [m.season, m.regular_season_weeks]));
+  const reg = history().scores.filter((x) => x.week <= regWeeks.get(x.season)!);
+  for (const x of reg) {
+    const k = `${x.season}-${x.week}`;
+    top.set(k, Math.max(top.get(k) ?? -Infinity, x.points));
+  }
+  const out = new Map<string, { season: number; team: number; weeks: number[] }>();
+  for (const x of reg) {
+    if (x.points !== top.get(`${x.season}-${x.week}`)) continue;
+    const k = `${x.season}-${x.team_id}`;
+    if (!out.has(k)) out.set(k, { season: x.season, team: x.team_id, weeks: [] });
+    out.get(k)!.weeks.push(x.week);
+  }
+  return [...out.values()].map((r) => ({ ...r, weeks: r.weeks.sort((a, b) => a - b) }));
 }
 
 /** Longest winning streak of each team in each season (regular season + playoffs, in week order). */
@@ -89,7 +101,7 @@ export function seasonPage(season: number) {
   // ---- season records: top 5 within the season; the leader also gets its all-time rank ----
   const { games, scores } = history();
   const sScores = scores.filter((x) => x.season === season), sGames = games.filter((g) => g.season === season);
-  const fs = finalStandings(), mine = stWeek >= reg ? fs.filter((r) => r.season === season) : [];
+  const highs = weeklyHighs(), myHighs = highs.filter((x) => x.season === season);
   const sk = streaks(), mySk = sk.filter((x) => x.season === season);
   const weekLabel = (w: number) => (w <= reg ? `Week ${w}` : ROUNDS[w - reg - 1] ?? `Week ${w}`);
   const href = (w: number) => `/season/${season}/week-${w}/`;
@@ -105,16 +117,19 @@ export function seasonPage(season: number) {
     value: g.margin, show: g.margin.toFixed(2), who: `${name(g.winner)} over ${name(g.loser)}`,
     when: `${weekLabel(g.week)} · ${g.wPts.toFixed(2)}–${g.lPts.toFixed(2)}`, href: href(g.week), note: allTime(marginPool, g.margin, dir, word) });
 
+  // listed row by row, so on a wide screen each column is one theme:
+  // scoring (highest, lowest), matchups (blowout, closest), performance (streak, weekly highs)
   const recs: Record[] = [
     { label: "Highest score", lines: topLines(sScores.map(scoreEntry("high", "highest")), "high") },
-    { label: "Lowest score", lines: topLines(sScores.map(scoreEntry("low", "lowest")), "low") },
     { label: "Biggest blowout", lines: topLines(sGames.map(gameEntry("high", "largest")), "high") },
-    { label: "Closest game", lines: topLines(sGames.map(gameEntry("low", "closest")), "low") },
-    { label: "Most points", lines: topLines(mine.map((r) => ({ value: r.points_for, show: fmt(r.points_for), who: name(r.team_id), when: "Regular season", href: href(reg),
-        note: allTime(fs.map((x) => x.points_for), r.points_for, "high", "most") })), "high") },
     { label: "Longest win streak", lines: topLines(mySk.map((x) => ({ value: x.length, show: `${x.length}`, who: name(x.team),
         when: x.from === x.to ? weekLabel(x.from) : `${weekLabel(x.from)} to ${weekLabel(x.to).toLowerCase()}`, href: href(x.to),
         note: allTime(sk.map((y) => y.length), x.length, "high", "longest") })), "high") },
+    { label: "Lowest score", lines: topLines(sScores.map(scoreEntry("low", "lowest")), "low") },
+    { label: "Closest game", lines: topLines(sGames.map(gameEntry("low", "closest")), "low") },
+    { label: "Most weekly high scores", lines: topLines(myHighs.map((x) => ({ value: x.weeks.length, show: `${x.weeks.length}`, who: name(x.team),
+        when: `${x.weeks.length === 1 ? "Week" : "Weeks"} ${x.weeks.join(", ")}`,
+        note: allTime(highs.map((y) => y.weeks.length), x.weeks.length, "high", "most") })), "high") },
   ].filter((r) => r.lines.length > 0);
 
   return {
