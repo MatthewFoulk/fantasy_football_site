@@ -19,7 +19,7 @@ export type Record = { label: string; lines: Line[] };
 export const TOP = 5;
 const MAX_LISTED_TIE = 3;
 
-export function topLines(entries: Entry[], dir: "high" | "low", n = TOP): Line[] {
+export function topLines(entries: Entry[], dir: "high" | "low", n = TOP, noun = "managers"): Line[] {
   const sorted = [...entries].sort((a, b) => (dir === "high" ? b.value - a.value : a.value - b.value));
   const groups: Entry[][] = [];
   for (const e of sorted) {
@@ -33,7 +33,7 @@ export function topLines(entries: Entry[], dir: "high" | "low", n = TOP): Line[]
     const label = g.length > 1 ? `T-${rank}` : String(rank);
     const top = rank === 1;
     if (g.length > MAX_LISTED_TIE) {
-      lines.push({ rank: label, who: `${g.length} managers`, when: g.map((e) => e.short ?? e.who).join(", "), show: g[0].show, top });
+      lines.push({ rank: label, who: `${g.length} ${noun}`, when: g.map((e) => e.short ?? e.who).join(", "), show: g[0].show, top });
     } else {
       for (const e of g) lines.push({ rank: label, who: e.who, when: e.when, show: e.show, top, href: e.href, note: top ? e.note : undefined });
     }

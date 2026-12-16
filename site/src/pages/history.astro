@@ -1,10 +1,11 @@
 ---
-// The Fieldhouse: championship banners in the rafters and the all-time record board.
+// The Fieldhouse: championship banners in the rafters, then the all-time boards:
+// the Record Board, the Postseason board, and the Wall of Shame (see lib/alltime.ts).
 import Base from "../layouts/Base.astro";
 import ChampionPennant from "../components/ChampionPennant.astro";
 import RecordBoard from "../components/RecordBoard.astro";
-import { topLines, type Entry } from "../lib/records";
-import { seasons, getSeason, teamMap, ownerName, shortName, scores, fmt } from "../lib/data";
+import { recordBoard, postseasonBoard, shameBoard } from "../lib/alltime";
+import { seasons, getSeason, teamMap, ownerName } from "../lib/data";
 
 const banners = seasons.map((s) => {
   const data = getSeason(s.season);
@@ -12,61 +13,6 @@ const banners = seasons.map((s) => {
   return { season: s.season, owner: s.champion_owner_key, team: champ?.team_name, complete: s.is_complete };
 });
 
-// Titles per owner
-const titles = new Map<string, number[]>();
-for (const s of seasons) if (s.champion_owner_key) titles.set(s.champion_owner_key, [...(titles.get(s.champion_owner_key) ?? []), s.season]);
-
-// Single-game scores (placeholder team and consolation games already excluded from scores.json)
-const teamName = (season: number, id: number) => teamMap(getSeason(season)).get(id)?.team_name ?? "";
-const regWeeks = new Map(seasons.map((s) => [s.season, s.regular_season_weeks]));
-const ROUND = ["quarterfinals", "semifinals", "championship"];
-const weekName = (season: number, week: number) => {
-  const reg = regWeeks.get(season)!;
-  return week <= reg ? `week ${week}` : ROUND[week - reg - 1] ?? `week ${week}`;
-};
-const scoreEntries: Entry[] = scores.map((s) => ({ value: s.points, show: fmt(s.points), who: ownerName(s.owner_key),
-  when: `${s.season} · ${weekName(s.season, s.week)} · ${teamName(s.season, s.team_id)}`, href: `/season/${s.season}/week-${s.week}/` }));
-
-// Season records: regular season only (win % decision), final standings of each season
-const seasonRows = seasons.flatMap((s) => {
-  const data = getSeason(s.season);
-  const weeks = Object.keys(data.standings).map(Number);
-  if (!weeks.length) return [];
-  const last = Math.max(...weeks);
-  const done = s.is_complete || last >= s.regular_season_weeks;
-  if (!done) return [];
-  const tm = teamMap(data);
-  return data.standings[String(last)].map((r) => ({
-    season: s.season, team: tm.get(r.team_id), ...r,
-    pct: (r.wins + r.ties / 2) / (r.wins + r.losses + r.ties),
-    ppg: r.points_for / (r.wins + r.losses + r.ties),
-  }));
-});
-const wlt = (w: number, l: number, t: number) => `${w}–${l}${t ? `–${t}` : ""}`;
-
-// Career regular-season win % (at least 3 completed seasons)
-const career = new Map<string, { w: number; l: number; t: number; n: number }>();
-for (const r of seasonRows) {
-  const k = r.team?.owner_key; if (!k) continue;
-  const c = career.get(k) ?? { w: 0, l: 0, t: 0, n: 0 };
-  c.w += r.wins; c.l += r.losses; c.t += r.ties; c.n += 1; career.set(k, c);
-}
-const pct3 = (p: number) => p.toFixed(3).replace(/^0/, "");
-
-const board = [
-  { label: "Most championships", lines: topLines([...titles].map(([k, ys]) => ({
-      value: ys.length, show: String(ys.length), who: ownerName(k), short: shortName(k), when: ys.join(", ") })), "high") },
-  { label: "Highest score, one game", lines: topLines(scoreEntries, "high") },
-  { label: "Best regular season", lines: topLines(seasonRows.map((r) => ({
-      value: r.pct, show: wlt(r.wins, r.losses, r.ties), who: ownerName(r.team?.owner_key), when: `${r.season} · ${r.team?.team_name}`, href: `/history/${r.season}/` })), "high") },
-  { label: "Most points per game, one season", lines: topLines(seasonRows.map((r) => ({
-      value: r.ppg, show: fmt(r.ppg), who: ownerName(r.team?.owner_key), when: `${r.season} · ${r.team?.team_name}`, href: `/history/${r.season}/` })), "high") },
-  { label: "Best career win %, regular season", lines: topLines([...career].filter(([, c]) => c.n >= 3).map(([k, c]) => {
-      const p = (c.w + c.t / 2) / (c.w + c.l + c.t);
-      return { value: p, show: pct3(p), who: ownerName(k), when: `${wlt(c.w, c.l, c.t)} over ${c.n} seasons` };
-    }), "high") },
-  { label: "Lowest score, one game", lines: topLines(scoreEntries, "low") },
-];
 ---
 <Base title="The Fieldhouse" section="fieldhouse">
   <header class="room-title">
@@ -92,7 +38,18 @@ const board = [
   </section>
 
   <section class="board-wrap" aria-labelledby="board-h">
-    <RecordBoard id="board-h" title="Record Board" sub="Regular season and playoffs · win % counts the regular season only" records={board} />
+    <RecordBoard id="board-h" title="Record Board"
+      sub="Career · season · single game — win %, all-play and weekly high scores count the regular season only" records={recordBoard} />
+  </section>
+
+  <section class="board-wrap" aria-labelledby="post-h">
+    <RecordBoard id="post-h" title="Postseason" variant="gold"
+      sub="Championship bracket only" records={postseasonBoard} />
+  </section>
+
+  <section class="board-wrap shame-wrap" aria-labelledby="shame-h">
+    <RecordBoard id="shame-h" title="Wall of Shame" variant="shame"
+      sub="The lowest marks in league history" records={shameBoard} />
   </section>
 </Base>
 
@@ -110,5 +67,9 @@ const board = [
   .banners :global(.pennant) { scroll-margin-top: 6rem; }
   .banners a { display: block; height: 100%; text-decoration: none; transition: transform .15s ease; }
   .banners a:hover { transform: translateY(-3px) rotate(-1deg); }
+
+  .board-wrap { margin: 0 0 3rem; }
+  /* the Wall of Shame sits apart, below a plain rule: the basement */
+  .shame-wrap { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
 
 </style>

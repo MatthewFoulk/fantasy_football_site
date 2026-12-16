@@ -111,6 +111,20 @@ saves them; once ESPN starts a new season, earlier ones are gone.
 - ESPN usernames, account IDs and owner-assignment events are never staged.
 - ESPN's written player outlooks are kept raw only (ESPN's content).
 
+### 11. 2010 playoffs: the championship doesn't follow the bracket
+- **Looks like:** Boynton Beach Goblins (Tom Shorrock, No. 10 seed) win the quarterfinal
+  (101–95 over the No. 1 seed) and the semifinal (84–62 over the No. 4 seed), but the
+  championship is Ravens Rule (Megan Foulk, No. 6 seed) vs Old Aggie (John Kuehler), 70–87.
+  Megan spent the first two weeks in the consolation ladder; Tom drops to consolation
+  round 3. ESPN's own 2010 bracket page shows exactly this (checked 2026-12-15), so the
+  data is faithful to ESPN.
+- **Likely cause:** a commissioner edit of the championship matchup, possibly tied to the
+  old division playoff rules (see "To fix later: playoff format history"). Unconfirmed.
+- **Decision (default, pending the user's call):** keep ESPN's record as played. The
+  bracket logic finds no champion, so the site uses the official champion and the
+  championship game actually played (`finalFix` in `site/src/lib/fieldhouse.ts`): John
+  Kuehler champion, Megan runner-up, and Tom keeps his two playoff wins.
+
 ## What ESPN provides, by year
 See `reports/espn_data_availability.md`. In short: scores, playoffs, drafts and
 settings for every season since 2009; lineups, projections and transactions 2018+

@@ -4,19 +4,20 @@
 import { getSeason, ownerName, seasons, shortName, teamMap, record, ordinal, type StandingRow } from "./data";
 import { topLines, type Entry, type Record } from "./records";
 import { history, weeksBySeason } from "./season";
-import { playoffView, ROUNDS } from "./playoffs";
+import { playoffView, ROUNDS, type Side } from "./playoffs";
 
 export const metaOf = (season: number) => seasons.find((s) => s.season === season)!;
 
-/** Weekly high scores: for each regular-season week, the team(s) with the week's top
- *  score (a tie credits everyone tied). One row per team per season, with the weeks. */
-function weeklyHighs() {
-  const top = new Map<string, number>();  // "season-week" -> top score
+/** Weekly high (or low) scores: for each regular-season week, the team(s) with the week's
+ *  top (or bottom) score; a tie credits everyone tied. One row per team per season, with the weeks. */
+export function weeklyHighs(dir: "high" | "low" = "high") {
+  const pick = dir === "high" ? Math.max : Math.min;
+  const top = new Map<string, number>();  // "season-week" -> top (or bottom) score
   const regWeeks = new Map(seasons.map((m) => [m.season, m.regular_season_weeks]));
   const reg = history().scores.filter((x) => x.week <= regWeeks.get(x.season)!);
   for (const x of reg) {
     const k = `${x.season}-${x.week}`;
-    top.set(k, Math.max(top.get(k) ?? -Infinity, x.points));
+    top.set(k, top.has(k) ? pick(top.get(k)!, x.points) : x.points);
   }
   const out = new Map<string, { season: number; team: number; weeks: number[] }>();
   for (const x of reg) {
@@ -28,8 +29,9 @@ function weeklyHighs() {
   return [...out.values()].map((r) => ({ ...r, weeks: r.weeks.sort((a, b) => a - b) }));
 }
 
-/** Longest winning streak of each team in each season (regular season + playoffs, in week order). */
-function streaks() {
+/** Longest winning (or losing) streak of each team in each season (regular season + playoffs,
+ *  in week order; tied games are skipped). */
+export function streaks(kind: "win" | "loss" = "win") {
   const out: { season: number; team: number; length: number; from: number; to: number }[] = [];
   for (const m of seasons) {
     const byTeam = new Map<number, { week: number; won: boolean }[]>();
@@ -43,7 +45,7 @@ function streaks() {
       rs.sort((a, b) => a.week - b.week);
       let best = { length: 0, from: 0, to: 0 }, run = 0, start = 0;
       for (const r of rs) {
-        if (r.won) { if (run === 0) start = r.week; run++; if (run > best.length) best = { length: run, from: start, to: r.week }; }
+        if (r.won === (kind === "win")) { if (run === 0) start = r.week; run++; if (run > best.length) best = { length: run, from: start, to: r.week }; }
         else run = 0;
       }
       if (best.length) out.push({ season: m.season, team, ...best });
@@ -77,6 +79,25 @@ export function seasonPage(season: number) {
     });
     if (p.champion) result.set(p.champion.id, "Champion");
   }
+  // 2010: ESPN's bracket doesn't line up with its own championship game (the team that
+  // won both earlier rounds is not the one that played the final; see the data repair
+  // guide). When the bracket finds no champion in a finished season, use the official
+  // champion and the championship game it actually played.
+  let finalFix: { champ: Side; runner: Side } | null = null;
+  if (p && !p.champion && meta.is_complete && meta.champion_team_id != null) {
+    const cid = meta.champion_team_id;
+    const g = data.games.find((g) => g.week === meta.final_week && g.is_complete && g.game_type === "playoff"
+      && (g.team_id === cid || g.opponent_id === cid));
+    if (g && g.opponent_id != null) {
+      const rid = g.team_id === cid ? g.opponent_id : g.team_id;
+      const pts = (id: number) => (id === g.team_id ? g.points : g.opponent_points);
+      const side = (id: number, won: boolean): Side => ({ id, seed: teams.get(id)?.playoff_seed ?? 0, name: name(id), full: full(id),
+        team: teams.get(id)?.team_name ?? "", points: pts(id), won });
+      finalFix = { champ: side(cid, true), runner: side(rid, false) };
+      result.set(cid, "Champion");
+      result.set(rid, "Runner-up");
+    }
+  }
 
   // ---- standings: final order when the season is over, otherwise the latest table ----
   const stWeek = Math.min(lastWeek, reg);
@@ -85,7 +106,7 @@ export function seasonPage(season: number) {
   const rows = st.map((r: StandingRow) => {
     const t = teams.get(r.team_id)!;
     return {
-      id: r.team_id, name: name(r.team_id), team: t.team_name, record: record(r), pf: r.points_for, pa: r.points_against,
+      id: r.team_id, owner: t.owner_key, name: name(r.team_id), team: t.team_name, record: record(r), pf: r.points_for, pa: r.points_against,
       seed: t.playoff_seed && result.has(r.team_id) ? t.playoff_seed : null, regPlace: regPlace.get(r.team_id)!,
       finish: meta.is_complete && t.final_rank ? t.final_rank : regPlace.get(r.team_id)!,
       result: result.get(r.team_id) ?? (meta.is_complete || stWeek >= reg ? "Missed playoffs" : ""),
@@ -93,9 +114,9 @@ export function seasonPage(season: number) {
   }).sort((a, b) => a.finish - b.finish || a.regPlace - b.regPlace);
 
   // ---- champion ----
-  const champ = p?.champion ?? null;
+  const champ = p?.champion ?? finalFix?.champ ?? null;
   const fin = p?.fin[0];
-  const runner = champ && fin?.a && fin.b ? (fin.a.id === champ.id ? fin.b : fin.a) : null;
+  const runner = finalFix?.runner ?? (champ && fin?.a && fin.b ? (fin.a.id === champ.id ? fin.b : fin.a) : null);
   const champRow = champ ? rows.find((r) => r.id === champ.id) : null;
 
   // ---- season records: top 5 within the season; the leader also gets its all-time rank ----
@@ -135,6 +156,6 @@ export function seasonPage(season: number) {
   return {
     meta, complete: !!meta.is_complete, rows, champ, runner, champRow, fullName: champ ? full(champ.id) : "",
     records: recs, weeks: done.map((w) => ({ w, label: w <= reg ? String(w) : ["QF", "SF", "Final"][w - reg - 1], href: href(w) })),
-    reg, inPlayoffs: !!p && !champ && lastWeek > reg,
+    reg, inPlayoffs: !!p && !champ && lastWeek > reg, bracket: p, finalFix,
   };
 }
