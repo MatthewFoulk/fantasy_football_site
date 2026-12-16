@@ -1,0 +1,92 @@
+---
+// Midseason: win and losing streaks of three or more, the league record when a
+// streak gets close to it, and the scoring leader's pace when it ranks all-time.
+// Renders nothing when there is nothing worth showing.
+import { getSeason, teamMap, shortName, fmt, ordinal, currentStreaks, streakRecord, seasonPaces } from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const data = getSeason(season);
+const teams = teamMap(data);
+const who = (id: number) => shortName(teams.get(id)?.owner_key);
+
+const MIN = 3;
+const streaks = currentStreaks(season, week).filter((s) => s.length >= MIN);
+const groups = (["W", "L"] as const).map((kind) => {
+  const list = streaks.filter((s) => s.kind === kind).sort((a, b) => b.length - a.length);
+  const rec = streakRecord(kind, season);
+  const top = list[0];
+  // mention the record once the longest streak is within three games of it
+  let note: string | undefined;
+  if (top && rec) {
+    const holder = `${shortName(rec.owner_key)}, ${rec.season}`;
+    if (top.length > rec.length) note = `New league record. The old mark was ${rec.length} (${holder}).`;
+    else if (top.length === rec.length) note = `Ties the league record of ${rec.length} (${holder}).`;
+    else if (top.length >= rec.length - 3) note = `League record: ${rec.length} (${holder}).`;
+  }
+  return { kind, title: kind === "W" ? "Win streaks" : "Losing streaks", list, note };
+}).filter((g) => g.list.length);
+
+// scoring pace: this season's leader in points per game, if it ranks top 5 all-time
+const games = new Map<number, { pts: number; n: number }>();
+for (const g of data.games) {
+  if (g.game_type !== "regular" || !g.is_complete || g.week > week) continue;
+  for (const [id, pts] of [[g.team_id, g.points], [g.opponent_id, g.opponent_points ?? 0]] as [number | null, number][]) {
+    if (id == null || teams.get(id)?.is_placeholder) continue;
+    const v = games.get(id) ?? { pts: 0, n: 0 };
+    v.pts += pts; v.n++; games.set(id, v);
+  }
+}
+const leader = [...games.entries()].map(([id, v]) => ({ id, ppg: v.pts / v.n })).sort((a, b) => b.ppg - a.ppg)[0];
+const paces = seasonPaces(season);
+const paceRank = leader ? paces.filter((p) => p.ppg > leader.ppg).length + 1 : 99;
+const best = paces[0];
+const pace = leader && paceRank <= 5 ? { ...leader, rank: paceRank } : undefined;
+---
+{(groups.length > 0 || pace) && (
+  <section class="card streaks">
+    <h2>Streaks and records</h2>
+    <p class="card-sub">After Week {week}</p>
+    {groups.map((g) => (
+      <div class="group">
+        <h3>{g.title}</h3>
+        <ul>
+          {g.list.map((s) => (
+            <li>
+              <span>{who(s.team_id)} <span class="since">since Week {s.from}</span></span>
+              <span class:list={["len", g.kind === "W" ? "w" : "l"]}>{s.kind}{s.length}</span>
+            </li>
+          ))}
+        </ul>
+        {g.note && <p class="card-note">{g.note}</p>}
+      </div>
+    ))}
+    {pace && (
+      <div class="group">
+        <h3>Scoring pace</h3>
+        <ul>
+          <li><span>{who(pace.id)} <span class="since">per game</span></span><span class="len">{fmt(pace.ppg)}</span></li>
+        </ul>
+        <p class="card-note">
+          {pace.rank === 1
+            ? `Ahead of the best season on record, ${fmt(best.ppg)} (${shortName(best.owner_key)}, ${best.season}).`
+            : `On pace for the ${ordinal(pace.rank)}-best season on record. Best: ${fmt(best.ppg)} (${shortName(best.owner_key)}, ${best.season}).`}
+        </p>
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  .group { padding: .55rem 0; border-bottom: 1px solid #e6dfcf; }
+  .group:last-child { border-bottom: 0; }
+  h3 { font-family: var(--font-sans); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-muted); margin: 0 0 .2rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .18rem 0; font-size: .95rem; }
+  .since { color: var(--text-muted); font-size: .8rem; margin-left: .2rem; }
+  .len { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .len.w { color: var(--forest); }
+  .len.l { color: var(--red); }
+  .card-note { margin-top: .3rem; }
+</style>

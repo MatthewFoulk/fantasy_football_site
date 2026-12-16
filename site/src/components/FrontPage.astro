@@ -13,6 +13,7 @@ import PlayoffRace from "./times/PlayoffRace.astro";
 import Standings from "./times/Standings.astro";
 import MatchupBoxes from "./times/MatchupBoxes.astro";
 import SeasonSoFar from "./times/SeasonSoFar.astro";
+import Streaks from "./times/Streaks.astro";
 
 interface Props {
   issue: CollectionEntry<"newsletters">;
@@ -20,7 +21,10 @@ interface Props {
   next?: CollectionEntry<"newsletters">;
 }
 const { issue, prev, next } = Astro.props;
-const { season, week, headline, deck, lead, hero, spots, figure, sidebar, playoff_odds } = issue.data;
+const { season, week, headline, deck, lead, hero, spots, figure, sidebar, playoff_odds, covers } = issue.data;
+// an issue covering several weeks gets accolades and scores for each, newest first;
+// every other card is about the latest week only
+const weeks = [...new Set(covers ?? [week])].sort((a, b) => b - a);
 
 // ---- art: files live in src/assets/newsletters/<issue id>/ ----
 const assets = import.meta.glob<ImageMetadata>("../assets/newsletters/**/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
@@ -46,9 +50,11 @@ const pools = scorePools(season, week);
 // ---- sidebar: set per issue, or by the stage of the season ----
 const hasOdds = odds.some((o) => o.season === season && o.as_of_week === week);
 const lateSeason = week >= meta.regular_season_weeks - 3 && week < meta.regular_season_weeks;
-const stage = week <= 3 ? "opening" : "regular";
+const stage = week <= 3 ? "opening" : !lateSeason && week < meta.regular_season_weeks ? "midseason" : "regular";
 const cards = sidebar ?? (stage === "opening"
   ? ["accolades", "matchups", "season-so-far"]
+  : stage === "midseason" && !hasOdds && !playoff_odds
+  ? ["accolades", "matchups", "standings", "streaks"]
   : hasOdds || playoff_odds || lateSeason
   ? ["accolades", "matchups", "standings", "playoff-race"]
   : ["accolades", "matchups", "standings"]);
@@ -139,9 +145,10 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
       {cards.map((c) =>
         c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={!cards.includes("standings")} />
         : c === "standings" ? <Standings season={season} week={week} />
-        : c === "matchups" ? <MatchupBoxes season={season} week={week} />
+        : c === "matchups" ? weeks.map((w) => <MatchupBoxes season={season} week={w} />)
         : c === "season-so-far" ? <SeasonSoFar season={season} week={week} />
-        : <Accolades season={season} week={week} />
+        : c === "streaks" ? <Streaks season={season} week={week} />
+        : weeks.map((w) => <Accolades season={season} week={w} />)
       )}
     </aside>
   </div>

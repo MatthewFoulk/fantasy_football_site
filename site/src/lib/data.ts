@@ -208,3 +208,68 @@ export function simulatePlayoffOdds(season: number, week: number, runs = 20000):
   }
   return new Map([...made].map(([id, n]) => [id, n / runs]));
 }
+
+// ---------- streaks (regular season, within one season) ----------
+
+export type Streak = { team_id: number; kind: "W" | "L"; length: number; from: number; to: number };
+
+/** Each real team's results in order, regular season, through `week`. */
+function results(season: number, week: number) {
+  const s = getSeason(season);
+  const placeholder = new Set(s.teams.filter((t) => t.is_placeholder).map((t) => t.team_id));
+  const out = new Map<number, { week: number; r: "W" | "L" | "T" }[]>();
+  for (const g of s.games) {
+    if (g.game_type !== "regular" || !g.is_complete || g.week > week || g.opponent_id == null) continue;
+    const opp = g.opponent_points ?? 0;
+    const sides: [number, number, number][] = [[g.team_id, g.points, opp], [g.opponent_id, opp, g.points]];
+    for (const [id, pf, pa] of sides) {
+      if (placeholder.has(id)) continue;
+      if (!out.has(id)) out.set(id, []);
+      out.get(id)!.push({ week: g.week, r: pf > pa ? "W" : pf < pa ? "L" : "T" });
+    }
+  }
+  for (const list of out.values()) list.sort((a, b) => a.week - b.week);
+  return out;
+}
+
+/** The streak each team is on after `week` (ties end a streak). */
+export function currentStreaks(season: number, week: number): Streak[] {
+  const out: Streak[] = [];
+  for (const [team_id, list] of results(season, week)) {
+    const last = list.at(-1);
+    if (!last || last.r === "T") continue;
+    let i = list.length - 1;
+    while (i > 0 && list[i - 1].r === last.r) i--;
+    out.push({ team_id, kind: last.r, length: list.length - i, from: list[i].week, to: last.week });
+  }
+  return out;
+}
+
+/** Longest in-season streak of each kind in the seasons before `season`. */
+export function streakRecord(kind: "W" | "L", season: number) {
+  let best: { length: number; season: number; owner_key: string | null } | null = null;
+  for (const m of seasons) {
+    if (m.season >= season) continue;
+    const teams = teamMap(getSeason(m.season));
+    for (const [team_id, list] of results(m.season, 99)) {
+      let run = 0;
+      for (const g of list) {
+        run = g.r === kind ? run + 1 : 0;
+        if (!best || run > best.length) best = { length: run, season: m.season, owner_key: teams.get(team_id)?.owner_key ?? null };
+      }
+    }
+  }
+  return best;
+}
+
+/** Points per game for every finished regular season before `season`, best first. */
+export function seasonPaces(season: number) {
+  const by = new Map<string, { owner_key: string; season: number; pts: number; n: number }>();
+  for (const s of scores) {
+    if (s.game_type !== "regular" || s.season >= season || !s.owner_key) continue;
+    const k = `${s.season}|${s.owner_key}`;
+    const v = by.get(k) ?? { owner_key: s.owner_key, season: s.season, pts: 0, n: 0 };
+    v.pts += s.points; v.n++; by.set(k, v);
+  }
+  return [...by.values()].map((v) => ({ ...v, ppg: v.pts / v.n })).sort((a, b) => b.ppg - a.ppg);
+}
