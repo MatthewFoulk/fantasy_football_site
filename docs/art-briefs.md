@@ -16,6 +16,8 @@ STRICT COLOR RULES. Use exactly three colors and nothing else:
 No other colors at all: no blue sky, no yellow light, no skin tones.
 
 1950s football era: leather-style helmets, canvas pants, wool jerseys. No words, letters or logos anywhere except jersey numbers. No real NFL or college teams and no real people's faces.
+
+Give me the image exactly as drawn. Do not recolor it, reduce its colors or post-process it with code afterwards.
 ```
 
 ## 2026

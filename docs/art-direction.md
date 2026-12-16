@@ -23,10 +23,15 @@ by the issue's brief.
 > 1950s football era: leather-style helmets, canvas pants, wool jerseys. No words,
 > letters or logos anywhere except jersey numbers. No real NFL or college teams and no
 > real people's faces.
+>
+> Give me the image exactly as drawn. Do not recolor it, reduce its colors or
+> post-process it with code afterwards.
 
 Even with these rules ChatGPT drifts a little (the week 13 hero came back on yellowed
 paper with brighter green ink), so every image also goes through the palette lock
-below before it reaches the site.
+below before it reaches the site. The palette lock sets the colors, not ChatGPT: the
+2026 week 14 images came back already forced to exactly three colors (likely by
+ChatGPT running code), which loses the soft inked edges the other images keep.
 
 ## Getting an image onto the site
 
