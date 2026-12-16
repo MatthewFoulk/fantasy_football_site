@@ -3,12 +3,16 @@
 After seeding, these files are edited by hand and never regenerated (the script
 refuses to overwrite them). See docs/data-repair-guide.md for what each file is for.
 
-Usage:  python pipeline/seed_manual.py
+Usage:  python pipeline/one_time/seed_manual.py
 """
 
 import re
+import sys
+from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # find pipeline/config.py from one_time/
 
 from config import LAST_SPREADSHEET_SEASON, MANUAL_DIR, SHEET_DIR
 

@@ -1,9 +1,9 @@
+# The weekly pipeline, the odds model and the tests (installed by the GitHub Action).
 duckdb==2.0.1
 espn_api==1.0.1
 numpy==2.5.5
-openpyxl==3.1.5
 pandas==3.1.2
 pillow==13.0.0
+pytest==9.2.0
 python-dotenv==1.2.4
 requests==2.34.2
-tabulate==0.10.0

@@ -74,6 +74,9 @@ jobs:
           npm ci
           npm run build
 
+      - name: Run the tests (data, issues, built site)
+        run: python -m pytest -q
+
       - name: Commit the new data
         run: |
           git add data/espn data/model site/src/data

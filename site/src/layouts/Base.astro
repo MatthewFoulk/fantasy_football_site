@@ -7,7 +7,7 @@ import shareCard from "../assets/brand/share.png";
 
 interface Props {
   title: string;
-  section: "times" | "pressbox" | "fieldhouse" | "filmroom";
+  section: "times" | "scorebook" | "fieldhouse" | "filmroom";
   description?: string;
   /** Picture for link previews (texts, email, social); defaults to the site's share card. */
   image?: ImageMetadata;
@@ -22,7 +22,7 @@ const fullTitle = `${title} · Foulk Family Fantasy Football`;
 
 const rooms = [
   { id: "times", href: "/", name: "Newsletter" },
-  { id: "pressbox", href: "/season/", name: "Scorebook" },
+  { id: "scorebook", href: "/season/", name: "Scorebook" },
   { id: "fieldhouse", href: "/history/", name: "The Fieldhouse" },
   { id: "filmroom", href: "/analysis/", name: "The Film Room" },
 ];

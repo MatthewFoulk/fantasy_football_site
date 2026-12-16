@@ -15,7 +15,6 @@ Usage:  python pipeline/prepare_art.py <issue> <original image> <name>
 """
 
 import sys
-from pathlib import Path
 
 import numpy as np
 from PIL import Image

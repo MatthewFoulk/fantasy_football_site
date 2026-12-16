@@ -4,10 +4,15 @@ The workbook itself is never committed. Run this locally whenever the workbook c
 Only source sheets are imported (WEEKLY_DATA, SEASON_DATA, RULE_CHANGES); derived
 analysis sheets are rebuilt in SQL instead.
 
-Usage:  python pipeline/stage_sheet.py
+Usage:  python pipeline/one_time/stage_sheet.py
 """
 
+import sys
+from pathlib import Path
+
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # find pipeline/config.py from one_time/
 
 from config import SHEET_DIR, WORKBOOK
 

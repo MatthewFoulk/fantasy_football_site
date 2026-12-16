@@ -135,8 +135,29 @@ Illustrations go through `pipeline\prepare_art.py`; see
 | Folder | Contents | Edited by |
 |---|---|---|
 | `data/espn/` | Cleaned ESPN data | Pipeline |
-| `data/sheet/` | Cleaned original spreadsheet | One-time import (`pipeline\stage_sheet.py`) |
+| `data/sheet/` | Cleaned original spreadsheet | One-time import (`pipeline\one_time\stage_sheet.py`) |
 | `data/manual/` | Owner mapping, score-adjustment decisions, corrections | Hand |
+
+### One-time scripts
+
+`pipeline/one_time/` keeps the scripts that set the data up the first time: the original
+spreadsheet import (`stage_sheet.py`), the hand-edited starting files in `data/manual/`
+(`seed_manual.py`), and the day 1 survey of what ESPN still has (`spike_fetch.py`,
+`spike_report.py`, with their output in [reports/](reports/README.md)). They need two
+extra packages: `pip install -r requirements-one-time.txt`.
+
+### Tests
+
+```
+.venv\Scripts\python -m pytest -q
+```
+
+The tests check the site data (games, owners, champions, title odds), every newsletter
+issue (front matter, art files, stat callouts, John K and John G in headlines and decks)
+and, once `npm run build` has run, the finished site (links, link previews, the 404 page,
+nothing private published, the two Johns told apart). They run on every push to main
+([tests.yml](.github/workflows/tests.yml)) and in the weekly update, which commits
+nothing if a test fails.
 
 ### Weekly update
 

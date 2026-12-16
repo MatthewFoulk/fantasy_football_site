@@ -19,10 +19,9 @@ Usage:  python pipeline/stage_players.py
 
 from datetime import datetime, timezone
 
-import pandas as pd
 from espn_api.football.constant import POSITION_MAP, PRO_TEAM_MAP
 
-from config import ESPN_DIR, RAW_ESPN, current_season, seasons_with_raw, write_staged
+from config import RAW_ESPN, current_season, seasons_with_raw, write_staged
 from espn_client import load_raw_gz
 
 # ESPN's defaultPositionId (a player's position) is not the same code as a lineup slot

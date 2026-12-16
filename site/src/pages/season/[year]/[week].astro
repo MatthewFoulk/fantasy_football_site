@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import SeasonPage from "../../../components/pressbox/SeasonPage.astro";
+import SeasonPage from "../../../components/scorebook/SeasonPage.astro";
 import { weeksBySeason } from "../../../lib/season";
 import { issueFor } from "../../../lib/quoted";
 
@@ -11,6 +11,6 @@ export function getStaticPaths() {
 const { season, week } = Astro.props;
 const issue = await issueFor(season, week);
 ---
-<Base title={`Scorebook · Week ${week}, ${season}`} section="pressbox">
+<Base title={`Scorebook · Week ${week}, ${season}`} section="scorebook">
   <SeasonPage season={season} week={week} issue={issue} />
 </Base>

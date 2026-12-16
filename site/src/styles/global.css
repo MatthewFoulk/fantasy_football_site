@@ -7,12 +7,10 @@
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
 @import "@fontsource/graduate/400.css";
-@import "@fontsource/vt323/400.css";
 @import "@fontsource-variable/inter/index.css";
 @import "@fontsource/cabin-sketch/400.css";
 @import "@fontsource/cabin-sketch/700.css";
 @import "@fontsource-variable/big-shoulders-display";
-@import "@fontsource-variable/caveat";
 
 :root {
   /* palette */
@@ -31,11 +29,9 @@
   --font-masthead: "Manufacturing Consent", "Old English Text MT", serif;
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-varsity: "Graduate", "Rockwell", serif;
-  --font-scoreboard: "VT323", "Courier New", monospace;
   --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
   --font-chalk: "Cabin Sketch", "Comic Sans MS", cursive;
   --font-athletic: "Big Shoulders Display Variable", "Oswald", "Arial Narrow", sans-serif;
-  --font-hand: "Caveat Variable", "Segoe Print", cursive;
 
   /* stat accents (same vintage tone; all at least 3.9:1 on ivory) */
   --stat-gold: #9a7714;
@@ -73,14 +69,14 @@
 /* The Scorebook: a scorekeeper's ledger. Ruled lines and a double red margin rule run
    behind the header and around the page; the content sits on a clean sheet of the same
    paper (.ledger-sheet), so text never has to line up with a ruled line. */
-body[data-section="pressbox"] {
+body[data-section="scorebook"] {
   background-color: var(--surface);
   background-image:
     linear-gradient(90deg, transparent calc(50% - var(--max) / 2 - 10px), var(--ledger-margin) calc(50% - var(--max) / 2 - 10px) calc(50% - var(--max) / 2 - 9px),
       transparent calc(50% - var(--max) / 2 - 9px) calc(50% - var(--max) / 2 - 6px), var(--ledger-margin) calc(50% - var(--max) / 2 - 6px) calc(50% - var(--max) / 2 - 5px), transparent calc(50% - var(--max) / 2 - 5px)),
     repeating-linear-gradient(180deg, transparent 0 27px, var(--ledger-line) 27px 28px);
 }
-body[data-section="pressbox"] main { margin: 1.25rem auto 2.5rem; }
+body[data-section="scorebook"] main { margin: 1.25rem auto 2.5rem; }
 /* spans main's full width (its 1rem side padding included), so lines stop at the same edge on both sides */
 .ledger-sheet { background: var(--surface); margin: 1rem -1rem 0; padding: .25rem 1rem 1.5rem; }
 
@@ -88,7 +84,7 @@ body[data-section="pressbox"] main { margin: 1.25rem auto 2.5rem; }
 .sb-title { font-family: var(--font-athletic); font-weight: 800; font-style: normal; font-variation-settings: normal;
   text-transform: uppercase; letter-spacing: .02em; line-height: 1; color: var(--forest); }
 
-[data-section="pressbox"] {
+[data-section="scorebook"] {
   --ledger-line: rgb(74 120 132 / .2);
   --ledger-margin: rgb(178 52 46 / .45);
   --surface: #f4f5ea;  /* pale ledger green */

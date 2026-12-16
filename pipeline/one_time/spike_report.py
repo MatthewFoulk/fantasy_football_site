@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 from espn_api.football.constant import PLAYER_STATS_MAP, POSITION_MAP
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]  # repo root (this file is in pipeline/one_time/)
 RAW = ROOT / "data" / "raw" / "espn"
 WORKBOOK = ROOT / "data" / "raw" / "foulk_fantasy_analysis_v2.xlsx"
 OUT = ROOT / "reports"

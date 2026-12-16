@@ -1,5 +1,3 @@
-# Keep data and code files with Unix line endings on every machine
-*.csv text eol=lf
-*.sql text eol=lf
-*.py  text eol=lf
-*.md  text eol=lf
+# Unix line endings for every text file on every machine (git detects which files are
+# text); images, fonts and other binaries are left alone.
+* text=auto eol=lf

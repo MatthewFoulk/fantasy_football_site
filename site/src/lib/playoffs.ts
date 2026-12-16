@@ -21,6 +21,7 @@ export function winChance(season: number, w: number, a: number, b: number) {
   const ea = expected.get(`${season}-${w}-${a}`), eb = expected.get(`${season}-${w}-${b}`);
   return ea == null || eb == null ? null : phi((ea - eb) / SD);
 }
+/** A team's model-expected score for a week. Not used at the moment; kept for future odds views. */
 export const expectedScore = (season: number, w: number, t: number) => expected.get(`${season}-${w}-${t}`) ?? null;
 
 export type Side = { id: number; seed: number; name: string; full: string; team: string; points: number | null; won: boolean };

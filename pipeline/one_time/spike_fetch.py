@@ -1,14 +1,17 @@
 """Day 1 spike: pull a sample of everything ESPN offers for each season.
 
-Saves raw JSON to data/raw/espn/<season>/ (gitignored). Run spike_report.py
+Saves raw JSON to data/raw/espn/<season>/ (gitignored). Run one_time/spike_report.py
 afterwards to summarize what's available.
 
-Usage:  python pipeline/spike_fetch.py                         # all seasons 2009-2026
-        python pipeline/spike_fetch.py 2025 2026               # specific seasons
-        python pipeline/spike_fetch.py --probe matchup_scores  # one kind of data
+Usage:  python pipeline/one_time/spike_fetch.py                         # all seasons 2009-2026
+        python pipeline/one_time/spike_fetch.py 2025 2026               # specific seasons
+        python pipeline/one_time/spike_fetch.py --probe matchup_scores  # one kind of data
 """
 
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # find pipeline/config.py from one_time/
 
 from espn_client import EspnClient, EspnError, load_credentials, save_raw
 

@@ -14,7 +14,6 @@ Usage:  python pipeline/fetch_players.py             # current season
         add --refresh to re-fetch weeks already saved
 """
 
-import json
 import sys
 
 from config import all_seasons, current_season

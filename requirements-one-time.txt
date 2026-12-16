@@ -1,0 +1,5 @@
+# Extra packages for the one-time scripts in pipeline/one_time/ (the original spreadsheet
+# import and the day 1 ESPN survey). Not needed for the weekly pipeline.
+-r requirements.txt
+openpyxl==3.1.5   # reads the original .xlsx workbook (stage_sheet.py, spike_report.py)
+tabulate==0.10.0  # pandas' to_markdown() in spike_report.py

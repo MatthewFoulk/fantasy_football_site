@@ -64,7 +64,8 @@ export const odds = playoffOdds as Array<{
   projected_rank: number; clinch_type: string | null;
 }>;
 
-/** Rank of a score among all completed games (1 = lowest / highest). Ties share a rank. */
+/** Rank of a score among all completed games (1 = lowest / highest). Ties share a rank.
+ *  Not used at the moment; kept for the Film Room (ScoreRank.svelte). */
 export function scoreRank(points: number, dir: "low" | "high", since?: number) {
   const pool = since ? scores.filter((s) => s.season >= since) : scores;
   const better = pool.filter((s) => (dir === "low" ? s.points < points : s.points > points)).length;
