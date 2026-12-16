@@ -1,9 +1,41 @@
 ---
+// The Foulk Times archive: every week of every season with a newsletter, newest first.
+// A week without its own issue gets a line saying why: covered by a combined issue
+// (its `covers` field), before the newsletter started, or missing.
 import Base from "../../layouts/Base.astro";
 import { getIssues } from "../../lib/issues";
 
-const issues = (await getIssues()).reverse();
-const bySeason = Map.groupBy(issues, (i) => i.data.season);
+const issues = await getIssues();
+const firstSeason = Math.min(...issues.map((i) => i.data.season));
+const seasons = [...new Set(issues.map((i) => i.data.season))].sort((a, b) => b - a);
+
+type Row =
+  | { week: number; kind: "issue"; href: string; headline: string; combined?: string }
+  | { week: number; kind: "gap"; note: string; href?: string };
+
+const rows = new Map<number, Row[]>();
+for (const season of seasons) {
+  const list = issues.filter((i) => i.data.season === season);
+  const first = Math.min(...list.map((i) => i.data.week));
+  const last = Math.max(...list.map((i) => i.data.week));
+  const out: Row[] = [];
+  for (let week = last; week >= 1; week--) {
+    const own = list.find((i) => i.data.week === week);
+    const combo = list.find((i) => i.data.week !== week && i.data.covers?.includes(week));
+    if (own) {
+      const covers = own.data.covers;
+      out.push({ week, kind: "issue", href: `/times/${own.id}/`, headline: own.data.headline,
+        combined: covers && covers.length > 1 ? `Weeks ${covers.join(" and ")}` : undefined });
+    } else if (combo) {
+      out.push({ week, kind: "gap", note: `Covered in the Week ${combo.data.week} issue`, href: `/times/${combo.id}/` });
+    } else if (season === firstSeason && week < first) {
+      out.push({ week, kind: "gap", note: `The newsletter started in Week ${first}` });
+    } else {
+      out.push({ week, kind: "gap", note: "Issue missing" });
+    }
+  }
+  rows.set(season, out);
+}
 ---
 <Base title="Archive · The Foulk Times" section="times">
   <header class="room-title">
@@ -11,19 +43,24 @@ const bySeason = Map.groupBy(issues, (i) => i.data.season);
     <h1>The Archive</h1>
     <p>Every issue, newest first.</p>
   </header>
-  {[...bySeason].map(([season, list]) => (
+  {seasons.map((season) => (
     <section class="season">
       <h2>{season} Season</h2>
       <ul>
-        {list.map((i) => (
-          <li>
-            <a href={`/times/${i.id}/`}><span class="wk">Week {i.data.week}</span> {i.data.headline}</a>
+        {rows.get(season)!.map((r) => (
+          <li class={r.kind}>
+            {r.kind === "issue" ? (
+              <a href={r.href}><span class="wk">Week {r.week}</span> {r.headline}{r.combined && <span class="combined"> · {r.combined}</span>}</a>
+            ) : r.href ? (
+              <a href={r.href}><span class="wk">Week {r.week}</span> <span class="note">{r.note}</span></a>
+            ) : (
+              <span class="row"><span class="wk">Week {r.week}</span> <span class="note">{r.note}</span></span>
+            )}
           </li>
         ))}
       </ul>
     </section>
   ))}
-  <p class="muted note">Back issues from 2024 and 2025 are coming soon.</p>
 </Base>
 
 <style>
@@ -31,8 +68,10 @@ const bySeason = Map.groupBy(issues, (i) => i.data.season);
   h2 { font-family: var(--font-serif); border-bottom: 3px double var(--ink); padding-bottom: .25rem; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { border-bottom: 1px solid #cfc2a2; }
-  li a { display: block; padding: .6rem 0; text-decoration: none; font-size: 1.15rem; }
+  li a, li .row { display: block; padding: .6rem 0; text-decoration: none; font-size: 1.15rem; }
   .wk { display: inline-block; min-width: 5.5rem; font-family: var(--font-sans); font-size: .75rem;
     letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
-  .note { text-align: center; font-style: italic; }
+  .gap .wk { color: var(--text-muted); }
+  .note { font-style: italic; color: var(--text-muted); font-size: 1rem; }
+  .combined { font-family: var(--font-sans); font-size: .8rem; color: var(--text-muted); }
 </style>

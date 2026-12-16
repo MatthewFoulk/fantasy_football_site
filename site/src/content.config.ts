@@ -38,6 +38,7 @@ const newsletters = defineCollection({
     playoff_odds: z.record(z.string(), z.number()).optional(),
     sidebar: z.array(z.enum(["accolades", "matchups", "standings", "playoff-race"])).optional(),
     special_edition: z.boolean().default(false),
+    covers: z.array(z.number()).optional(),  // weeks a combined issue covers, e.g. [7, 8]
   }),
 });
 

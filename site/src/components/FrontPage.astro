@@ -118,6 +118,7 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
 
       {stories.map((s, i) => (
         <section class="story" aria-labelledby={`story-${s.slug}`}>
+          {s.part && <p class="part">{s.part}</p>}
           <h2 id={`story-${s.slug}`}>{s.title}</h2>
           <div class="body" set:html={storyHtml[i]} />
           {s === leadStory && figure && (
@@ -127,6 +128,7 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
       ))}
 
       {parsed.signoff && <p class="signoff" set:html={parsed.signoff} />}
+      {parsed.postscript && <div class="body postscript" set:html={parsed.postscript} />}
     </div>
 
     <aside class="rail">
@@ -211,6 +213,21 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   .body :global(.spot-placeholder .ph-brief) { font-size: .82rem; }
 
   .signoff { font-size: 1.3rem; font-style: italic; margin: 1.5rem 0 0; }
+  .part { font-family: var(--font-serif); font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--red); margin: 0 0 .35rem; }
+  .postscript { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1.1rem; color: #2e2c27; }
+
+  /* subheads, lists and tables inside a story */
+  .body :global(h3.subhead) { font-family: var(--font-sans); font-weight: 700; font-size: .95rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--forest); margin: 1.75rem 0 .6rem; }
+  .body :global(ul.list) { margin: 0 0 1rem; padding-left: 1.3rem; }
+  .body :global(ul.list li) { margin: 0 0 .3rem; }
+  .body :global(.table-wrap) { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
+  .body :global(table) { border-collapse: collapse; font-family: var(--font-sans); font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .body :global(th) { text-align: left; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted);
+    border-bottom: 1.5px solid var(--forest); padding: .35rem 1.2rem .35rem 0; }
+  .body :global(td) { border-bottom: 1px solid var(--rule); padding: .4rem 1.2rem .4rem 0; }
+  .body :global(th.num), .body :global(td.num) { text-align: right; padding-left: 1.2rem; }
 
   .rail { align-self: start; display: flex; flex-direction: column; gap: 2rem; padding-top: 2.5rem; }
   .issue-nav.bottom { margin-top: 2.5rem; border-top: 1.5px solid var(--forest); border-bottom: 0; }
