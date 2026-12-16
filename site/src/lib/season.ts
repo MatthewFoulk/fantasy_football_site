@@ -186,12 +186,14 @@ let _hist: { games: G[]; scores: S[] } | null = null;
 export function history() {
   if (_hist) return _hist;
   const games: G[] = [], scores: S[] = [];
+  const tieSeasons: number[] = [];  // one entry per tied game between real teams (ties are left out of margins)
   for (const { season } of seasons) {
     const d = getSeason(season), tm = teamMap(d);
     const real = (id: number | null) => id != null && tm.has(id) && !tm.get(id)!.is_placeholder;
     for (const g of d.games.filter((g) => g.is_complete)) {
       if (real(g.team_id)) scores.push({ season, week: g.week, team_id: g.team_id, points: g.points, vs: g.opponent_id });
       if (real(g.opponent_id)) scores.push({ season, week: g.week, team_id: g.opponent_id!, points: g.opponent_points ?? 0, vs: g.team_id });
+      if (real(g.team_id) && real(g.opponent_id) && g.points === g.opponent_points) tieSeasons.push(season);
       if (real(g.team_id) && real(g.opponent_id) && g.points !== g.opponent_points) {
         const aWon = g.points > (g.opponent_points ?? 0);
         games.push({
@@ -202,7 +204,7 @@ export function history() {
       }
     }
   }
-  return (_hist = { games, scores });
+  return (_hist = { games, scores, ties: tieSeasons.length, tieSeasons });
 }
 
 export function weekHighlights(season: number, week: number) {

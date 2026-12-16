@@ -132,8 +132,9 @@ export function marginPools(season: number, week: number) {
   const ms = allMatchups();
   const upTo = (m: Matchup) => m.season < season || (m.season === season && m.week <= week);
   return {
-    season: ms.filter((m) => m.season === season && m.week <= week).map((m) => m.margin),
-    allTime: ms.filter(upTo).map((m) => m.margin),
+    // ties (margin 0) are left out, as on the record boards
+    season: ms.filter((m) => m.season === season && m.week <= week && m.margin > 0).map((m) => m.margin),
+    allTime: ms.filter((m) => upTo(m) && m.margin > 0).map((m) => m.margin),
   };
 }
 

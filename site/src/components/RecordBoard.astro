@@ -47,6 +47,7 @@ const tilt = (i: number) => [-4, 3, -2, 5, -3, 2, -5, 4, -1][i % 9];
             );
           })}
         </ol>
+        {r.note && <p class="record-note">{r.note}</p>}
       </section>
     ))}
   </div>
@@ -71,6 +72,7 @@ const tilt = (i: number) => [-4, 3, -2, 5, -3, 2, -5, 4, -1][i % 9];
     color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
   .board-sub { text-align: center; font-family: var(--font-sans); font-size: .75rem; color: #d7c7a6; margin: .2rem 0 1.25rem; }
   h2 + .records { margin-top: 1.25rem; }
+  .record-note { margin: .35rem 0 0; text-align: right; font-family: var(--font-sans); font-size: .68rem; color: rgb(215 199 166 / .6); }
   .board-foot { text-align: right; font-family: var(--font-sans); font-size: .68rem; color: rgb(215 199 166 / .55); margin: 1.4rem 0 -.6rem; }
   .records { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--col-min)), 1fr)); gap: 1.6rem 2rem; }
   h3 { margin: 0 0 .35rem; padding-bottom: .4rem; border-bottom: 2px solid rgba(231, 199, 102, .55);

@@ -131,7 +131,7 @@ function runs(made: boolean) {
 }
 
 // ---------------------------------------------------------------- entries
-const { games, scores } = history();
+const { games, scores, ties } = history();
 const scoreEntry = (x: (typeof scores)[number]): Entry => ({
   value: x.points, show: fmt(x.points), who: full(x.season, x.team_id),
   when: `${x.season} · ${weekName(x.season, x.week)} · ${teamName(x.season, x.team_id)}`, href: weekHref(x.season, x.week) });
@@ -174,7 +174,8 @@ export const recordBoard: Record[] = [
       value: c.n, show: String(c.n), who: ownerName(k), short: shortName(k),
       when: `over ${careers.get(k)?.n ?? c.seasons.size} seasons` })), "high") },
   { label: "Longest win streak", lines: topLines(streaks("win").map(streakEntry), "high") },
-  { label: "Closest game", lines: topLines(games.map(gameEntry), "low", undefined, "games") },
+  { label: "Closest game", lines: topLines(games.map(gameEntry), "low", undefined, "games"),
+    note: `Excluding ${ties} tied games` },
 ];
 
 /** Postseason: Titles | Getting there | Winning there (semifinals on the last row) */

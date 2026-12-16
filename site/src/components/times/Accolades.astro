@@ -38,7 +38,7 @@ if (scored.length) {
   });
 }
 if (games.length) {
-  const big = games[0], close = games.at(-1)!;
+  const big = games[0], close = games.filter((g) => g.margin > 0).at(-1) ?? games.at(-1)!;  // closest non-tie
   honors.push({
     title: "Biggest win", value: fmt(big.margin), line: `${who(big.winner)} over ${who(big.loser)}`,
     seasonRank: firstWeek ? undefined : rankPhrase(rankIn(mp.season, big.margin, "high"), "widest", `of ${season}`),

@@ -14,7 +14,7 @@ export type Entry = {
   note?: string;   // extra line for the record holder, e.g. its all-time rank
 };
 export type Line = { rank: string; who: string; when: string; show: string; top: boolean; href?: string; note?: string };
-export type Record = { label: string; lines: Line[] };
+export type Record = { label: string; lines: Line[]; note?: string };  // note: small print under the list
 
 export const TOP = 5;
 const MAX_LISTED_TIE = 3;

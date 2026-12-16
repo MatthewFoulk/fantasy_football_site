@@ -120,7 +120,7 @@ export function seasonPage(season: number) {
   const champRow = champ ? rows.find((r) => r.id === champ.id) : null;
 
   // ---- season records: top 5 within the season; the leader also gets its all-time rank ----
-  const { games, scores } = history();
+  const { games, scores, tieSeasons } = history();
   const sScores = scores.filter((x) => x.season === season), sGames = games.filter((g) => g.season === season);
   const highs = weeklyHighs(), myHighs = highs.filter((x) => x.season === season);
   const sk = streaks(), mySk = sk.filter((x) => x.season === season);
@@ -138,6 +138,7 @@ export function seasonPage(season: number) {
     value: g.margin, show: g.margin.toFixed(2), who: `${name(g.winner)} over ${name(g.loser)}`,
     when: `${weekLabel(g.week)} · ${g.wPts.toFixed(2)}–${g.lPts.toFixed(2)}`, href: href(g.week), note: allTime(marginPool, g.margin, dir, word) });
 
+  const tieNote = (n: number) => (n ? `Excluding ${n} tied ${n === 1 ? "game" : "games"}` : undefined);
   // listed row by row, so on a wide screen each column is one theme:
   // scoring (highest, lowest), matchups (blowout, closest), performance (streak, weekly highs)
   const recs: Record[] = [
@@ -147,7 +148,7 @@ export function seasonPage(season: number) {
         when: x.from === x.to ? weekLabel(x.from) : `${weekLabel(x.from)} to ${weekLabel(x.to).toLowerCase()}`, href: href(x.to),
         note: allTime(sk.map((y) => y.length), x.length, "high", "longest") })), "high") },
     { label: "Lowest score", lines: topLines(sScores.map(scoreEntry("low", "lowest")), "low") },
-    { label: "Closest game", lines: topLines(sGames.map(gameEntry("low", "closest")), "low") },
+    { label: "Closest game", lines: topLines(sGames.map(gameEntry("low", "closest")), "low"), note: tieNote(tieSeasons.filter((y) => y === season).length) },
     { label: "Most weekly high scores", lines: topLines(myHighs.map((x) => ({ value: x.weeks.length, show: `${x.weeks.length}`, who: name(x.team),
         when: `${x.weeks.length === 1 ? "Week" : "Weeks"} ${x.weeks.join(", ")}`,
         note: allTime(highs.map((y) => y.weeks.length), x.weeks.length, "high", "most") })), "high") },
