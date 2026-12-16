@@ -1,0 +1,25 @@
+---
+// Shown for any address that isn't a page (Cloudflare serves it via
+// not_found_handling in wrangler.jsonc).
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found" section="times" description="This page doesn't exist.">
+  <section class="lost">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p class="sub">There's no page at this address. It may have moved, or the link has a typo.</p>
+    <p class="links">
+      <a href="/">The Foulk Times</a> · <a href="/times/">All issues</a> · <a href="/season/">Scorebook</a> · <a href="/history/">Fieldhouse</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .lost { text-align: center; padding: clamp(3rem, 10vw, 6rem) 1rem; }
+  .code { font-family: var(--font-athletic); font-weight: 800; font-size: clamp(5rem, 18vw, 9rem); line-height: .9;
+    color: var(--red); margin: 0; }
+  h1 { font-family: var(--font-serif); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .5rem 0 0; }
+  .sub { font-size: 1.15rem; color: var(--text-muted); max-width: 32rem; margin: .75rem auto 0; }
+  .links { font-family: var(--font-sans); font-size: .95rem; margin: 2rem 0 0; }
+  .links a { color: var(--forest); font-weight: 600; text-underline-offset: 3px; }
+</style>

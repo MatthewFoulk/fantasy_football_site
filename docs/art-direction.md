@@ -52,7 +52,9 @@ ChatGPT running code), which loses the soft inked edges the other images keep.
 | Hero | wide 3:1 (for example 2400 x 800) | `hero` |
 | Spot | square 1:1 (for example 1200 x 1200), plain paper background | `spot-<name>` |
 
-Until a file is added the page shows a placeholder with the brief.
+Until a file is added, the page shows the shared placeholder art (a groundskeeper chalking
+the field for heroes, a pencil on blank paper for spots), from
+`site/src/assets/newsletters/_placeholder/`. Its briefs are in [art-briefs.md](art-briefs.md).
 
 ## Writing a brief
 

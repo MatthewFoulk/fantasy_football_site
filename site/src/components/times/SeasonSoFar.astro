@@ -1,14 +1,14 @@
 ---
 // Opening weeks: standings mean little yet, so show who is still unbeaten and
 // winless, plus the season's high and low scores so far.
-import { getSeason, teamMap, firstName, fmt } from "../../lib/data";
+import { getSeason, teamMap, shortName, fmt } from "../../lib/data";
 
 interface Props { season: number; week: number }
 const { season, week } = Astro.props;
 const data = getSeason(season);
 const teams = teamMap(data);
 const real = (id: number) => !teams.get(id)?.is_placeholder;
-const who = (id: number) => firstName(teams.get(id)?.owner_key);
+const who = (id: number) => shortName(teams.get(id)?.owner_key);
 
 const table = (data.standings[String(week)] ?? []).filter((r) => real(r.team_id));
 const unbeaten = table.filter((r) => r.losses === 0 && r.ties === 0 && r.wins > 0);

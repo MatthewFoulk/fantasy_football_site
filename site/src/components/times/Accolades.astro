@@ -2,7 +2,7 @@
 // The week's honors, each put in perspective twice: within the season so far,
 // and against every game since 2009 (as of that week, so old issues stay true).
 import {
-  getSeason, teamMap, firstName, fmt, scorePools, marginPools, rankIn, rankPhrase, allMatchups, ordinal,
+  getSeason, teamMap, shortName, fmt, scorePools, marginPools, rankIn, rankPhrase, allMatchups, ordinal,
 } from "../../lib/data";
 
 interface Props { season: number; week: number }
@@ -10,7 +10,7 @@ const { season, week } = Astro.props;
 
 const data = getSeason(season);
 const teams = teamMap(data);
-const who = (id: number) => firstName(teams.get(id)?.owner_key);
+const who = (id: number) => shortName(teams.get(id)?.owner_key);
 const team = (id: number) => teams.get(id)?.team_name ?? "";
 
 const scored = data.games.filter((g) => g.week === week && g.is_complete).flatMap((g) => [

@@ -41,15 +41,14 @@ export function ownerName(key: string | null | undefined): string {
   if (!key) return "Unknown";
   return (owners as Record<string, string>)[key] ?? key;
 }
-export const firstName = (key: string | null | undefined) => ownerName(key).split(" ")[0];
 
-/** First name, plus a last initial when another owner shares it ("John G."). */
+/** First name, plus a last initial when another owner shares it ("John G"). Use this for every short name. */
 const firstCounts = Object.values(owners as Record<string, string>).reduce<Record<string, number>>((m, n) => {
   const f = n.split(" ")[0]; m[f] = (m[f] ?? 0) + 1; return m;
 }, {});
 export function shortName(key: string | null | undefined): string {
   const full = ownerName(key), [first, ...rest] = full.split(" ");
-  return firstCounts[first] > 1 && rest.length ? `${first} ${rest.at(-1)![0]}.` : first;
+  return firstCounts[first] > 1 && rest.length ? `${first} ${rest.at(-1)![0]}` : first;
 }
 
 export function teamMap(season: Season): Map<number, Team> {

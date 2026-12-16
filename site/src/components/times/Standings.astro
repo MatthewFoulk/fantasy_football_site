@@ -1,6 +1,6 @@
 ---
 // Full regular-season standings after this week, with the playoff cut line.
-import { getSeason, teamMap, firstName, fmt, record, seasons } from "../../lib/data";
+import { getSeason, teamMap, shortName, fmt, record, seasons } from "../../lib/data";
 
 interface Props { season: number; week: number }
 const { season, week } = Astro.props;
@@ -18,7 +18,7 @@ const table = data.standings[String(through)] ?? [];
     <tbody>
       {table.map((r, i) => (
         <tr class:list={{ cutline: i + 1 === meta.playoff_team_count }}>
-          <td><span class="place">{i + 1}</span>{firstName(teams.get(r.team_id)?.owner_key)}</td>
+          <td><span class="place">{i + 1}</span>{shortName(teams.get(r.team_id)?.owner_key)}</td>
           <td class="num">{record(r)}</td>
           <td class="num pf">{fmt(r.points_for, 0)}</td>
         </tr>

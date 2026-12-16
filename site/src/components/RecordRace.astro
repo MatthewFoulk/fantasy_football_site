@@ -2,7 +2,7 @@
 // A newspaper-style figure: games above/below .500 after each week for a few
 // owners, drawn in ink with halftone tints between each line and .500. Identity never relies on color:
 // filled vs open markers, plus a name label at each line's end.
-import { getSeason, teamMap, firstName } from "../lib/data";
+import { getSeason, teamMap, shortName } from "../lib/data";
 
 interface Props { season: number; week: number; owners: string[]; caption?: string; title?: string }
 const { season, week, owners, caption, title = "Games above .500" } = Astro.props;
@@ -17,7 +17,7 @@ const series = owners.map((k, i) => {
     const r = data.standings[String(w)].find((s) => s.team_id === id)!;
     return { week: w, diff: r.wins - r.losses, rec: `${r.wins}–${r.losses}${r.ties ? `–${r.ties}` : ""}` };
   });
-  return { key: k, name: firstName(k), team: teams.get(id!)?.team_name ?? "", pts, filled: i === 0 };
+  return { key: k, name: shortName(k), team: teams.get(id!)?.team_name ?? "", pts, filled: i === 0 };
 });
 
 const W = 720, H = 300, m = { top: 22, right: 104, bottom: 34, left: 44 };

@@ -2,7 +2,7 @@
 // Playoff odds for the teams still on the bubble. Source, in order: odds the
 // Commish quoted in the issue, ESPN's odds saved that week, or our own model
 // (20,000 simulations of the remaining games). The source is always named.
-import { getSeason, teamMap, firstName, fmt, record, seasons, odds, simulatePlayoffOdds } from "../../lib/data";
+import { getSeason, teamMap, shortName, fmt, record, seasons, odds, simulatePlayoffOdds } from "../../lib/data";
 
 interface Props { season: number; week: number; quoted?: Record<string, number>; link?: boolean }
 const { season, week, quoted, link = true } = Astro.props;
@@ -10,7 +10,7 @@ const data = getSeason(season);
 const teams = teamMap(data);
 const meta = seasons.find((s) => s.season === season)!;
 const cut = meta.playoff_team_count;
-const who = (id: number) => firstName(teams.get(id)?.owner_key);
+const who = (id: number) => shortName(teams.get(id)?.owner_key);
 const idOf = (key: string) => data.teams.find((t) => t.owner_key === key)?.team_id;
 
 const table = data.standings[String(Math.min(week, meta.regular_season_weeks))] ?? [];

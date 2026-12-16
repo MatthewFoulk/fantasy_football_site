@@ -2,7 +2,7 @@
 // The week's games, one box per matchup. When PUBLIC_ESPN_LEAGUE_ID is set at
 // build time, each box links to the ESPN box score (members only: ESPN asks
 // visitors to sign in to the private league).
-import { getSeason, teamMap, firstName, fmt } from "../../lib/data";
+import { getSeason, teamMap, shortName, fmt } from "../../lib/data";
 
 interface Props { season: number; week: number }
 const { season, week } = Astro.props;
@@ -35,7 +35,7 @@ const boxUrl = (teamId: number) => leagueId
               <span class:list={["row", { won: winner === i, lost: winner !== -1 && winner !== i }]}>
                 <span class="who">
                   <b>{s.id == null ? "BYE" : teams.get(s.id)?.team_name}</b>
-                  <small>{s.id == null ? "" : firstName(teams.get(s.id)?.owner_key)}</small>
+                  <small>{s.id == null ? "" : shortName(teams.get(s.id)?.owner_key)}</small>
                 </span>
                 <span class="pts">{fmt(s.pts)}</span>
               </span>

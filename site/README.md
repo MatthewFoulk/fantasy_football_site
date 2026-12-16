@@ -1,6 +1,6 @@
 # The site
 
-Astro + Svelte + D3. Four rooms: the Newsletter (The Foulk Times, `/`), the Press Box
+Astro + Svelte + D3. Four rooms: the Newsletter (The Foulk Times, `/`), the Scorebook
 (`/season/`), the Fieldhouse (`/history/`) and the Film Room (`/analysis/`).
 
 The site never reads the database. `pipeline/export_site.py` writes everything it needs

@@ -104,7 +104,8 @@ Title case, an idiom or play on words tied to the story, and never a plain
   "the Colts D/ST". Points as "37.5 points" (or "5.6 pts" in a quick aside).
 - **Projections** add a lot to a story: "scoring just 5.6 pts (projected 21 pts)".
 - **Playoff odds:** quoted from ESPN as whole percentages, with the change when it
-  matters: "from 78% to 36%".
+  matters: "from 78% to 36%". Title odds once the bracket is set come from our own
+  model (Scorebook, playoff preview), not ESPN; say so.
 - **Records:** `8-3`; streaks as "ten straight wins" or "10 games".
 
 ## Things he does often
@@ -183,8 +184,14 @@ These go in the issue's frontmatter and appear on the site, not in the email.
 - **Lead:** the exact heading of the story the front page shows first, usually the
   one the headline comes from.
 - **Pictures:** follow the house style in [art-direction.md](art-direction.md). Hero
-  briefs describe one 1950s football moment that matches the lead, in a wide 3:1
-  frame. Spot briefs describe one object on plain paper, square.
+  briefs describe one 1950s scene built on the issue's hook, in a wide 3:1 frame. It
+  can be a football moment or an on-theme metaphor (a snail delivering a late paper,
+  musical chairs for the last playoff spot). Spot briefs describe one object on plain
+  paper, square.
+- **Email:** `subject_hook` sets the email subject, "<season> FFFF Week <n> Recap:
+  <hook>" (a short phrase like "The Bracket Is Set"); leave it out for the plain
+  subject. `email_intro` adds a note near the top of the email only (it isn't shown
+  on the site).
 
 ## Facts and fixing the text
 
@@ -226,3 +233,7 @@ These go in the issue's frontmatter and appear on the site, not in the email.
 6. Give Matt a list of anything changed, anything added, and any claims that need
    checking.
 7. Save it as `site/src/content/newsletters/<season>-week-NN.md` once Matt approves.
+8. To send it: open `/times/<season>-week-NN/email/` on the site, press "Copy
+   subject" and "Copy email", paste both into a new Gmail message, and send a test
+   first. If the issue went out with changes, update the Markdown to match what was
+   sent.

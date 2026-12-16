@@ -116,6 +116,9 @@ copy .env.example .env   # then fill in your league ID and ESPN cookies
 .venv\Scripts\python pipeline\model_projections.py # odds model -> data/model/ (back-test, bracket odds)
 ```
 
+When projections move mid-week, `.venv\Scripts\python pipeline\refresh_odds.py` refreshes
+the projections, reruns the odds model and updates the site data in one step.
+
 ### Build the site
 
 ```
