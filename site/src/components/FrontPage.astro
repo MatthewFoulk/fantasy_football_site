@@ -198,6 +198,7 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   .cols { display: grid; grid-template-columns: minmax(0, 44rem) minmax(15rem, 17.5rem); justify-content: space-between; gap: 3rem; }
   .body { font-size: 1.3rem; line-height: 1.55; }
   .body :global(p) { margin: 0 0 1rem; }
+  .body :global(a) { color: var(--forest); text-underline-offset: 2px; }
   .kicker { font-family: var(--font-serif); font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
     color: var(--red); margin: 0 0 .6rem; }
   .intro { margin-bottom: 2rem; }

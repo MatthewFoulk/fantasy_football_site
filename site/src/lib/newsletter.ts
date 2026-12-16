@@ -14,13 +14,16 @@ export type Issue = { intro: string; stories: Story[]; signoff: string; postscri
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+// [text](https://...) links, then **bold** and *italic*
 const inline = (s: string) =>
-  escape(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+  escape(s)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
 
 // "115.46 – 58.40" or "BigBaller Brand 80.29 – The Last Jaxon Standing 57.03"
 const SCORE_LINE = /^[^.!?]*\d+\.\d+\s*[–-]\s*[^.!?]*\d+\.\d+\s*$/;
 
-function toHtml(block: string): string {
+export function toHtml(block: string): string {
   return block
     .split(/\n\s*\n/)
     .map((p) => p.trim())

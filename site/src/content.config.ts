@@ -39,6 +39,8 @@ const newsletters = defineCollection({
     sidebar: z.array(z.enum(["accolades", "matchups", "standings", "playoff-race", "season-so-far", "streaks"])).optional(),
     special_edition: z.boolean().default(false),
     covers: z.array(z.number()).optional(),  // weeks a combined issue covers, e.g. [7, 8]
+    // email-only text after "Hi All," (paragraphs, blank-line separated); never shown on the site
+    email_intro: z.string().optional(),
   }),
 });
 
