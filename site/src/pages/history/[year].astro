@@ -5,6 +5,7 @@
 import Base from "../../layouts/Base.astro";
 import ChampionPennant from "../../components/ChampionPennant.astro";
 import Trophy from "../../components/pressbox/Trophy.astro";
+import RecordBoard from "../../components/RecordBoard.astro";
 import { seasons, fmt, ordinal } from "../../lib/data";
 import { seasonPage } from "../../lib/fieldhouse";
 import { getIssues } from "../../lib/issues";
@@ -63,25 +64,9 @@ const cut = v.rows.filter((r) => r.seed).length;
     )}
   </section>
 
-  {v.highlights.length > 0 && (
+  {v.records.length > 0 && (
     <section class="board-wrap" aria-labelledby="hl-h">
-      <div class="board">
-        <h2 id="hl-h">{season} Season Records</h2>
-        <p class="board-sub">Regular season and playoffs · ranked against every season since 2009</p>
-        <ul class="hls">
-          {v.highlights.map((h) => (
-            <li>
-              <a href={h.href}>
-                <span class="t">{h.title}</span>
-                <span class="v">{h.value}</span>
-                <span class="plate">{h.who}</span>
-                <span class="d">{h.detail}</span>
-                <span class:list={["r", { top: h.allTime <= 5 }]}>{h.allTime === 1 ? `All-time ${h.word}` : `${ordinal(h.allTime)} ${h.word} all-time`}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <RecordBoard id="hl-h" title={`${season} Season Records`} sub="Regular season and playoffs · top 5 of the season · the leader's all-time rank in gold" records={v.records} />
     </section>
   )}
 
@@ -170,28 +155,7 @@ const cut = v.rows.filter((r) => r.seed).length;
   tr.out td { color: var(--text-muted); }
   .note { font: .8rem var(--font-sans); color: var(--text-muted); margin: .6rem 0 0; line-height: 1.45; }
 
-  /* ---- highlights on the wooden board ---- */
   .board-wrap { margin: 0 0 2.5rem; }
-  .board { background-color: #5a3d22;
-    background-image: var(--grain),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px, rgba(255,255,255,.03) 7px 9px, transparent 9px 16px);
-    border: 10px solid #3b2714; border-radius: 6px; padding: 1.5rem clamp(1rem, 3vw, 2rem) 1.75rem;
-    box-shadow: inset 0 0 30px rgba(0, 0, 0, .45), 0 12px 24px -14px rgba(0, 0, 0, .6); color: #f3ead7; }
-  .board h2 { font-family: var(--font-varsity); font-weight: 400; text-align: center; font-size: clamp(1.5rem, 3.6vw, 2.2rem);
-    color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
-  .board-sub { text-align: center; font: .75rem var(--font-sans); color: #d7c7a6; margin: .2rem 0 1.25rem; }
-  .hls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.1rem 1.5rem; }
-  .hls a { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "t v" "plate plate" "d d" "r r";
-    color: inherit; text-decoration: none; border-bottom: 1px solid rgb(243 234 215 / .2); padding-bottom: .7rem; }
-  .hls a:hover .plate { filter: brightness(1.08); }
-  .t { grid-area: t; font-family: var(--font-varsity); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; align-self: end; }
-  .v { grid-area: v; font: 700 1.55rem var(--font-sans); font-variant-numeric: tabular-nums; color: #fff; }
-  .plate { grid-area: plate; justify-self: start; margin-top: .35rem; background: linear-gradient(180deg, #e7c766, #b8902a 55%, #d7b24d); color: #2a1d0b;
-    font-family: var(--font-varsity); font-size: .8rem; letter-spacing: .05em; padding: .15rem .6rem; border-radius: 2px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.5); }
-  .d { grid-area: d; font: .75rem var(--font-sans); color: #d7c7a6; margin-top: .3rem; }
-  .r { grid-area: r; font: italic .82rem var(--font-serif); color: #eadfbf; margin-top: .1rem; }
-  .r.top { color: var(--gold-light); font-weight: 700; }
 
   /* ---- links ---- */
   .sub { margin: -.4rem 0 .8rem; color: var(--text-muted); font-style: italic; }

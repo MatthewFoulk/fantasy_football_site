@@ -2,7 +2,9 @@
 // The Fieldhouse: championship banners in the rafters and the all-time record board.
 import Base from "../layouts/Base.astro";
 import ChampionPennant from "../components/ChampionPennant.astro";
-import { seasons, getSeason, teamMap, ownerName, scores, fmt } from "../lib/data";
+import RecordBoard from "../components/RecordBoard.astro";
+import { topLines, type Entry } from "../lib/records";
+import { seasons, getSeason, teamMap, ownerName, shortName, scores, fmt } from "../lib/data";
 
 const banners = seasons.map((s) => {
   const data = getSeason(s.season);
@@ -13,12 +15,17 @@ const banners = seasons.map((s) => {
 // Titles per owner
 const titles = new Map<string, number[]>();
 for (const s of seasons) if (s.champion_owner_key) titles.set(s.champion_owner_key, [...(titles.get(s.champion_owner_key) ?? []), s.season]);
-const mostTitles = [...titles].sort((a, b) => b[1].length - a[1].length)[0];
 
-// Single-game records (placeholder team already excluded from scores.json)
-const high = scores.reduce((a, b) => (b.points > a.points ? b : a));
-const low = scores.reduce((a, b) => (b.points < a.points ? b : a));
+// Single-game scores (placeholder team and consolation games already excluded from scores.json)
 const teamName = (season: number, id: number) => teamMap(getSeason(season)).get(id)?.team_name ?? "";
+const regWeeks = new Map(seasons.map((s) => [s.season, s.regular_season_weeks]));
+const ROUND = ["quarterfinals", "semifinals", "championship"];
+const weekName = (season: number, week: number) => {
+  const reg = regWeeks.get(season)!;
+  return week <= reg ? `week ${week}` : ROUND[week - reg - 1] ?? `week ${week}`;
+};
+const scoreEntries: Entry[] = scores.map((s) => ({ value: s.points, show: fmt(s.points), who: ownerName(s.owner_key),
+  when: `${s.season} · ${weekName(s.season, s.week)} · ${teamName(s.season, s.team_id)}`, href: `/season/${s.season}/week-${s.week}/` }));
 
 // Season records: regular season only (win % decision), final standings of each season
 const seasonRows = seasons.flatMap((s) => {
@@ -35,8 +42,7 @@ const seasonRows = seasons.flatMap((s) => {
     ppg: r.points_for / (r.wins + r.losses + r.ties),
   }));
 });
-const bestRecord = [...seasonRows].sort((a, b) => b.pct - a.pct || b.points_for - a.points_for)[0];
-const bestPPG = [...seasonRows].sort((a, b) => b.ppg - a.ppg)[0];
+const wlt = (w: number, l: number, t: number) => `${w}–${l}${t ? `–${t}` : ""}`;
 
 // Career regular-season win % (at least 3 completed seasons)
 const career = new Map<string, { w: number; l: number; t: number; n: number }>();
@@ -45,17 +51,21 @@ for (const r of seasonRows) {
   const c = career.get(k) ?? { w: 0, l: 0, t: 0, n: 0 };
   c.w += r.wins; c.l += r.losses; c.t += r.ties; c.n += 1; career.set(k, c);
 }
-const bestCareer = [...career].filter(([, c]) => c.n >= 3)
-  .map(([k, c]) => ({ k, ...c, pct: (c.w + c.t / 2) / (c.w + c.l + c.t) }))
-  .sort((a, b) => b.pct - a.pct)[0];
+const pct3 = (p: number) => p.toFixed(3).replace(/^0/, "");
 
 const board = [
-  { label: "Most championships", value: String(mostTitles[1].length), who: ownerName(mostTitles[0]), when: mostTitles[1].join(", ") },
-  { label: "Highest score, one game", value: fmt(high.points), who: ownerName(high.owner_key), when: `${high.season} · week ${high.week} · ${teamName(high.season, high.team_id)}` },
-  { label: "Best regular season", value: `${bestRecord.wins}–${bestRecord.losses}${bestRecord.ties ? `–${bestRecord.ties}` : ""}`, who: ownerName(bestRecord.team?.owner_key), when: `${bestRecord.season} · ${bestRecord.team?.team_name}` },
-  { label: "Most points per game, one season", value: fmt(bestPPG.ppg), who: ownerName(bestPPG.team?.owner_key), when: `${bestPPG.season} · ${bestPPG.team?.team_name}` },
-  { label: "Best career win %, regular season", value: bestCareer.pct.toFixed(3).replace(/^0/, ""), who: ownerName(bestCareer.k), when: `${bestCareer.w}–${bestCareer.l}${bestCareer.t ? `–${bestCareer.t}` : ""} over ${bestCareer.n} seasons` },
-  { label: "Lowest score, one game", value: fmt(low.points), who: ownerName(low.owner_key), when: `${low.season} · week ${low.week} · ${teamName(low.season, low.team_id)}` },
+  { label: "Most championships", lines: topLines([...titles].map(([k, ys]) => ({
+      value: ys.length, show: String(ys.length), who: ownerName(k), short: shortName(k), when: ys.join(", ") })), "high") },
+  { label: "Highest score, one game", lines: topLines(scoreEntries, "high") },
+  { label: "Best regular season", lines: topLines(seasonRows.map((r) => ({
+      value: r.pct, show: wlt(r.wins, r.losses, r.ties), who: ownerName(r.team?.owner_key), when: `${r.season} · ${r.team?.team_name}`, href: `/history/${r.season}/` })), "high") },
+  { label: "Most points per game, one season", lines: topLines(seasonRows.map((r) => ({
+      value: r.ppg, show: fmt(r.ppg), who: ownerName(r.team?.owner_key), when: `${r.season} · ${r.team?.team_name}`, href: `/history/${r.season}/` })), "high") },
+  { label: "Best career win %, regular season", lines: topLines([...career].filter(([, c]) => c.n >= 3).map(([k, c]) => {
+      const p = (c.w + c.t / 2) / (c.w + c.l + c.t);
+      return { value: p, show: pct3(p), who: ownerName(k), when: `${wlt(c.w, c.l, c.t)} over ${c.n} seasons` };
+    }), "high") },
+  { label: "Lowest score, one game", lines: topLines(scoreEntries, "low") },
 ];
 ---
 <Base title="The Fieldhouse" section="fieldhouse">
@@ -82,19 +92,7 @@ const board = [
   </section>
 
   <section class="board-wrap" aria-labelledby="board-h">
-    <div class="board">
-      <h2 id="board-h">Record Board</h2>
-      <p class="board-sub">Regular season and playoffs · win % counts the regular season only</p>
-      <dl class="records">
-        {board.map((r) => (
-          <div class="record">
-            <dt>{r.label}</dt>
-            <dd class="value">{r.value}</dd>
-            <dd class="plate"><span class="name">{r.who}</span><span class="when">{r.when}</span></dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    <RecordBoard id="board-h" title="Record Board" sub="Regular season and playoffs · win % counts the regular season only" records={board} />
     <p class="footnote muted">
       A note on 2011: the scores of a few games that year were "adjusted" by a creative commissioner
       long after the season ended (+1,000 points here and there). The record board uses the scores
@@ -117,28 +115,6 @@ const board = [
   .banners :global(.pennant) { scroll-margin-top: 6rem; }
   .banners a { display: block; height: 100%; text-decoration: none; transition: transform .15s ease; }
   .banners a:hover { transform: translateY(-3px) rotate(-1deg); }
-
-  /* ---- the record board ---- */
-  .board { background-color: #5a3d22;
-    background-image: var(--grain),
-      repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 7px, rgba(255,255,255,.03) 7px 9px, transparent 9px 16px);
-    border: 10px solid #3b2714; border-radius: 6px; padding: 1.5rem clamp(1rem, 3vw, 2rem) 1.75rem;
-    box-shadow: inset 0 0 30px rgba(0, 0, 0, .45), 0 12px 24px -14px rgba(0, 0, 0, .6); color: #f3ead7; }
-  .board h2 { font-family: var(--font-varsity); font-weight: 400; text-align: center; font-size: clamp(1.6rem, 4vw, 2.4rem);
-    color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
-  .board-sub { text-align: center; font-family: var(--font-sans); font-size: .75rem; color: #d7c7a6; margin: .2rem 0 1.25rem; }
-  .records { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem 1.5rem; margin: 0; }
-  .record { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label value" "plate plate";
-    border-bottom: 1px solid rgba(243, 234, 215, .2); padding-bottom: .75rem; }
-  .record dt { grid-area: label; font-family: var(--font-varsity); font-size: .85rem; letter-spacing: .06em;
-    text-transform: uppercase; color: #f3ead7; align-self: end; }
-  .record .value { grid-area: value; margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 1.6rem;
-    font-variant-numeric: tabular-nums; color: #fff; }
-  .plate { grid-area: plate; margin: .4rem 0 0; display: flex; flex-direction: column; align-items: flex-start; }
-  .plate .name { background: linear-gradient(180deg, #e7c766, #b8902a 55%, #d7b24d); color: #2a1d0b;
-    font-family: var(--font-varsity); font-size: .8rem; letter-spacing: .06em; padding: .15rem .6rem; border-radius: 2px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.5); }
-  .plate .when { font-family: var(--font-sans); font-size: .75rem; color: #d7c7a6; margin-top: .3rem; }
 
   .footnote { font-style: italic; font-size: .9rem; max-width: 46rem; margin: 1rem auto 0; text-align: center; }
 </style>
