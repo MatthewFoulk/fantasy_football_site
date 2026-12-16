@@ -51,6 +51,11 @@ Until a file is added the page shows a placeholder with the brief.
 
 ## Writing a brief
 
+- Every image needs a **hook**: one detail from the issue that a reader would recognise.
+  It can be a number worn as a jersey number (10 for ten straight wins), a team name made
+  literal (a raven, a fish, a hammer, a beach), the headline itself (a ticket punch for
+  "The first tickets are punched"), or something from real life (a holiday, a new baby).
+  Football is preferred but not required.
 - Pick the issue's single biggest moment: the headline story, not a summary of the week.
 - Describe one action and one setting. Say where the main figure sits in the frame.
 - Use jersey colors to stand for teams (green for the hero of the story, white with
@@ -59,6 +64,8 @@ Until a file is added the page shows a placeholder with the brief.
   deflated football for "Lil Hammer").
 
 ## Briefs by issue
+
+The full, current list for every issue is in [art-briefs.md](art-briefs.md).
 
 ### 2026 week 13: "Ten straight."
 
