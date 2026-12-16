@@ -21,7 +21,7 @@ const banners = seasons.map((s) => {
 
   <nav class="fh-tabs" role="tablist" aria-label="Fieldhouse sections">
     <a role="tab" id="tab-champions" href="#champions" aria-controls="champions" aria-selected="true">Champions</a>
-    <a role="tab" id="tab-records" href="#records" aria-controls="records" aria-selected="false" tabindex="-1">Regular season records</a>
+    <a role="tab" id="tab-records" href="#records" aria-controls="records" aria-selected="false" tabindex="-1">League records</a>
     <a role="tab" id="tab-postseason" href="#postseason" aria-controls="postseason" aria-selected="false" tabindex="-1">Postseason records</a>
     <a role="tab" id="tab-shame" href="#shame" aria-controls="shame" aria-selected="false" tabindex="-1">Wall of Shame</a>
   </nav>
@@ -46,7 +46,7 @@ const banners = seasons.map((s) => {
   </section>
 
   <section id="records" role="tabpanel" aria-labelledby="tab-records" hidden>
-    <RecordBoard id="board-h" title="Regular Season Records"
+    <RecordBoard id="board-h" title="League Records"
       sub="Career · season · single game — win %, all-play and weekly high scores count the regular season only" records={recordBoard} />
   </section>
 
