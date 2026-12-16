@@ -141,10 +141,18 @@ def main():
                      "status": info.get("status", "no logo"), "file": info.get("file"),
                      "sha256": info.get("sha256")})
     logos = pd.DataFrame(rows)
-    # seasons without raw data here (e.g. on GitHub's servers) keep their committed rows
     out = ESPN_DIR / "team_logos.csv"
     if out.exists():
         kept = pd.read_csv(out)
+        # a failed download of a link that downloaded fine before (some hosts refuse
+        # GitHub's servers) keeps its last good result instead of flipping to an error
+        good = kept[kept.status == "ok"].set_index(["season", "team_id", "logo_link_id"])
+        for i, r in logos[logos.status != "ok"].iterrows():
+            key = (r.season, r.team_id, r.logo_link_id)
+            if r.logo_link_id is not None and key in good.index:
+                prev = good.loc[key]
+                logos.loc[i, ["status", "file", "sha256"]] = [prev.status, prev.file, prev.sha256]
+        # seasons without raw data here (e.g. on GitHub's servers) keep their committed rows
         logos = pd.concat([kept[~kept.season.isin(logos.season)], logos]).sort_values(["season", "team_id"])
     logos.to_csv(out, index=False, encoding="utf-8", lineterminator="\n")
 

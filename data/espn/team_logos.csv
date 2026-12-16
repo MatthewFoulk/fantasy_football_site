@@ -241,7 +241,7 @@ season,team_id,logo_type,logo_host,logo_link_id,status,file,sha256
 2025,23,VECTOR,g.espncdn.com,5fa954f83bc2764e,ok,7b4bb0461fd8205b.svg,7b4bb0461fd8205b71759992ee6f0e51ca6d612aa723f54c04415ee7add15cd1
 2025,24,VECTOR,g.espncdn.com,5446124ff2513023,ok,18700b004e4a9f90.svg,18700b004e4a9f9001de1a37fdb2af0ae3c243e3ccda6c98a8307d64af257119
 2025,25,VECTOR,g.espncdn.com,57c4be676963a05a,ok,90169c03d7718414.svg,90169c03d7718414fb63ed551b37633d271b0245911378307b1f21fab736efc5
-2026,1,CUSTOM_VALID,th486.photobucket.com,ec926528bbe034fe,http 403,,
+2026,1,CUSTOM_VALID,th486.photobucket.com,ec926528bbe034fe,ok,1a3d3e36a2cc19ff.jpg,1a3d3e36a2cc19ff0b48c41803edcfde7df4e6456be2c1d5bb853c40163ac197
 2026,4,,,,no logo,,
 2026,8,CUSTOM_VALID,pbs.twimg.com,537dbf334da0233e,ok,041e64d752895100.jpg,041e64d7528951000fb6eece27df98da33ee772ca8b3f1da1802b3fa1221b9a3
 2026,9,CUSTOM_VALID,www.countryuniverse.net,46e42492ea148b85,ok,673263aae03bd82b.jpg,673263aae03bd82bbdbf894590a64c0ffe3f2392c3f5e7db037ab877d37550fa

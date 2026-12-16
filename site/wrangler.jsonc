@@ -1,0 +1,7 @@
+// Cloudflare Workers: serves the built static site (dist/) as-is; no server code.
+// Cloudflare builds on every push to main: root "site", build "npm run build", deploy "npx wrangler deploy".
+{
+  "name": "fantasy-football-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
