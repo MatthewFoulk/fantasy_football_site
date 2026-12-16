@@ -29,9 +29,8 @@ PROBES = {
 
 
 def main(seasons, probes):
-    league_id, cookies = load_credentials()
-    client = EspnClient(league_id, cookies)
     for season in seasons:
+        client = EspnClient(*load_credentials(season))  # some seasons need another manager's cookies
         for name in probes:
             views, period, flt = PROBES[name]
             try:
