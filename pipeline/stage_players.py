@@ -4,13 +4,15 @@ Writes:
   player_weeks.csv       every rostered player, every week: slot, points, projection
   draft_picks.csv        every draft pick, every season
   transactions.csv       adds, drops, waiver claims (with bids), accepted trades
-  free_agent_weeks.csv   top unrostered players each week (current season only)
-  activity.csv           timestamped moves incl. lineup changes (current season only)
-  team_name_changes.csv  team name / abbreviation changes (current season only)
+  free_agent_weeks.csv   top unrostered players each week (saved from the current season on)
+  activity.csv           timestamped moves incl. lineup changes (saved from the current season on)
+  team_name_changes.csv  team name / abbreviation changes (saved from the current season on)
   player_cards.csv       ESPN ownership %, rankings, injury status (latest snapshot)
 
 Kept out on purpose: chat, ESPN usernames/account IDs, owner-assignment events,
 trade proposals and declines, and ESPN's written player outlooks (ESPN's content).
+
+Seasons with no raw data on this machine keep their committed rows (see config.write_staged).
 
 Usage:  python pipeline/stage_players.py
 """
@@ -20,7 +22,7 @@ from datetime import datetime, timezone
 import pandas as pd
 from espn_api.football.constant import POSITION_MAP, PRO_TEAM_MAP
 
-from config import ESPN_DIR, RAW_ESPN, all_seasons, current_season
+from config import ESPN_DIR, RAW_ESPN, current_season, seasons_with_raw, write_staged
 from espn_client import load_raw_gz
 
 # ESPN's defaultPositionId (a player's position) is not the same code as a lineup slot
@@ -183,7 +185,8 @@ def player_cards(season):
 def main():
     out = {k: [] for k in ("player_weeks", "draft_picks", "transactions", "free_agent_weeks",
                            "activity", "team_name_changes", "player_cards")}
-    for season in all_seasons():
+    staged = seasons_with_raw("rosters")  # other seasons keep their committed rows
+    for season in staged:
         weeks = player_weeks(season)
         names = player_names(weeks)
         out["player_weeks"] += weeks
@@ -197,8 +200,7 @@ def main():
             out["team_name_changes"] += renames
             out["player_cards"] += player_cards(season)
     for name, rows in out.items():
-        pd.DataFrame(rows).to_csv(ESPN_DIR / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
-        print(f"data/espn/{name}.csv: {len(rows):,} rows")
+        print(f"data/espn/{name}.csv: {write_staged(name, rows, staged):,} rows")
 
 
 if __name__ == "__main__":

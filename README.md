@@ -69,6 +69,20 @@ One-time steps (already done; their outputs are committed):
 Priority when sources disagree: manual > ESPN > spreadsheet. See
 [docs/data-repair-guide.md](docs/data-repair-guide.md).
 
+## Weekly update (GitHub Actions)
+
+[.github/workflows/weekly-update.yml](.github/workflows/weekly-update.yml) runs every Tuesday
+(after Monday night's game) and Thursday (ESPN stat corrections), or by hand from the
+Actions tab. It fetches the current season, runs the whole pipeline and its data checks,
+checks that the site builds, and commits any changes; the site host redeploys from that commit.
+
+- GitHub's servers have no raw data, so only the current season is re-staged; every
+  earlier season keeps its committed rows (`write_staged` in `pipeline/config.py`).
+- Needs three repository secrets: `ESPN_LEAGUE_ID`, `ESPN_S2`, `ESPN_SWID`. ESPN cookies
+  expire eventually; when the run starts failing on HTTP 401, copy fresh ones from
+  espn.com into the secrets.
+- A failed run sends GitHub's usual failure email and commits nothing.
+
 ## Day 1 spike
 
 ```

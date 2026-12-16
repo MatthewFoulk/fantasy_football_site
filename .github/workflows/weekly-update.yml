@@ -1,0 +1,88 @@
+# Weekly update: pull the current season from ESPN, rebuild the data and the model,
+# check that the site still builds, and commit any changes. The site host rebuilds the
+# public site from each new commit.
+#
+# Only the current season is fetched: GitHub's servers have no raw data, and the staging
+# scripts keep every earlier season's committed rows (see pipeline/config.py write_staged).
+#
+# Secrets (Settings > Secrets and variables > Actions): ESPN_LEAGUE_ID, ESPN_S2, ESPN_SWID.
+# GitHub hides secret values in the logs. Run it by hand from the Actions tab
+# (Run workflow) at any time.
+
+name: Weekly update
+
+on:
+  schedule:
+    - cron: "0 11 * * 2"   # Tuesday 11:00 UTC (6-7am Eastern), after Monday night's game
+    - cron: "0 11 * * 4"   # Thursday 11:00 UTC: picks up ESPN's stat corrections
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Fetch the current season from ESPN
+        env:
+          ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: |
+          python pipeline/fetch_espn.py
+          python pipeline/fetch_players.py
+          python pipeline/fetch_projections.py
+
+      - name: Stage, build the database and run its checks
+        env:
+          ESPN_LEAGUE_ID: ${{ secrets.ESPN_LEAGUE_ID }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        run: |
+          python pipeline/stage_espn.py
+          python pipeline/stage_players.py
+          python pipeline/fetch_logos.py
+          python pipeline/build_db.py
+          python pipeline/model_projections.py
+          python pipeline/export_site.py
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Check that the site builds
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit the new data
+        run: |
+          git add data/espn data/model site/src/data
+          if git diff --cached --quiet; then
+            echo "No changes this week."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Weekly data update $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push

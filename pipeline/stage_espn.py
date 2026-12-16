@@ -17,7 +17,7 @@ import json
 import pandas as pd
 from espn_api.football.constant import PLAYER_STATS_MAP, POSITION_MAP
 
-from config import ESPN_DIR, RAW_ESPN, all_seasons, current_season
+from config import ESPN_DIR, RAW_ESPN, current_season, seasons_with_raw, write_staged
 
 # ESPN changed how it stores manual adjustments: in older seasons totalPoints excludes
 # the adjustment, in newer seasons it includes it. Verified for 2011 (excluded) and
@@ -141,13 +141,14 @@ def stage_playoff_odds():
 def main():
     ESPN_DIR.mkdir(parents=True, exist_ok=True)
     games, teams, settings = [], [], []
-    for season in all_seasons():
+    staged = seasons_with_raw("league.json")  # other seasons keep their committed rows
+    for season in staged:
         games += stage_games(season)
         teams += stage_team_seasons(season)
         settings.append(stage_settings(season))
+    print(f"staging seasons {staged[0]}-{staged[-1]}" if len(staged) > 1 else f"staging season {staged[0]}")
     for name, rows in (("games", games), ("team_seasons", teams), ("settings", settings)):
-        pd.DataFrame(rows).to_csv(ESPN_DIR / f"{name}.csv", index=False, encoding="utf-8", lineterminator="\n")
-        print(f"data/espn/{name}.csv: {len(rows)} rows")
+        print(f"data/espn/{name}.csv: {write_staged(name, rows, staged)} rows")
     odds = stage_playoff_odds()
     if not odds.empty:
         odds.to_csv(ESPN_DIR / "playoff_odds.csv", index=False, encoding="utf-8", lineterminator="\n")

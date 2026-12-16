@@ -61,13 +61,13 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-12-09T13:44:18.748000+00:00,lineup move,18,4243331,Cade Otton,BE,TE,
 2026,2026-12-09T13:44:10.130000+00:00,free agent added,18,4243331,Cade Otton,,,
 2026,2026-12-09T13:44:10.130000+00:00,dropped,18,4040761,Devin Singletary,,,
-2026,2026-12-09T08:46:11.949000+00:00,waiver claim,21,4912274,Sione Vaki,,,6.0
+2026,2026-12-09T08:46:11.949000+00:00,waiver claim,21,4912274,Sione Vaki,,,6
 2026,2026-12-09T08:46:11.949000+00:00,dropped,21,4035538,David Montgomery,,,
 2026,2026-12-09T08:46:11.949000+00:00,dropped,22,4697815,Rachaad White,,,
-2026,2026-12-09T08:46:11.949000+00:00,waiver claim,22,4568490,RJ Harvey,,,1.0
-2026,2026-12-09T08:46:11.949000+00:00,waiver claim,21,4432762,Shedeur Sanders,,,4.0
+2026,2026-12-09T08:46:11.949000+00:00,waiver claim,22,4568490,RJ Harvey,,,1
+2026,2026-12-09T08:46:11.949000+00:00,waiver claim,21,4432762,Shedeur Sanders,,,4
 2026,2026-12-09T08:46:11.949000+00:00,dropped,21,5082424,Dominic Zvada,,,
-2026,2026-12-09T08:46:11.949000+00:00,waiver claim,1,15683,Justin Tucker,,,2.0
+2026,2026-12-09T08:46:11.949000+00:00,waiver claim,1,15683,Justin Tucker,,,2
 2026,2026-12-09T08:46:11.949000+00:00,dropped,1,4241464,Mac Jones,,,
 2026,2026-12-08T21:01:11.185000+00:00,lineup move,1,4372016,Jaylen Waddle,RB/WR,BE,
 2026,2026-12-08T21:01:11.185000+00:00,lineup move,1,4427366,Breece Hall,BE,RB/WR,
@@ -164,9 +164,9 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-12-02T11:13:29.392000+00:00,lineup move,15,3122840,Deshaun Watson,QB,BE,
 2026,2026-12-02T11:13:29.392000+00:00,lineup move,15,14880,Kirk Cousins,BE,QB,
 2026,2026-12-02T08:10:16.023000+00:00,dropped,17,4038941,Justin Herbert,,,
-2026,2026-12-02T08:10:16.023000+00:00,waiver claim,17,4576297,AJ Barner,,,1.0
+2026,2026-12-02T08:10:16.023000+00:00,waiver claim,17,4576297,AJ Barner,,,1
 2026,2026-12-02T08:10:16.023000+00:00,dropped,21,4362619,Chris Rodriguez Jr.,,,
-2026,2026-12-02T08:10:16.023000+00:00,waiver claim,21,5082424,Dominic Zvada,,,2.0
+2026,2026-12-02T08:10:16.023000+00:00,waiver claim,21,5082424,Dominic Zvada,,,2
 2026,2026-12-02T03:06:10.672000+00:00,lineup move,1,-16005,Browns D/ST,D/ST,BE,
 2026,2026-12-02T03:06:10.672000+00:00,lineup move,1,-16003,Bears D/ST,BE,D/ST,
 2026,2026-12-02T03:03:20.111000+00:00,lineup move,1,4242335,Jonathan Taylor,RB,BE,
@@ -218,7 +218,7 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-28T00:16:44.776000+00:00,dropped,1,4695883,Jalen Coker,,,
 2026,2026-11-27T19:09:48.323000+00:00,lineup move,11,4432620,Parker Washington,WR,BE,
 2026,2026-11-27T19:09:48.323000+00:00,lineup move,11,4262921,Justin Jefferson,BE,WR,
-2026,2026-11-27T08:58:45.805000+00:00,waiver claim,22,4431452,Drake Maye,,,1.0
+2026,2026-11-27T08:58:45.805000+00:00,waiver claim,22,4431452,Drake Maye,,,1
 2026,2026-11-27T08:58:45.805000+00:00,dropped,22,4371733,Kenny Gainwell,,,
 2026,2026-11-27T03:04:32.298000+00:00,lineup move,22,4371733,Kenny Gainwell,RB,BE,
 2026,2026-11-27T03:04:32.298000+00:00,lineup move,22,5081397,Dylan Sampson,BE,RB,
@@ -235,9 +235,9 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-26T12:50:50.338000+00:00,lineup move,4,4360248,Kyle Pitts Sr.,BE,TE,
 2026,2026-11-26T12:20:54.971000+00:00,lineup move,1,-16005,Browns D/ST,BE,D/ST,
 2026,2026-11-26T12:20:54.971000+00:00,lineup move,1,-16003,Bears D/ST,D/ST,BE,
-2026,2026-11-26T08:14:53.618000+00:00,waiver claim,17,4038941,Justin Herbert,,,1.0
+2026,2026-11-26T08:14:53.618000+00:00,waiver claim,17,4038941,Justin Herbert,,,1
 2026,2026-11-26T08:14:53.618000+00:00,dropped,17,4242512,Malik Willis,,,
-2026,2026-11-26T08:14:53.618000+00:00,waiver claim,21,4870653,KC Concepcion,,,2.0
+2026,2026-11-26T08:14:53.618000+00:00,waiver claim,21,4870653,KC Concepcion,,,2
 2026,2026-11-26T08:14:53.618000+00:00,dropped,21,4431452,Drake Maye,,,
 2026,2026-11-26T02:17:29.296000+00:00,dropped,24,4569587,Wan'Dale Robinson,,,
 2026,2026-11-26T02:17:29.296000+00:00,free agent added,24,4430539,Brenton Strange,,,
@@ -281,13 +281,13 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-25T14:03:30.406000+00:00,dropped,17,8439,Aaron Rodgers,,,
 2026,2026-11-25T14:03:30.406000+00:00,free agent added,17,3912547,Sam Darnold,,,
 2026,2026-11-25T08:57:25.107000+00:00,dropped,18,4696044,Kaelon Black,,,
-2026,2026-11-25T08:57:25.107000+00:00,waiver claim,18,4431268,Chimere Dike,,,5.0
-2026,2026-11-25T08:57:25.107000+00:00,waiver claim,11,4612826,Ladd McConkey,,,1.0
+2026,2026-11-25T08:57:25.107000+00:00,waiver claim,18,4431268,Chimere Dike,,,5
+2026,2026-11-25T08:57:25.107000+00:00,waiver claim,11,4612826,Ladd McConkey,,,1
 2026,2026-11-25T08:57:25.107000+00:00,dropped,11,4870653,KC Concepcion,,,
 2026,2026-11-25T08:57:25.107000+00:00,dropped,11,4038941,Justin Herbert,,,
-2026,2026-11-25T08:57:25.107000+00:00,waiver claim,11,4575131,Jacory Croskey-Merritt,,,3.0
+2026,2026-11-25T08:57:25.107000+00:00,waiver claim,11,4575131,Jacory Croskey-Merritt,,,3
 2026,2026-11-25T08:57:25.107000+00:00,dropped,18,-16009,Packers D/ST,,,
-2026,2026-11-25T08:57:25.107000+00:00,waiver claim,18,-16006,Cowboys D/ST,,,4.0
+2026,2026-11-25T08:57:25.107000+00:00,waiver claim,18,-16006,Cowboys D/ST,,,4
 2026,2026-11-24T18:54:06.713000+00:00,lineup move,4,4428331,Rashee Rice,RB/WR,BE,
 2026,2026-11-24T18:54:06.713000+00:00,lineup move,4,3042519,Aaron Jones Sr.,BE,RB/WR,
 2026,2026-11-24T18:50:54.019000+00:00,lineup move,4,4385690,Dalton Kincaid,BE,TE,
@@ -344,9 +344,9 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-19T12:25:16.913000+00:00,lineup move,17,4430878,Jaxon Smith-Njigba,WR,BE,
 2026,2026-11-19T12:25:16.913000+00:00,lineup move,17,16737,Mike Evans,BE,WR,
 2026,2026-11-19T08:47:21.185000+00:00,dropped,21,2473037,Jason Myers,,,
-2026,2026-11-19T08:47:21.185000+00:00,waiver claim,21,-16004,Bengals D/ST,,,2.0
+2026,2026-11-19T08:47:21.185000+00:00,waiver claim,21,-16004,Bengals D/ST,,,2
 2026,2026-11-19T08:47:21.185000+00:00,dropped,23,4432260,Matt Hibner,,,
-2026,2026-11-19T08:47:21.185000+00:00,waiver claim,23,2576925,Darren Waller,,,1.0
+2026,2026-11-19T08:47:21.185000+00:00,waiver claim,23,2576925,Darren Waller,,,1
 2026,2026-11-18T23:50:21.432000+00:00,lineup move,25,4360569,Jordan Mason,RB,BE,
 2026,2026-11-18T23:50:21.432000+00:00,lineup move,25,3916148,Tony Pollard,BE,RB,
 2026,2026-11-18T20:35:52.917000+00:00,free agent added,25,2985659,Wil Lutz,,,
@@ -371,18 +371,18 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-18T10:21:59.369000+00:00,lineup move,23,4432260,Matt Hibner,BE,TE,
 2026,2026-11-18T10:21:48.505000+00:00,lineup move,23,4047646,A.J. Brown,RB/WR,BE,
 2026,2026-11-18T10:21:48.505000+00:00,lineup move,23,3915416,DJ Moore,BE,RB/WR,
-2026,2026-11-18T08:43:03.449000+00:00,waiver claim,22,-16008,Lions D/ST,,,2.0
+2026,2026-11-18T08:43:03.449000+00:00,waiver claim,22,-16008,Lions D/ST,,,2
 2026,2026-11-18T08:43:03.449000+00:00,dropped,22,4569682,Audric Estime,,,
 2026,2026-11-18T08:43:03.449000+00:00,dropped,15,4428718,Tre Tucker,,,
-2026,2026-11-18T08:43:03.449000+00:00,waiver claim,15,4430656,Myles Price,,,4.0
+2026,2026-11-18T08:43:03.449000+00:00,waiver claim,15,4430656,Myles Price,,,4
 2026,2026-11-18T08:43:03.449000+00:00,dropped,21,4431431,Corey Kiner,,,
-2026,2026-11-18T08:43:03.449000+00:00,waiver claim,21,4837248,Fernando Mendoza,,,6.0
+2026,2026-11-18T08:43:03.449000+00:00,waiver claim,21,4837248,Fernando Mendoza,,,6
 2026,2026-11-18T08:43:03.449000+00:00,dropped,21,-16004,Bengals D/ST,,,
-2026,2026-11-18T08:43:03.449000+00:00,waiver claim,21,3124679,Jason Sanders,,,8.0
+2026,2026-11-18T08:43:03.449000+00:00,waiver claim,21,3124679,Jason Sanders,,,8
 2026,2026-11-18T08:43:03.449000+00:00,dropped,21,2576925,Darren Waller,,,
-2026,2026-11-18T08:43:03.449000+00:00,waiver claim,21,4035538,David Montgomery,,,1.0
+2026,2026-11-18T08:43:03.449000+00:00,waiver claim,21,4035538,David Montgomery,,,1
 2026,2026-11-18T08:43:03.449000+00:00,dropped,15,5082424,Dominic Zvada,,,
-2026,2026-11-18T08:43:03.449000+00:00,waiver claim,15,4686422,Xavier Hutchinson,,,7.0
+2026,2026-11-18T08:43:03.449000+00:00,waiver claim,15,4686422,Xavier Hutchinson,,,7
 2026,2026-11-18T03:21:04.031000+00:00,lineup move,15,4685512,Jadarian Price,RB/WR,BE,
 2026,2026-11-18T03:21:04.031000+00:00,lineup move,15,4431299,Rome Odunze,BE,RB/WR,
 2026,2026-11-18T03:11:50.756000+00:00,lineup move,15,14880,Kirk Cousins,QB,BE,
@@ -435,7 +435,7 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-12T13:37:53.181000+00:00,lineup move,23,4241985,J.K. Dobbins,RB,BE,
 2026,2026-11-12T12:13:50.501000+00:00,dropped,17,3912547,Sam Darnold,,,
 2026,2026-11-12T12:13:50.501000+00:00,free agent added,17,8439,Aaron Rodgers,,,
-2026,2026-11-12T08:31:09.447000+00:00,waiver claim,11,4430539,Brenton Strange,,,1.0
+2026,2026-11-12T08:31:09.447000+00:00,waiver claim,11,4430539,Brenton Strange,,,1
 2026,2026-11-12T08:31:09.447000+00:00,dropped,11,4570037,Terrance Ferguson,,,
 2026,2026-11-12T02:01:10.764000+00:00,free agent added,1,4038815,Rico Dowdle,,,
 2026,2026-11-12T02:01:10.764000+00:00,dropped,1,4599739,Kendre Miller,,,
@@ -479,18 +479,18 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-11T12:14:54.064000+00:00,lineup move,22,4241478,DeVonta Smith,RB/WR,BE,
 2026,2026-11-11T12:14:54.064000+00:00,lineup move,22,4612826,Ladd McConkey,BE,RB/WR,
 2026,2026-11-11T08:01:05.213000+00:00,dropped,21,4430539,Brenton Strange,,,
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,21,4431431,Corey Kiner,,,3.0
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,18,-16009,Packers D/ST,,,12.0
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,21,4431431,Corey Kiner,,,3
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,18,-16009,Packers D/ST,,,12
 2026,2026-11-11T08:01:05.213000+00:00,dropped,18,-16018,Saints D/ST,,,
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,21,4685720,Bryce Young,,,4.0
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,21,4685720,Bryce Young,,,4
 2026,2026-11-11T08:01:05.213000+00:00,dropped,21,8439,Aaron Rodgers,,,
 2026,2026-11-11T08:01:05.213000+00:00,dropped,9,4032473,Rashid Shaheed,,,
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,9,4430802,Darnell Washington,,,11.0
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,9,4430802,Darnell Washington,,,11
 2026,2026-11-11T08:01:05.213000+00:00,dropped,22,3116365,Mark Andrews,,,
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,22,3929645,Juwan Johnson,,,6.0
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,21,4837248,Fernando Mendoza,,,9.0
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,22,3929645,Juwan Johnson,,,6
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,21,4837248,Fernando Mendoza,,,9
 2026,2026-11-11T08:01:05.213000+00:00,dropped,21,4569559,Devaughn Vele,,,
-2026,2026-11-11T08:01:05.213000+00:00,waiver claim,25,4429059,Woody Marks,,,1.0
+2026,2026-11-11T08:01:05.213000+00:00,waiver claim,25,4429059,Woody Marks,,,1
 2026,2026-11-11T02:49:47.657000+00:00,lineup move,25,3916387,Lamar Jackson,BE,IR,
 2026,2026-11-11T02:49:42.029000+00:00,dropped,-1,4697745,Tyler Loop,,,
 2026,2026-11-10T22:47:30.950000+00:00,lineup move,15,4360761,Michael Wilson,BE,IR,
@@ -601,15 +601,15 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-11-04T13:58:23.668000+00:00,lineup move,18,4596448,Bucky Irving,BE,RB/WR,
 2026,2026-11-04T13:58:23.668000+00:00,lineup move,18,4239993,Tee Higgins,RB/WR,BE,
 2026,2026-11-04T08:19:59.752000+00:00,dropped,15,4870847,Ja'Kobi Lane,,,
-2026,2026-11-04T08:19:59.752000+00:00,waiver claim,15,4685512,Jadarian Price,,,4.0
+2026,2026-11-04T08:19:59.752000+00:00,waiver claim,15,4685512,Jadarian Price,,,4
 2026,2026-11-04T08:19:59.752000+00:00,dropped,18,-16021,Eagles D/ST,,,
-2026,2026-11-04T08:19:59.752000+00:00,waiver claim,18,-16018,Saints D/ST,,,6.0
-2026,2026-11-04T08:19:59.752000+00:00,waiver claim,15,4426338,Bo Nix,,,3.0
+2026,2026-11-04T08:19:59.752000+00:00,waiver claim,18,-16018,Saints D/ST,,,6
+2026,2026-11-04T08:19:59.752000+00:00,waiver claim,15,4426338,Bo Nix,,,3
 2026,2026-11-04T08:19:59.752000+00:00,dropped,15,2578570,Jacoby Brissett,,,
 2026,2026-11-04T08:19:59.752000+00:00,dropped,11,-16001,Falcons D/ST,,,
-2026,2026-11-04T08:19:59.752000+00:00,waiver claim,11,4597500,Adonai Mitchell,,,2.0
+2026,2026-11-04T08:19:59.752000+00:00,waiver claim,11,4597500,Adonai Mitchell,,,2
 2026,2026-11-04T08:19:59.752000+00:00,dropped,15,4241474,Brian Robinson Jr.,,,
-2026,2026-11-04T08:19:59.752000+00:00,waiver claim,15,5082424,Dominic Zvada,,,1.0
+2026,2026-11-04T08:19:59.752000+00:00,waiver claim,15,5082424,Dominic Zvada,,,1
 2026,2026-11-03T22:12:32.173000+00:00,lineup move,11,-16034,Texans D/ST,BE,D/ST,
 2026,2026-11-03T22:12:32.173000+00:00,lineup move,11,-16001,Falcons D/ST,D/ST,BE,
 2026,2026-11-03T20:18:34.838000+00:00,lineup move,18,4595348,Malik Nabers,RB/WR,WR,
@@ -707,13 +707,13 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-28T11:37:21.212000+00:00,lineup move,21,-16004,Bengals D/ST,BE,D/ST,
 2026,2026-10-28T11:37:15.310000+00:00,free agent added,21,-16004,Bengals D/ST,,,
 2026,2026-10-28T11:37:15.310000+00:00,dropped,21,4586312,Jaylin Noel,,,
-2026,2026-10-28T07:31:38.790000+00:00,waiver claim,9,-16030,Jaguars D/ST,,,5.0
+2026,2026-10-28T07:31:38.790000+00:00,waiver claim,9,-16030,Jaguars D/ST,,,5
 2026,2026-10-28T07:31:38.790000+00:00,dropped,9,-16018,Saints D/ST,,,
-2026,2026-10-28T07:31:38.790000+00:00,waiver claim,17,4242512,Malik Willis,,,2.0
+2026,2026-10-28T07:31:38.790000+00:00,waiver claim,17,4242512,Malik Willis,,,2
 2026,2026-10-28T07:31:38.790000+00:00,dropped,17,4685201,Tanner McKee,,,
 2026,2026-10-28T07:31:38.790000+00:00,dropped,18,-16010,Titans D/ST,,,
-2026,2026-10-28T07:31:38.790000+00:00,waiver claim,18,-16023,Steelers D/ST,,,1.0
-2026,2026-10-28T07:31:38.790000+00:00,waiver claim,4,3917232,Tyler Bass,,,3.0
+2026,2026-10-28T07:31:38.790000+00:00,waiver claim,18,-16023,Steelers D/ST,,,1
+2026,2026-10-28T07:31:38.790000+00:00,waiver claim,4,3917232,Tyler Bass,,,3
 2026,2026-10-28T07:31:38.790000+00:00,dropped,4,-16008,Lions D/ST,,,
 2026,2026-10-27T22:56:36.339000+00:00,lineup move,4,-16008,Lions D/ST,D/ST,BE,
 2026,2026-10-27T22:56:36.339000+00:00,lineup move,4,-16014,Rams D/ST,BE,D/ST,
@@ -813,10 +813,10 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-22T10:53:43.785000+00:00,lineup move,23,4595342,Oronde Gadsden,TE,BE,
 2026,2026-10-22T10:53:19.289000+00:00,lineup move,23,4374302,Amon-Ra St. Brown,BE,WR,
 2026,2026-10-22T10:53:19.289000+00:00,lineup move,23,3915416,DJ Moore,WR,BE,
-2026,2026-10-22T07:39:46.531000+00:00,waiver claim,11,-16034,Texans D/ST,,,1.0
+2026,2026-10-22T07:39:46.531000+00:00,waiver claim,11,-16034,Texans D/ST,,,1
 2026,2026-10-22T07:39:46.531000+00:00,dropped,11,-16029,Panthers D/ST,,,
 2026,2026-10-22T07:39:46.531000+00:00,dropped,11,4575131,Jacory Croskey-Merritt,,,
-2026,2026-10-22T07:39:46.531000+00:00,waiver claim,11,5082424,Dominic Zvada,,,2.0
+2026,2026-10-22T07:39:46.531000+00:00,waiver claim,11,5082424,Dominic Zvada,,,2
 2026,2026-10-22T01:13:24.852000+00:00,lineup move,25,4360423,Michael Penix Jr.,QB,BE,
 2026,2026-10-22T01:13:24.852000+00:00,lineup move,25,3046779,Jared Goff,BE,QB,
 2026,2026-10-22T01:13:05.097000+00:00,lineup move,25,4361411,Pat Freiermuth,BE,TE,
@@ -855,14 +855,14 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-21T10:01:18.436000+00:00,lineup move,11,4880281,Jordyn Tyson,BE,IR,
 2026,2026-10-21T08:57:33.383000+00:00,dropped,1,-16028,Commanders D/ST,,,
 2026,2026-10-21T08:57:33.383000+00:00,free agent added,1,-16005,Browns D/ST,,,
-2026,2026-10-21T07:31:49.007000+00:00,waiver claim,14,4568263,Ryan Fitzgerald,,,4.0
-2026,2026-10-21T07:31:49.007000+00:00,waiver claim,15,2578570,Jacoby Brissett,,,5.0
+2026,2026-10-21T07:31:49.007000+00:00,waiver claim,14,4568263,Ryan Fitzgerald,,,4
+2026,2026-10-21T07:31:49.007000+00:00,waiver claim,15,2578570,Jacoby Brissett,,,5
 2026,2026-10-21T07:31:49.007000+00:00,dropped,15,3122840,Deshaun Watson,,,
 2026,2026-10-21T07:31:49.007000+00:00,dropped,11,4360238,Dameon Pierce,,,
-2026,2026-10-21T07:31:49.007000+00:00,waiver claim,11,4880281,Jordyn Tyson,,,2.0
+2026,2026-10-21T07:31:49.007000+00:00,waiver claim,11,4880281,Jordyn Tyson,,,2
 2026,2026-10-21T07:31:49.007000+00:00,dropped,21,4429023,MarShawn Lloyd,,,
-2026,2026-10-21T07:31:49.007000+00:00,waiver claim,21,4723820,Omar Cooper Jr.,,,1.0
-2026,2026-10-21T07:31:49.007000+00:00,waiver claim,18,4433970,J.J. McCarthy,,,3.0
+2026,2026-10-21T07:31:49.007000+00:00,waiver claim,21,4723820,Omar Cooper Jr.,,,1
+2026,2026-10-21T07:31:49.007000+00:00,waiver claim,18,4433970,J.J. McCarthy,,,3
 2026,2026-10-21T07:31:49.007000+00:00,dropped,18,5082424,Dominic Zvada,,,
 2026,2026-10-21T02:25:28.375000+00:00,lineup move,11,4047365,Josh Jacobs,BE,RB,
 2026,2026-10-21T02:25:28.375000+00:00,lineup move,11,4362238,Chase Brown,RB,BE,
@@ -1022,18 +1022,18 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-14T09:51:32.057000+00:00,lineup move,11,4870808,Jeremiyah Love,RB/WR,RB,
 2026,2026-10-14T09:51:20.126000+00:00,lineup move,11,4248528,Christian Watson,BE,WR,
 2026,2026-10-14T09:51:20.126000+00:00,lineup move,11,4262921,Justin Jefferson,WR,BE,
-2026,2026-10-14T07:48:38.298000+00:00,waiver claim,21,4429023,MarShawn Lloyd,,,7.0
+2026,2026-10-14T07:48:38.298000+00:00,waiver claim,21,4429023,MarShawn Lloyd,,,7
 2026,2026-10-14T07:48:38.298000+00:00,dropped,21,4431545,Will Shipley,,,
-2026,2026-10-14T07:48:38.298000+00:00,waiver claim,4,-16014,Rams D/ST,,,4.0
+2026,2026-10-14T07:48:38.298000+00:00,waiver claim,4,-16014,Rams D/ST,,,4
 2026,2026-10-14T07:48:38.298000+00:00,dropped,4,4697815,Rachaad White,,,
-2026,2026-10-14T07:48:38.298000+00:00,waiver claim,21,4430539,Brenton Strange,,,3.0
+2026,2026-10-14T07:48:38.298000+00:00,waiver claim,21,4430539,Brenton Strange,,,3
 2026,2026-10-14T07:48:38.298000+00:00,dropped,21,2973405,Kalif Raymond,,,
 2026,2026-10-14T07:48:38.298000+00:00,dropped,18,4360234,Evan McPherson,,,
-2026,2026-10-14T07:48:38.298000+00:00,waiver claim,18,5082424,Dominic Zvada,,,8.0
-2026,2026-10-14T07:48:38.298000+00:00,waiver claim,15,3046439,Hunter Henry,,,2.0
+2026,2026-10-14T07:48:38.298000+00:00,waiver claim,18,5082424,Dominic Zvada,,,8
+2026,2026-10-14T07:48:38.298000+00:00,waiver claim,15,3046439,Hunter Henry,,,2
 2026,2026-10-14T07:48:38.298000+00:00,dropped,15,5083315,Kenyon Sadiq,,,
 2026,2026-10-14T07:48:38.298000+00:00,dropped,9,4426338,Bo Nix,,,
-2026,2026-10-14T07:48:38.298000+00:00,waiver claim,9,4608686,Kyle Monangai,,,1.0
+2026,2026-10-14T07:48:38.298000+00:00,waiver claim,9,4608686,Kyle Monangai,,,1
 2026,2026-10-14T02:46:10.241000+00:00,lineup move,15,4360761,Michael Wilson,RB/WR,BE,
 2026,2026-10-14T02:46:10.241000+00:00,lineup move,15,4887558,Emanuel Wilson,BE,RB/WR,
 2026,2026-10-14T02:46:02.398000+00:00,lineup move,15,4361370,Chris Olave,RB/WR,WR,
@@ -1091,10 +1091,10 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-09T11:15:03.054000+00:00,lineup move,15,4832800,Denzel Boston,WR,BE,
 2026,2026-10-09T11:09:24.861000+00:00,lineup move,15,4361370,Chris Olave,WR,RB/WR,
 2026,2026-10-09T11:09:24.861000+00:00,lineup move,15,4832800,Denzel Boston,RB/WR,WR,
-2026,2026-10-08T07:34:56.907000+00:00,waiver claim,21,4569559,Devaughn Vele,,,2.0
+2026,2026-10-08T07:34:56.907000+00:00,waiver claim,21,4569559,Devaughn Vele,,,2
 2026,2026-10-08T07:34:56.907000+00:00,dropped,21,4032473,Rashid Shaheed,,,
 2026,2026-10-08T07:34:56.907000+00:00,dropped,11,-16009,Packers D/ST,,,
-2026,2026-10-08T07:34:56.907000+00:00,waiver claim,11,-16005,Browns D/ST,,,1.0
+2026,2026-10-08T07:34:56.907000+00:00,waiver claim,11,-16005,Browns D/ST,,,1
 2026,2026-10-08T00:24:28.432000+00:00,lineup move,25,15847,Travis Kelce,TE,BE,
 2026,2026-10-08T00:24:28.432000+00:00,lineup move,25,4361411,Pat Freiermuth,BE,TE,
 2026,2026-10-08T00:24:18.430000+00:00,free agent added,25,4361411,Pat Freiermuth,,,
@@ -1126,15 +1126,15 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-07T11:12:01.241000+00:00,traded,22,16800,Davante Adams,,,
 2026,2026-10-07T11:12:01.241000+00:00,traded,15,4360761,Michael Wilson,,,
 2026,2026-10-07T11:12:01.241000+00:00,traded,15,4832800,Denzel Boston,,,
-2026,2026-10-07T07:32:30.930000+00:00,waiver claim,21,4036133,T.J. Hockenson,,,4.0
+2026,2026-10-07T07:32:30.930000+00:00,waiver claim,21,4036133,T.J. Hockenson,,,4
 2026,2026-10-07T07:32:30.930000+00:00,dropped,21,4682745,Jaylen Wright,,,
-2026,2026-10-07T07:32:30.930000+00:00,waiver claim,21,-16007,Broncos D/ST,,,6.0
+2026,2026-10-07T07:32:30.930000+00:00,waiver claim,21,-16007,Broncos D/ST,,,6
 2026,2026-10-07T07:32:30.930000+00:00,dropped,21,-16005,Browns D/ST,,,
-2026,2026-10-07T07:32:30.930000+00:00,waiver claim,15,4430539,Brenton Strange,,,1.0
+2026,2026-10-07T07:32:30.930000+00:00,waiver claim,15,4430539,Brenton Strange,,,1
 2026,2026-10-07T07:32:30.930000+00:00,dropped,15,15864,Geno Smith,,,
-2026,2026-10-07T07:32:30.930000+00:00,waiver claim,22,4249087,Matt Gay,,,2.0
+2026,2026-10-07T07:32:30.930000+00:00,waiver claim,22,4249087,Matt Gay,,,2
 2026,2026-10-07T07:32:30.930000+00:00,dropped,21,2576980,Marcus Mariota,,,
-2026,2026-10-07T07:32:30.930000+00:00,waiver claim,21,4032473,Rashid Shaheed,,,3.0
+2026,2026-10-07T07:32:30.930000+00:00,waiver claim,21,4032473,Rashid Shaheed,,,3
 2026,2026-10-07T00:43:49.321000+00:00,dropped,-1,4683062,Xavier Worthy,,,
 2026,2026-10-07T00:43:18.245000+00:00,lineup move,22,3121023,Dallas Goedert,TE,BE,
 2026,2026-10-07T00:43:18.245000+00:00,lineup move,22,3116365,Mark Andrews,BE,TE,
@@ -1181,7 +1181,7 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-10-01T10:49:46.675000+00:00,lineup move,22,4612826,Ladd McConkey,RB/WR,BE,
 2026,2026-10-01T10:49:46.675000+00:00,lineup move,22,4360761,Michael Wilson,BE,RB/WR,
 2026,2026-10-01T07:20:58.783000+00:00,dropped,21,3052587,Baker Mayfield,,,
-2026,2026-10-01T07:20:58.783000+00:00,waiver claim,21,4431452,Drake Maye,,,1.0
+2026,2026-10-01T07:20:58.783000+00:00,waiver claim,21,4431452,Drake Maye,,,1
 2026,2026-09-30T14:05:11.141000+00:00,lineup move,9,4685247,Braelon Allen,BE,RB/WR,
 2026,2026-09-30T14:05:11.141000+00:00,lineup move,9,2976212,Stefon Diggs,RB/WR,BE,
 2026,2026-09-30T13:45:41.287000+00:00,free agent added,21,4682745,Jaylen Wright,,,
@@ -1193,30 +1193,30 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-09-30T11:09:50.667000+00:00,lineup move,22,4360761,Michael Wilson,BE,RB/WR,
 2026,2026-09-30T11:09:50.667000+00:00,lineup move,22,4832800,Denzel Boston,RB/WR,BE,
 2026,2026-09-30T07:49:14.682000+00:00,dropped,15,4373626,Tyler Allgeier,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,4241474,Brian Robinson Jr.,,,10.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,4241474,Brian Robinson Jr.,,,10
 2026,2026-09-30T07:49:14.682000+00:00,dropped,15,4431452,Drake Maye,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,15864,Geno Smith,,,13.0
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,17,-16002,Bills D/ST,,,8.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,15864,Geno Smith,,,13
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,17,-16002,Bills D/ST,,,8
 2026,2026-09-30T07:49:14.682000+00:00,dropped,17,3924327,Drew Lock,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,8,4569603,Malik Washington,,,5.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,8,4569603,Malik Washington,,,5
 2026,2026-09-30T07:49:14.682000+00:00,dropped,8,4429023,MarShawn Lloyd,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,22,4360761,Michael Wilson,,,2.0
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,11,2578570,Jacoby Brissett,,,11.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,22,4360761,Michael Wilson,,,2
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,11,2578570,Jacoby Brissett,,,11
 2026,2026-09-30T07:49:14.682000+00:00,dropped,11,4569559,Devaughn Vele,,,
 2026,2026-09-30T07:49:14.682000+00:00,dropped,15,2473037,Jason Myers,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,4571557,Spencer Shrader,,,15.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,4571557,Spencer Shrader,,,15
 2026,2026-09-30T07:49:14.682000+00:00,dropped,23,-16007,Broncos D/ST,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,23,4241985,J.K. Dobbins,,,12.0
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,5083315,Kenyon Sadiq,,,6.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,23,4241985,J.K. Dobbins,,,12
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,15,5083315,Kenyon Sadiq,,,6
 2026,2026-09-30T07:49:14.682000+00:00,dropped,15,4036133,T.J. Hockenson,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,9,4711533,Ollie Gordon II,,,4.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,9,4711533,Ollie Gordon II,,,4
 2026,2026-09-30T07:49:14.682000+00:00,dropped,9,4702555,Jonah Coleman,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,21,2576980,Marcus Mariota,,,20.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,21,2576980,Marcus Mariota,,,20
 2026,2026-09-30T07:49:14.682000+00:00,dropped,21,4038941,Justin Herbert,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,8,3917792,Daniel Jones,,,9.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,8,3917792,Daniel Jones,,,9
 2026,2026-09-30T07:49:14.682000+00:00,dropped,8,4361529,Isiah Pacheco,,,
 2026,2026-09-30T07:49:14.682000+00:00,dropped,9,4429160,De'Von Achane,,,
-2026,2026-09-30T07:49:14.682000+00:00,waiver claim,9,4685247,Braelon Allen,,,1.0
+2026,2026-09-30T07:49:14.682000+00:00,waiver claim,9,4685247,Braelon Allen,,,1
 2026,2026-09-30T02:35:46.925000+00:00,lineup move,15,-16034,Texans D/ST,D/ST,BE,
 2026,2026-09-30T02:35:46.925000+00:00,lineup move,15,-16016,Vikings D/ST,BE,D/ST,
 2026,2026-09-30T02:35:29.184000+00:00,lineup move,15,14880,Kirk Cousins,BE,QB,
@@ -1267,7 +1267,7 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-09-27T13:12:08.877000+00:00,lineup move,22,4429615,Zay Flowers,WR,BE,
 2026,2026-09-26T13:00:55.021000+00:00,free agent added,22,2969939,Jameis Winston,,,
 2026,2026-09-26T13:00:43.605000+00:00,dropped,-1,15818,Keenan Allen,,,
-2026,2026-09-26T07:36:31.213000+00:00,waiver claim,22,3121023,Dallas Goedert,,,1.0
+2026,2026-09-26T07:36:31.213000+00:00,waiver claim,22,3121023,Dallas Goedert,,,1
 2026,2026-09-25T22:44:51.814000+00:00,lineup move,22,4612826,Ladd McConkey,RB/WR,BE,
 2026,2026-09-25T22:44:51.814000+00:00,lineup move,22,4832800,Denzel Boston,BE,RB/WR,
 2026,2026-09-24T15:48:31.683000+00:00,lineup move,14,4569173,Rhamondre Stevenson,BE,RB/WR,
@@ -1284,7 +1284,7 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-09-24T09:22:24.760000+00:00,dropped,-1,4362249,Jayden Reed,,,
 2026,2026-09-24T09:22:03.918000+00:00,dropped,-1,3121023,Dallas Goedert,,,
 2026,2026-09-24T07:09:53.921000+00:00,dropped,9,4678008,Jonathon Brooks,,,
-2026,2026-09-24T07:09:53.921000+00:00,waiver claim,9,4426338,Bo Nix,,,1.0
+2026,2026-09-24T07:09:53.921000+00:00,waiver claim,9,4426338,Bo Nix,,,1
 2026,2026-09-23T20:25:06.244000+00:00,lineup move,11,4432620,Parker Washington,BE,WR,
 2026,2026-09-23T20:25:06.244000+00:00,lineup move,11,4685472,Tetairoa McMillan,WR,BE,
 2026,2026-09-23T20:24:57.616000+00:00,lineup move,11,4685472,Tetairoa McMillan,BE,WR,
@@ -1342,13 +1342,13 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-09-23T11:16:37.964000+00:00,lineup move,22,4685472,Tetairoa McMillan,RB/WR,BE,
 2026,2026-09-23T11:16:37.964000+00:00,lineup move,22,4612826,Ladd McConkey,BE,RB/WR,
 2026,2026-09-23T07:13:23.125000+00:00,dropped,15,4426338,Bo Nix,,,
-2026,2026-09-23T07:13:23.125000+00:00,waiver claim,15,14880,Kirk Cousins,,,5.0
+2026,2026-09-23T07:13:23.125000+00:00,waiver claim,15,14880,Kirk Cousins,,,5
 2026,2026-09-23T07:13:23.125000+00:00,dropped,9,-16007,Broncos D/ST,,,
-2026,2026-09-23T07:13:23.125000+00:00,waiver claim,9,-16004,Bengals D/ST,,,3.0
-2026,2026-09-23T07:13:23.125000+00:00,waiver claim,15,-16016,Vikings D/ST,,,2.0
+2026,2026-09-23T07:13:23.125000+00:00,waiver claim,9,-16004,Bengals D/ST,,,3
+2026,2026-09-23T07:13:23.125000+00:00,waiver claim,15,-16016,Vikings D/ST,,,2
 2026,2026-09-23T07:13:23.125000+00:00,dropped,15,-16030,Jaguars D/ST,,,
 2026,2026-09-23T07:13:23.125000+00:00,dropped,9,4429025,Quentin Johnston,,,
-2026,2026-09-23T07:13:23.125000+00:00,waiver claim,9,4428850,Dontayvion Wicks,,,1.0
+2026,2026-09-23T07:13:23.125000+00:00,waiver claim,9,4428850,Dontayvion Wicks,,,1
 2026,2026-09-22T20:09:54.721000+00:00,lineup move,11,3917315,Kyler Murray,BE,QB,
 2026,2026-09-22T20:09:54.721000+00:00,lineup move,11,3917792,Daniel Jones,QB,BE,
 2026,2026-09-22T18:08:14.286000+00:00,lineup move,24,4426502,Drake London,RB/WR,BE,
@@ -1423,7 +1423,7 @@ season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
 2026,2026-09-09T19:37:12.323000+00:00,free agent added,17,-16010,Titans D/ST,,,
 2026,2026-09-06T02:12:48.886000+00:00,free agent added,21,5083315,Kenyon Sadiq,,,
 2026,2026-09-06T02:11:51.046000+00:00,lineup move,21,4880281,Jordyn Tyson,BE,IR,
-2026,2026-09-05T07:03:30.440000+00:00,waiver claim,22,-16030,Jaguars D/ST,,,1.0
+2026,2026-09-05T07:03:30.440000+00:00,waiver claim,22,-16030,Jaguars D/ST,,,1
 2026,2026-09-04T11:19:05.405000+00:00,lineup move,22,4685512,Jadarian Price,RB/WR,BE,
 2026,2026-09-04T11:19:05.405000+00:00,lineup move,22,4612826,Ladd McConkey,BE,RB/WR,
 2026,2026-09-04T01:14:05.806000+00:00,lineup move,22,4685472,Tetairoa McMillan,RB/WR,BE,
