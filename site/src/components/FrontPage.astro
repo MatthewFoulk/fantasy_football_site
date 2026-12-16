@@ -154,9 +154,11 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   </div>
 
   <nav class="issue-nav bottom" aria-label="More issues">
-    {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span />}
-    <a href="/times/">All issues</a>
-    {next ? <a href={issueHref(next)}>Week {next.data.week} →</a> : <span />}
+    {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span class="muted">First issue</span>}
+    <span class="issue-nav-right">
+      {next && <a href={issueHref(next)}>Week {next.data.week} →</a>}
+      <a href="/times/">All issues ↗</a>
+    </span>
   </nav>
 </article>
 
