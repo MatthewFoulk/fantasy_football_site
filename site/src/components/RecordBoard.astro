@@ -7,9 +7,10 @@
 //            a stick-on letter hanging loose in the title. Never to be mistaken for an honor.
 import type { Record } from "../lib/records";
 
-interface Props { title: string; sub?: string; records: Record[]; id: string; colMin?: string; variant?: "wood" | "gold" | "shame" }
+interface Props { title: string; sub?: string; foot?: string; records: Record[]; id: string; colMin?: string; variant?: "wood" | "gold" | "shame" }
 // colMin: narrowest a column may get; smaller fits more columns per row
-const { title, sub, records, id, colMin = "320px", variant = "wood" } = Astro.props;
+// foot: a small, faint note under the board (fine print)
+const { title, sub, foot, records, id, colMin = "320px", variant = "wood" } = Astro.props;
 // shame: the title's last "a" hangs by one corner
 const fallen = variant === "shame" ? title.toLowerCase().lastIndexOf("a") : -1;
 const tilt = (i: number) => [-4, 3, -2, 5, -3, 2, -5, 4, -1][i % 9];
@@ -49,6 +50,7 @@ const tilt = (i: number) => [-4, 3, -2, 5, -3, 2, -5, 4, -1][i % 9];
       </section>
     ))}
   </div>
+  {foot && <p class="board-foot">{foot}</p>}
   {variant === "shame" && (
     <svg class="web" viewBox="0 0 80 80" aria-hidden="true">
       <g fill="none" stroke="rgb(235 232 222 / .45)" stroke-width=".8">
@@ -68,6 +70,8 @@ const tilt = (i: number) => [-4, 3, -2, 5, -3, 2, -5, 4, -1][i % 9];
   h2 { font-family: var(--font-varsity); font-weight: 400; text-align: center; font-size: clamp(1.5rem, 4vw, 2.4rem);
     color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
   .board-sub { text-align: center; font-family: var(--font-sans); font-size: .75rem; color: #d7c7a6; margin: .2rem 0 1.25rem; }
+  h2 + .records { margin-top: 1.25rem; }
+  .board-foot { text-align: right; font-family: var(--font-sans); font-size: .68rem; color: rgb(215 199 166 / .55); margin: 1.4rem 0 -.6rem; }
   .records { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--col-min)), 1fr)); gap: 1.6rem 2rem; }
   h3 { margin: 0 0 .35rem; padding-bottom: .4rem; border-bottom: 2px solid rgba(231, 199, 102, .55);
     font-family: var(--font-varsity); font-weight: 400; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-light); }
