@@ -1,0 +1,39 @@
+---
+// Week 14: the quarterfinal matchups, each team with its title odds from the FFFF
+// model (from 2018; earlier seasons show the matchups alone). No per-game win chances.
+import { playoffView } from "../../lib/playoffs";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const title = new Map(p.odds.map((o) => [o.id, o.title]));
+const pct = (x: number | undefined) => x == null ? "" : x > 0 && x < 0.005 ? "<1%" : `${Math.round(x * 100)}%`;
+const hasOdds = title.size > 0;
+---
+<section class="card bset">
+  <h2>The bracket is set</h2>
+  <p class="card-sub">Quarterfinals{hasOdds ? " · chance to win the title" : ""}</p>
+  <ul>
+    {p.qf.map((g) => (
+      <li class="game">
+        {[g.a, g.b].map((s) => s && (
+          <span class="row">
+            <span class="seed">{s.seed}</span>
+            <span class="who">{s.name}</span>
+            {hasOdds && <span class="pct">{pct(title.get(s.id))}</span>}
+          </span>
+        ))}
+      </li>
+    ))}
+  </ul>
+  {hasOdds && <p class="card-note">FFFF model title odds, from ESPN projections of each team's best lineup.</p>}
+</section>
+
+<style>
+  ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .45rem; }
+  .game { border: 1px solid #d6cdb8; border-radius: 5px; padding: .15rem .65rem; }
+  .row { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; align-items: baseline; gap: .4rem; padding: .22rem 0; font-size: .95rem; }
+  .row + .row { border-top: 1px solid #ebe4d4; }
+  .seed { color: var(--stat-gold); font-weight: 700; font-size: .85rem; }
+  .pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>

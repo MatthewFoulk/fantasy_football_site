@@ -26,7 +26,9 @@ The site has four rooms, each with its own look:
 
 - **The Foulk Times** (the newsletter): every issue, word for word as it was emailed,
   laid out like a vintage newspaper. Each issue has a pen-and-ink illustration and a
-  sidebar of that week's top scores, matchups, standings and playoff race. Starting
+  sidebar that follows the season: top scores, matchups and standings early on, the
+  playoff race down the stretch, the bracket and title odds in the playoffs, and the
+  season awards and a link to the Fieldhouse in the final issue. Starting
   with 2026 week 14, each issue also has an email version that pastes straight into Gmail.
 - **The Scorebook**: every week of every season. Weekly highlights ranked against
   league history, a scoring chart, standings, season progression and, in the

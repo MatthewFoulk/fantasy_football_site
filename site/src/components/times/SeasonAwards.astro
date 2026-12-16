@@ -1,0 +1,111 @@
+---
+// Championship week: the season's awards, all from the data. Record, points, streaks
+// and weekly high scores count the regular season; single-game marks and the closest
+// game count every regular-season and playoff game (consolation games never count).
+// The 2024 placeholder team is left out of every scoring award. Ties list everyone.
+// The award list is provisional (to be reviewed before the 2026 final issue).
+import { getSeason, teamMap, shortName, fmt, record, seasons } from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season } = Astro.props;
+const data = getSeason(season);
+const teams = teamMap(data);
+const meta = seasons.find((s) => s.season === season)!;
+const reg = meta.regular_season_weeks;
+const who = (id: number) => shortName(teams.get(id)?.owner_key);
+const real = (id: number | null): id is number => id != null && !teams.get(id)?.is_placeholder;
+const names = (ids: number[]) => [...new Set(ids)].map(who).join(", ");
+
+const table = (data.standings[String(reg)] ?? []).filter((r) => real(r.team_id));
+const counted = data.games.filter((g) => g.is_complete && (g.game_type === "regular" || g.game_type === "playoff") && g.week <= meta.final_week);
+const regular = counted.filter((g) => g.game_type === "regular");
+
+// every real team's score in every counted game
+const scores = counted.flatMap((g) => [
+  { id: g.team_id, pts: g.points, week: g.week },
+  ...(g.opponent_id != null ? [{ id: g.opponent_id, pts: g.opponent_points ?? 0, week: g.week }] : []),
+]).filter((s) => real(s.id));
+const hi = Math.max(...scores.map((s) => s.pts));
+const lo = Math.min(...scores.map((s) => s.pts));
+const hiAll = scores.filter((s) => s.pts === hi);
+const loAll = scores.filter((s) => s.pts === lo);
+
+// closest game between two real teams
+const margins = counted.filter((g) => real(g.team_id) && real(g.opponent_id))
+  .map((g) => ({ g, m: Math.abs(g.points - (g.opponent_points ?? 0)) }));
+const minM = Math.min(...margins.map((x) => x.m));
+const closest = margins.filter((x) => x.m === minM).map(({ g }) => {
+  const aWon = g.points >= (g.opponent_points ?? 0);
+  const [w, l] = aWon ? [g.team_id, g.opponent_id!] : [g.opponent_id!, g.team_id];
+  return minM === 0 ? `${who(w)} and ${who(l)}, Week ${g.week}` : `${who(w)} over ${who(l)}, Week ${g.week}`;
+});
+
+// longest win streak, regular season (games against the placeholder count, as in W–L)
+const results = new Map<number, { week: number; win: boolean }[]>();
+for (const g of regular) {
+  if (g.opponent_id == null) continue;
+  const opp = g.opponent_points ?? 0;
+  for (const [id, pf, pa] of [[g.team_id, g.points, opp], [g.opponent_id, opp, g.points]] as [number, number, number][]) {
+    if (!real(id)) continue;
+    if (!results.has(id)) results.set(id, []);
+    results.get(id)!.push({ week: g.week, win: pf > pa });
+  }
+}
+const streaks = [...results].map(([id, list]) => {
+  list.sort((a, b) => a.week - b.week);
+  let run = 0, best = 0;
+  for (const r of list) { run = r.win ? run + 1 : 0; best = Math.max(best, run); }
+  return { id, best };
+});
+const longest = Math.max(...streaks.map((s) => s.best));
+
+// weekly high scores, regular season (ties credit everyone)
+const highs = new Map<number, number>();
+for (let w = 1; w <= reg; w++) {
+  const wk = scores.filter((s) => s.week === w && regular.some((g) => g.week === w));
+  if (!wk.length) continue;
+  const top = Math.max(...wk.map((s) => s.pts));
+  for (const s of wk.filter((s) => s.pts === top)) highs.set(s.id, (highs.get(s.id) ?? 0) + 1);
+}
+const mostHighs = Math.max(0, ...highs.values());
+
+const bestRec = table[0];
+const mostPf = table.length ? Math.max(...table.filter((r) => real(r.team_id)).map((r) => r.points_for)) : 0;
+
+type Award = { title: string; value: string; line: string };
+const awards: Award[] = [];
+if (bestRec) awards.push({ title: "Best record", value: record(bestRec), line: names(table.filter((r) => r.wins === bestRec.wins && r.losses === bestRec.losses && (r.ties ?? 0) === (bestRec.ties ?? 0)).map((r) => r.team_id)) });
+if (table.length) awards.push({ title: "Most points", value: fmt(mostPf), line: names(table.filter((r) => r.points_for === mostPf).map((r) => r.team_id)) });
+if (scores.length) {
+  awards.push({ title: "Highest score", value: fmt(hi), line: hiAll.map((s) => `${who(s.id)}, Week ${s.week}`).join("; ") });
+  awards.push({ title: "Lowest score", value: fmt(lo), line: loAll.map((s) => `${who(s.id)}, Week ${s.week}`).join("; ") });
+}
+if (margins.length) awards.push({ title: "Closest game", value: minM === 0 ? "Tie" : fmt(minM), line: closest.join("; ") });
+if (longest > 0) awards.push({ title: "Longest win streak", value: `W${longest}`, line: names(streaks.filter((s) => s.best === longest).map((s) => s.id)) });
+if (mostHighs > 0) awards.push({ title: "Most weekly high scores", value: String(mostHighs), line: names([...highs].filter(([, n]) => n === mostHighs).map(([id]) => id)) });
+---
+{awards.length > 0 && (
+  <section class="card awards">
+    <h2>{season} season awards</h2>
+    <p class="card-sub">Regular season, except the single-game marks, which include the playoffs</p>
+    <dl>
+      {awards.map((a) => (
+        <div class="honor">
+          <dt>{a.title}</dt>
+          <dd class="value">{a.value}</dd>
+          <dd class="line">{a.line}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+
+<style>
+  dl { margin: .2rem 0 0; }
+  .honor { display: grid; grid-template-columns: 1fr auto; column-gap: .75rem; padding: .5rem 0; border-bottom: 1px solid #e6dfcf; }
+  .honor:last-child { border-bottom: 0; }
+  dt { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); align-self: end; }
+  .value { grid-row: 1 / span 2; grid-column: 2; margin: 0; align-self: center; font-weight: 600; font-size: 1.1rem; line-height: 1;
+    font-variant-numeric: tabular-nums; }
+  .line { margin: .1rem 0 0; font-size: .92rem; }
+</style>

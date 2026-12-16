@@ -1,0 +1,54 @@
+---
+// The playoff bracket for the sidebar: one round under the other instead of side by
+// side (the rail is too narrow for a drawn bracket). Played games show scores and
+// the winner in bold; games still to come show the matchup or "To be decided".
+import { playoffView, ROUNDS } from "../../lib/playoffs";
+import { fmt } from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const p = playoffView(season, week);
+const rounds = [p.qf, p.sf, p.fin];
+const done = rounds.filter((r) => r.every((g) => g.played)).length;
+const sub = done === 3 ? "Final results" : `After the ${ROUNDS[done - 1]?.toLowerCase() ?? "regular season"}`;
+---
+<section class="card pbr">
+  <h2>The bracket</h2>
+  <p class="card-sub">{sub}</p>
+  {rounds.map((games, i) => (
+    <div class="round">
+      <h3>{ROUNDS[i]}</h3>
+      <ul>
+        {games.map((g) => (
+          <li class:list={["game", { now: g.week === week }]}>
+            {[g.a, g.b].map((s) => (
+              <span class:list={["row", { won: s?.won, lost: g.played && s && !s.won, tbd: !s }]}>
+                <span class="seed">{s?.seed ?? ""}</span>
+                <span class="who">{s ? s.name : "To be decided"}</span>
+                <span class="pts">{g.played && s ? fmt(s.points) : ""}</span>
+              </span>
+            ))}
+            {g.upset && <span class="tag">Upset</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .round { margin-top: .55rem; }
+  h3 { font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 .3rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+  .game { position: relative; border: 1px solid #d6cdb8; border-radius: 5px; padding: .1rem .65rem; }
+  .game.now { border-color: var(--forest); }
+  .row { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr) auto; align-items: baseline; gap: .4rem; padding: .2rem 0; font-size: .92rem; }
+  .row + .row { border-top: 1px solid #ebe4d4; }
+  .seed { color: var(--stat-gold); font-weight: 700; font-size: .82rem; }
+  .pts { font-variant-numeric: tabular-nums; }
+  .won .who, .won .pts { font-weight: 700; color: var(--forest); }
+  .lost { color: var(--text-muted); }
+  .tbd { color: var(--text-muted); font-style: italic; }
+  .tag { position: absolute; top: -.55rem; right: .5rem; background: var(--surface); padding: 0 .3rem;
+    font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+</style>

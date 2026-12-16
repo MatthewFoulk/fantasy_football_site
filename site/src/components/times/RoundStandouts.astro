@@ -1,0 +1,48 @@
+---
+// Playoff weeks: the round's playoff-only highlights, the same four the Scorebook shows
+// (top score, closest finish, biggest seed upset, best score eliminated).
+import { roundHighlights, playoffView, ROUNDS } from "../../lib/playoffs";
+import { fmt } from "../../lib/data";
+
+interface Props { season: number; week: number }
+const { season, week } = Astro.props;
+const h = roundHighlights(season, week);
+const round = (ROUNDS[week - playoffView(season, week).reg - 1] ?? "Round").replace(/s$/, "");
+type Item = { title: string; value: string; line: string };
+const items: Item[] = h ? [
+  { title: "Top score", value: fmt(h.top.points), line: h.top.name },
+  h.ties.length
+    ? { title: "Closest finish", value: h.ties.length === 1 ? "Tie" : `${h.ties.length} ties`,
+        line: h.ties.map((t) => `${t.w.name} over ${t.l.name} on the tiebreaker`).join("; ") }
+    : { title: "Closest finish", value: fmt(h.closest.margin), line: `${h.closest.w.name} over ${h.closest.l.name}` },
+  h.upset
+    ? { title: "Seed upset", value: `#${h.upset.w.seed} over #${h.upset.l.seed}`, line: h.upset.w.name }
+    : { title: "Seed upset", value: "None", line: "Every higher seed won" },
+  { title: "Best score eliminated", value: fmt(h.out.points), line: h.out.name },
+] : [];
+---
+{items.length > 0 && (
+  <section class="card standouts">
+    <h2>{round} highlights</h2>
+    <p class="card-sub">Playoff games only</p>
+    <dl>
+      {items.map((it) => (
+        <div class="honor">
+          <dt>{it.title}</dt>
+          <dd class="value">{it.value}</dd>
+          <dd class="line">{it.line}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+
+<style>
+  dl { margin: .2rem 0 0; }
+  .honor { display: grid; grid-template-columns: 1fr auto; column-gap: .75rem; padding: .5rem 0; border-bottom: 1px solid #e6dfcf; }
+  .honor:last-child { border-bottom: 0; }
+  dt { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); align-self: end; }
+  .value { grid-row: 1 / span 2; grid-column: 2; margin: 0; align-self: center; font-weight: 600; font-size: 1.1rem; line-height: 1;
+    font-variant-numeric: tabular-nums; }
+  .line { margin: .1rem 0 0; font-size: .92rem; }
+</style>

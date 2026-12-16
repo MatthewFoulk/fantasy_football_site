@@ -1,5 +1,7 @@
 ---
-// Full regular-season standings after this week, with the playoff cut line.
+// Full regular-season standings after this week, with the playoff cut line. After the
+// last regular-season week the top teams carry their playoff seed, and the first team
+// below the line is named as the one that just missed.
 import { getSeason, teamMap, shortName, fmt, record, seasons } from "../../lib/data";
 
 interface Props { season: number; week: number }
@@ -9,20 +11,31 @@ const teams = teamMap(data);
 const meta = seasons.find((s) => s.season === season)!;
 const through = Math.min(week, meta.regular_season_weeks);
 const table = data.standings[String(through)] ?? [];
+const final = week >= meta.regular_season_weeks;
+const seed = (id: number) => teams.get(id)?.playoff_seed ?? null;
+const missed = final ? table[meta.playoff_team_count] : undefined;
 ---
 <section class="card">
-  <h2>Standings</h2>
-  <p class="card-sub">{week >= meta.regular_season_weeks ? "Final regular season" : `After Week ${week}`} · top {meta.playoff_team_count} make it</p>
+  <h2>{final ? "Final standings" : "Standings"}</h2>
+  <p class="card-sub">{final ? `Regular season · top ${meta.playoff_team_count} are seeded` : `After Week ${week} · top ${meta.playoff_team_count} make it`}</p>
   <table>
     <caption class="visually-hidden">Standings after week {through}</caption>
     <tbody>
-      {table.map((r, i) => (
-        <tr class:list={{ cutline: i + 1 === meta.playoff_team_count }}>
-          <td><span class="place">{i + 1}</span>{shortName(teams.get(r.team_id)?.owner_key)}</td>
-          <td class="num">{record(r)}</td>
-          <td class="num pf">{fmt(r.points_for, 0)}</td>
-        </tr>
-      ))}
+      {table.map((r, i) => {
+        const s = final && i < meta.playoff_team_count ? seed(r.team_id) : null;
+        return (
+          <tr class:list={{ cutline: i + 1 === meta.playoff_team_count }}>
+            <td><span class:list={["place", { seed: s != null }]}>{s ?? i + 1}</span>{shortName(teams.get(r.team_id)?.owner_key)}</td>
+            <td class="num">{record(r)}</td>
+            <td class="num pf">{fmt(r.points_for, 0)}</td>
+          </tr>
+        );
+      })}
     </tbody>
   </table>
+  {missed && <p class="card-note">Just missed: {shortName(teams.get(missed.team_id)?.owner_key)}, {record(missed)}.</p>}
 </section>
+
+<style>
+  .place.seed { color: var(--stat-gold, #b8901f); font-weight: 700; }
+</style>

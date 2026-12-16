@@ -1,11 +1,13 @@
 ---
-// Playoff odds for the teams still on the bubble. Source, in order: odds the
-// Commish quoted in the issue, ESPN's odds saved that week, or our own model
-// (20,000 simulations of the remaining games). The source is always named.
+// The stretch run: the full standings with each team's playoff odds and the cut line.
+// Odds source: ESPN's odds saved that week for every team (an issue's quoted number wins
+// where it differs), else the odds the Commish quoted, else our own model
+// (20,000 simulations of the remaining games). The source is
+// always named. Quoted odds only cover the teams the Commish mentioned; the rest show a dash.
 import { getSeason, teamMap, shortName, fmt, record, seasons, odds, simulatePlayoffOdds } from "../../lib/data";
 
-interface Props { season: number; week: number; quoted?: Record<string, number>; link?: boolean }
-const { season, week, quoted, link = true } = Astro.props;
+interface Props { season: number; week: number; quoted?: Record<string, number> }
+const { season, week, quoted } = Astro.props;
 const data = getSeason(season);
 const teams = teamMap(data);
 const meta = seasons.find((s) => s.season === season)!;
@@ -14,69 +16,63 @@ const who = (id: number) => shortName(teams.get(id)?.owner_key);
 const idOf = (key: string) => data.teams.find((t) => t.owner_key === key)?.team_id;
 
 const table = data.standings[String(Math.min(week, meta.regular_season_weeks))] ?? [];
-const rec = new Map(table.map((r) => [r.team_id, r]));
 
 let pct = new Map<number, number>();
 let source = "";
-let partial = false;  // quoted odds only cover the teams the Commish mentioned
+let model = false;
+// ESPN's odds are saved weekly from 2026 week 14 (ESPN only shows the current week's)
 const espn = odds.filter((o) => o.season === season && o.as_of_week === week);
-if (quoted) {
-  for (const [k, v] of Object.entries(quoted)) { const id = idOf(k); if (id != null) pct.set(id, v / 100); }
-  source = `ESPN odds entering Week ${week + 1}, as quoted above`;
-  partial = true;
-} else if (espn.length) {
+const quotedIds = new Map(Object.entries(quoted ?? {}).flatMap(([k, v]) => { const id = idOf(k); return id == null ? [] : [[id, v / 100] as const]; }));
+if (espn.length) {
+  // every team from ESPN; where the issue quoted a different number, the issue's number wins
   pct = new Map(espn.map((o) => [o.team_id, o.playoff_pct]));
-  source = `ESPN odds entering Week ${week + 1}`;
+  let changed = 0;
+  for (const [id, v] of quotedIds) {
+    if (Math.round((pct.get(id) ?? -1) * 100) !== Math.round(v * 100)) { pct.set(id, v); changed++; }
+  }
+  source = `ESPN odds entering Week ${week + 1}` + (changed ? `, with ${changed === 1 ? "one team" : `${changed} teams`} as quoted above where the issue differs` : "");
+} else if (quotedIds.size) {
+  pct = new Map(quotedIds);
+  source = `ESPN odds entering Week ${week + 1}, as quoted above. Dashes: not quoted.`;
 } else if (week < meta.regular_season_weeks) {
   pct = simulatePlayoffOdds(season, week);
-  source = `FFFF model: 20,000 simulations of the games left`;
+  source = "FFFF model: 20,000 simulations of the games left";
+  model = true;
 }
-const bubble = [...pct].filter(([, p]) => p > 0 && p < 1).sort((a, b) => b[1] - a[1]);
-const clinched = partial ? [] : [...pct].filter(([, p]) => p >= 1).map(([id]) => who(id));
-const show = (p: number) => (p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : `${Math.round(p * 100)}%`);
-const near = table.map((r, i) => ({ ...r, place: i + 1 })).slice(Math.max(0, cut - 3), cut + 2);
+// a simulation never "clinches": 100% of runs is shown as >99%
+const show = (p: number | undefined) => p == null ? "–"
+  : p >= 1 ? (model ? ">99%" : "In") : p <= 0 ? (model ? "<1%" : "Out")
+  : p < 0.01 ? "<1%" : p > 0.99 ? ">99%" : `${Math.round(p * 100)}%`;
 ---
-<section class="card">
+<section class="card race">
   <h2>The playoff race</h2>
-  {bubble.length > 0 ? (
-    <>
-      <p class="card-sub">Odds of making the top {cut}</p>
-      <table>
-        <caption class="visually-hidden">Playoff odds for teams still on the bubble</caption>
-        <tbody>
-          {bubble.map(([id, p]) => (
-            <tr>
-              <td>{who(id)} <span class="rec">{rec.get(id) ? record(rec.get(id)!) : ""}</span></td>
-              <td class="num odds">{show(p)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      {clinched.length > 0 && <p class="card-note">Clinched: {clinched.join(", ")}</p>}
-      <p class="card-note source">{source}</p>
-    </>
-  ) : (
-    <>
-      <p class="card-sub">{week >= meta.regular_season_weeks ? "The field is set" : `Entering Week ${week + 1}`} · top {cut} make it</p>
-      <table>
-        <caption class="visually-hidden">Standings around the playoff cut line</caption>
-        <tbody>
-          {near.map((r) => (
-            <tr class:list={{ cutline: r.place === cut }}>
-              <td><span class="place">{r.place}</span>{who(r.team_id)}</td>
-              <td class="num">{record(r)}</td>
-              <td class="num pf">{fmt(r.points_for, 0)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </>
-  )}
-  {link && <a class="card-link" href="/season/">Full standings →</a>}
+  <p class="card-sub">After Week {week} · top {cut} make it</p>
+  <table>
+    <caption class="visually-hidden">Standings after week {week} with playoff odds</caption>
+    <thead><tr><th></th><th class="num">W–L</th><th class="num">Odds</th></tr></thead>
+    <tbody>
+      {table.map((r, i) => {
+        const p = pct.get(r.team_id);
+        return (
+          <tr class:list={{ cutline: i + 1 === cut, out: p != null && p <= 0 && !model }}>
+            <td><span class="place">{i + 1}</span>{who(r.team_id)}</td>
+            <td class="num">{record(r)}</td>
+            <td class:list={["num", "odds", { in: p != null && p >= 1 && !model }]}>{show(p)}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  {source && <p class="card-note source">{source}</p>}
 </section>
 
 <style>
-  .rec { color: var(--text-muted); font-size: .8rem; margin-left: .3rem; }
-  .odds { font-weight: 700; font-variant-numeric: tabular-nums; }
+  thead th { font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 0 0 .2rem; border: 0; }
+  thead th.num { text-align: right; }
+  .odds { font-weight: 700; font-variant-numeric: tabular-nums; width: 3.4rem; }
+  .odds.in { color: var(--forest); }
+  tr.out td { color: var(--text-muted); }
+  tr.out .odds { font-weight: 400; }
   .source { font-style: italic; }
 </style>

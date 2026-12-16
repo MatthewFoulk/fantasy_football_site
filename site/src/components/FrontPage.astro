@@ -14,6 +14,11 @@ import Standings from "./times/Standings.astro";
 import MatchupBoxes from "./times/MatchupBoxes.astro";
 import SeasonSoFar from "./times/SeasonSoFar.astro";
 import Streaks from "./times/Streaks.astro";
+import BracketSet from "./times/BracketSet.astro";
+import PlayoffBracket from "./times/PlayoffBracket.astro";
+import RoundStandouts from "./times/RoundStandouts.astro";
+import TitleOddsCard from "./times/TitleOddsCard.astro";
+import SeasonAwards from "./times/SeasonAwards.astro";
 
 interface Props {
   issue: CollectionEntry<"newsletters">;
@@ -55,16 +60,26 @@ const weekScores = data.games.filter((g) => g.week === week && g.is_complete).fl
 const pools = scorePools(season, week);
 
 // ---- sidebar: set per issue, or by the stage of the season ----
+// opening (wks 1-3) · midseason (4 to 4 weeks out) · stretch run (last 3 regular weeks)
+// · final regular week · playoff rounds · championship (adds a Fieldhouse link). The playoff race is the full
+// table with odds, so it replaces the standings wherever it shows.
+const reg = meta.regular_season_weeks;
 const hasOdds = odds.some((o) => o.season === season && o.as_of_week === week);
-const lateSeason = week >= meta.regular_season_weeks - 3 && week < meta.regular_season_weeks;
-const stage = week <= 3 ? "opening" : !lateSeason && week < meta.regular_season_weeks ? "midseason" : "regular";
-const cards = sidebar ?? (stage === "opening"
-  ? ["accolades", "matchups", "season-so-far"]
-  : stage === "midseason" && !hasOdds && !playoff_odds
-  ? ["accolades", "matchups", "standings", "streaks"]
-  : hasOdds || playoff_odds || lateSeason
-  ? ["accolades", "matchups", "standings", "playoff-race"]
-  : ["accolades", "matchups", "standings"]);
+const stage = week <= 3 ? "opening"
+  : week < reg - 3 ? "midseason"
+  : week < reg ? "stretch"
+  : week === reg ? "final-week"
+  : week >= meta.final_week ? "championship"
+  : "playoffs";
+const STAGE_CARDS: Record<typeof stage, string[]> = {
+  opening: ["accolades", "matchups", "season-so-far"],
+  midseason: hasOdds || playoff_odds ? ["accolades", "matchups", "playoff-race"] : ["accolades", "matchups", "standings", "streaks"],
+  stretch: ["accolades", "matchups", "playoff-race"],
+  "final-week": ["accolades", "matchups", "standings", "bracket-set"],
+  playoffs: ["bracket", "round-highlights", "title-odds"],
+  championship: ["awards", "bracket"],
+};
+const cards = sidebar ?? STAGE_CARDS[stage];
 
 // ---- fill the {{stat}} markers: all-time rank and spot illustration ----
 async function spotHtml(key: string) {
@@ -140,10 +155,16 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
     </div>
 
     <aside class="rail">
-      <a class="scorebook-link" href={`/season/${season}/week-${week}/`}>Check out the Scorebook for deeper insights →</a>
+      <a class="scorebook-link" href={`/season/${season}/week-${week}/`}>Check out the Scorebook for deeper weekly insights →</a>
+      {stage === "championship" && <a class="scorebook-link" href={`/history/${season}/`}>Check out the Fieldhouse for the {season} season highlights →</a>}
       {cards.map((c) =>
-        c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={false} />
+        c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} />
         : c === "standings" ? <Standings season={season} week={week} />
+        : c === "bracket-set" ? <BracketSet season={season} week={week} />
+        : c === "bracket" ? <PlayoffBracket season={season} week={week} />
+        : c === "round-highlights" ? <RoundStandouts season={season} week={week} />
+        : c === "title-odds" ? <TitleOddsCard season={season} week={week} />
+        : c === "awards" ? <SeasonAwards season={season} week={week} />
         : c === "matchups" ? weeks.map((w) => <MatchupBoxes season={season} week={w} />)
         : c === "season-so-far" ? <SeasonSoFar season={season} week={week} />
         : c === "streaks" ? <Streaks season={season} week={week} />
