@@ -365,7 +365,7 @@ A tight end in a dark forest-green jersey hauls in a short pass and turns upfiel
 **Spot `anne`**: Anne's team, FISH FRYER for HIRE, and her 148.48 season high. (save as `2024-week-14/spot-anne.png`):
 
 ```
-A small spot illustration: a cast-iron frying pan holding a football where the fish should be, a fish tail poking out from under the ball, isolated on a plain off-white paper background. Square 1:1 composition.
+A small spot illustration: a cast-iron frying pan holding a football where the fish should be, a fish tail poking out from under the ball, isolated on a plain off-white paper background. Square 1:1 composition. The fish tail is brick red.
 ```
 
 ### Week 13: "Andrew takes the driver’s seat."
@@ -411,7 +411,7 @@ A lone player in a dark forest-green jersey sits slumped on the turf at midfield
 **Spot `andrew`**: Rock bottom: the 22.1 callout. (save as `2024-week-10/spot-andrew.png`):
 
 ```
-A small spot illustration: a shovel stuck upright in a deep hole dug in a patch of turf, a football at the bottom of the hole, isolated on a plain off-white paper background. Square 1:1 composition.
+A small spot illustration: a shovel stuck upright in a deep hole dug in a patch of turf, a football at the bottom of the hole, isolated on a plain off-white paper background. Square 1:1 composition. The shovel handle is brick red.
 ```
 
 ### Week 9: "Alex sets a new season high."

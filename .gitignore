@@ -26,3 +26,6 @@ site/.astro/
 .DS_Store
 Thumbs.db
 ~$*.xlsx
+
+# Image drops from the user (originals go to data/raw/art)
+data/image_upload/
