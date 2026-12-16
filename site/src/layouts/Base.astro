@@ -15,6 +15,7 @@ const rooms = [
   { id: "fieldhouse", href: "/history/", name: "The Fieldhouse", sub: "Champions & records" },
   { id: "filmroom", href: "/analysis/", name: "The Film Room", sub: "Analysis" },
 ];
+const current = rooms.find((r) => r.id === section)!;
 ---
 <!doctype html>
 <html lang="en">
@@ -30,8 +31,11 @@ const rooms = [
   <body data-section={section} id="top">
     <nav class="site-nav" aria-label="Main">
       <div class="inner">
-        <a class="brand" href="/" aria-label="Foulk Family Fantasy Football, home"><img src={logo.src} width={logo.width} height={logo.height} alt="" /></a>
-        <ul>
+        <a class="brand" href="/" aria-label="Foulk Family Fantasy Football, home">
+          <img src={logo.src} width={logo.width} height={logo.height} alt="" />
+          <span class="wordmark" aria-hidden="true">Foulk Family<br />Fantasy Football<small>Est. 2009</small></span>
+        </a>
+        <ul class="room-links">
           {rooms.map((r) => (
             <li>
               <a href={r.href} aria-current={r.id === section ? "page" : undefined}>
@@ -40,6 +44,22 @@ const rooms = [
             </li>
           ))}
         </ul>
+        {/* phones: the current room plus a menu button; the other rooms drop down */}
+        <details class="room-menu">
+          <summary aria-label={`${current.name.replace(/^The /, "")}: open menu`}>
+            <span class="here">{current.name.replace(/^The /, "")}</span>
+            <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+          </summary>
+          <ul>
+            {rooms.map((r) => (
+              <li>
+                <a href={r.href} aria-current={r.id === section ? "page" : undefined}>
+                  <span class="name">{r.name.replace(/^The /, "")}</span><span class="sub">{r.sub}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </nav>
     <main>
@@ -48,5 +68,13 @@ const rooms = [
     <footer class="site-footer">
       Foulk Family Fantasy Football · Est. 2009
     </footer>
+    <script>
+      // close the phone menu on a tap outside it or on Escape
+      const menu = document.querySelector<HTMLDetailsElement>(".room-menu");
+      if (menu) {
+        document.addEventListener("click", (e) => { if (menu.open && !menu.contains(e.target as Node)) menu.open = false; });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary")?.focus(); } });
+      }
+    </script>
   </body>
 </html>
