@@ -1,9 +1,12 @@
 # Fantasy League Hub
 
-A stats site for our ESPN fantasy football league (2009–present): league history,
-records, the current season, and research tools for the weekly newsletter.
+The home of FFFF (Foulk Family Fantasy Football), a family ESPN league played since 2009:
+every newsletter issue, this season's scores and standings, and every champion and
+league record in the league's history.
 
-**Status:** in development (launch target: Dec 28, 2026).
+**Live site:** https://fantasy-football-site.mewuzhere12.workers.dev/
+
+![The Foulk Times: a newsletter issue with its illustration and sidebar](docs/images/newsletter.webp)
 
 ## Why this exists
 
@@ -14,15 +17,85 @@ league manager.
 
 In 2025 I put together a season recap: I analyzed all of the league's historical
 data in a massive spreadsheet, then summarized it in a holiday presentation for my
-family. In 2026 I wanted to take it further, so I'm building this website as a
-permanent home for my newsletters and our league's history.
+family. This website takes that further, as a permanent home for my newsletters and
+our league's history.
+
+## What's on the site
+
+The site has four rooms, each with its own look:
+
+- **The Foulk Times** (the newsletter): every issue, word for word as it was emailed,
+  laid out like a vintage newspaper. Each issue has a pen-and-ink illustration and a
+  sidebar of that week's top scores, matchups, standings and playoff race. Starting
+  with 2026 week 14, each issue also has an email version that pastes straight into Gmail.
+- **The Scorebook**: every week of every season. Weekly highlights ranked against
+  league history, a scoring chart, standings, season progression and, in the
+  playoffs, title odds round by round.
+- **The Fieldhouse**: champions' banners, league and postseason record boards, a wall
+  of shame, and a page for each season.
+- **The Film Room**: deeper analysis (coming soon).
+
+![The Scorebook: weekly highlights, scoring chart and standings](docs/images/scorebook.webp)
+
+![The Fieldhouse: a banner for every champion since 2009](docs/images/fieldhouse.webp)
 
 ## How it works
 
-ESPN API + original spreadsheet → Python pipeline → DuckDB → Astro site (Svelte + D3 graphics) → Cloudflare,
-rebuilt automatically every week by GitHub Actions.
+```
+ESPN API ─┐
+          ├─> Python pipeline ─> DuckDB + data checks ─> JSON ─> Astro site ─> Cloudflare
+Original  ┘                                                        ▲
+spreadsheet                                Newsletter issues (Markdown) + illustrations
+```
 
-## Local setup
+- **Data:** about 1,800 games, 26 managers and 59,000 player-weeks, pulled from ESPN's
+  API for a private league and reconciled against the original league spreadsheet.
+- **Database:** CSVs are loaded into DuckDB, then 17 data checks run on every build:
+  every game has both sides, scores agree, every season has exactly one champion,
+  every team-season has an owner, and so on.
+- **Site:** a static Astro site with Svelte and D3 charts. It never reads the
+  database; `pipeline/export_site.py` writes the JSON it needs.
+- **Automation:** GitHub Actions runs the whole pipeline every Tuesday (after Monday
+  night's game) and Thursday (after ESPN's stat corrections), checks that the site
+  builds, and commits the changes. Cloudflare redeploys from that commit.
+
+### Things that took some care
+
+- **Repairing the history.** ESPN's old seasons don't match what really happened. In
+  2011, commissioner score adjustments of +1,000 points make one team look 14–0; it
+  was really 11–2–1. Every ESPN adjustment has a recorded decision, two managers named
+  John are kept apart as John K and John G, and the order of trust when sources
+  disagree is manual corrections, then ESPN, then the spreadsheet. See
+  [docs/data-repair-guide.md](docs/data-repair-guide.md).
+- **Playoff odds.** A small model turns ESPN's projection for each team's best
+  possible lineup into a win chance for each matchup, then carries those chances
+  through the bracket. Tested on every game since 2018, leaving one season out at a
+  time, it picks the winner 61% of the time, compared with 54% for season averages.
+- **Illustrations.** Each issue's art is drawn by an image model from a written brief
+  and a shared house style ([docs/art-briefs.md](docs/art-briefs.md)). A script locks
+  every image to the site's three-color palette so all issues match
+  ([docs/art-direction.md](docs/art-direction.md)).
+
+## Built with Claude
+
+I built this site with Claude Code. I decided what the site should be and how it should look and feel, and Claude wrote most of the code and ran it.
+
+**What I did**
+
+- Came up with the concept: the four rooms, the vintage newspaper, the scorebook
+  ledger, the banners in the rafters.
+- Wrote every newsletters rough draft.
+- Reviewed every change in the browser before it was committed.
+- Made each issue's illustration in ChatGPT from the briefs.
+
+**What Claude did**
+
+- Built the ESPN pipeline (although I had done this previously in 2025 to create my spreadsheet analysis in 2025), the DuckDB database and its data checks, the Astro site, the odds model and the weekly GitHub Action.
+- Wrote the briefs for the illustrations and the script that prepares each image.
+
+## Running it locally
+
+Needs Python 3.14 and Node. ESPN access needs your own league ID and cookies.
 
 ```
 py -3.14 -m venv .venv
@@ -30,64 +103,56 @@ py -3.14 -m venv .venv
 copy .env.example .env   # then fill in your league ID and ESPN cookies
 ```
 
-## Build the database
+### Build the database
 
 ```
-.venv\Scripts\python pipeline\fetch_espn.py    # current season from ESPN (--all for every season)
-.venv\Scripts\python pipeline\fetch_players.py # rosters, player points, drafts, transactions (--all once)
-.venv\Scripts\python pipeline\fetch_projections.py # ESPN projections for the weeks left (dated snapshot)
-.venv\Scripts\python pipeline\stage_espn.py    # raw ESPN JSON -> data/espn/*.csv
-.venv\Scripts\python pipeline\stage_players.py # raw player data -> data/espn/*.csv
-.venv\Scripts\python pipeline\fetch_logos.py   # download team logos, log changes (after stage_espn)
-.venv\Scripts\python pipeline\build_db.py      # CSVs -> data/league.duckdb, then data checks
-.venv\Scripts\python pipeline\model_projections.py # FFFF projection model -> data/model/ (back-test, odds)
+.venv\Scripts\python pipeline\fetch_espn.py        # current season from ESPN (--all for every season)
+.venv\Scripts\python pipeline\fetch_players.py     # rosters, player points, drafts, transactions (--all once)
+.venv\Scripts\python pipeline\fetch_projections.py # ESPN projections for the weeks left
+.venv\Scripts\python pipeline\stage_espn.py        # raw ESPN JSON -> data/espn/*.csv
+.venv\Scripts\python pipeline\stage_players.py     # raw player data -> data/espn/*.csv
+.venv\Scripts\python pipeline\fetch_logos.py       # team logos (after stage_espn)
+.venv\Scripts\python pipeline\build_db.py          # CSVs -> data/league.duckdb, then the data checks
+.venv\Scripts\python pipeline\model_projections.py # odds model -> data/model/ (back-test, bracket odds)
 ```
 
-## Build the site
+### Build the site
 
 ```
-.venv\Scripts\python pipeline\export_site.py   # database -> site/src/data/*.json (all the site sees)
+.venv\Scripts\python pipeline\export_site.py   # database -> site/src/data/*.json
 cd site && npm install && npm run dev          # preview at http://localhost:4321
 ```
 
-Newsletter issues go in `site/src/content/newsletters/` (one Markdown file each, the email
-word for word). Illustrations go through `pipeline\prepare_art.py`; see
+Newsletter issues go in `site/src/content/newsletters/`, one Markdown file each.
+Illustrations go through `pipeline\prepare_art.py`; see
 [docs/art-direction.md](docs/art-direction.md).
 
-One-time steps (already done; their outputs are committed):
-`pipeline\stage_sheet.py` (spreadsheet -> `data/sheet/`) and
-`pipeline\seed_manual.py` (starting files in `data/manual/`, then edited by hand).
-
-### Where data comes from
+### Where the data comes from
 
 | Folder | Contents | Edited by |
 |---|---|---|
 | `data/espn/` | Cleaned ESPN data | Pipeline |
-| `data/sheet/` | Cleaned original spreadsheet | One-time import |
+| `data/sheet/` | Cleaned original spreadsheet | One-time import (`pipeline\stage_sheet.py`) |
 | `data/manual/` | Owner mapping, score-adjustment decisions, corrections | Hand |
 
-Priority when sources disagree: manual > ESPN > spreadsheet. See
-[docs/data-repair-guide.md](docs/data-repair-guide.md).
+### Weekly update
 
-## Weekly update (GitHub Actions)
+[.github/workflows/weekly-update.yml](.github/workflows/weekly-update.yml) also runs by
+hand from the Actions tab.
 
-[.github/workflows/weekly-update.yml](.github/workflows/weekly-update.yml) runs every Tuesday
-(after Monday night's game) and Thursday (ESPN stat corrections), or by hand from the
-Actions tab. It fetches the current season, runs the whole pipeline and its data checks,
-checks that the site builds, and commits any changes; the site host redeploys from that commit.
-
-- GitHub's servers have no raw data, so only the current season is re-staged; every
-  earlier season keeps its committed rows (`write_staged` in `pipeline/config.py`).
-- Needs three repository secrets: `ESPN_LEAGUE_ID`, `ESPN_S2`, `ESPN_SWID`. ESPN cookies
-  expire eventually; when the run starts failing on HTTP 401, copy fresh ones from
-  espn.com into the secrets.
+- GitHub's servers have no raw data, so only the current season is re-staged; earlier
+  seasons keep their committed rows (`write_staged` in `pipeline/config.py`).
+- It needs three repository secrets: `ESPN_LEAGUE_ID`, `ESPN_S2` and `ESPN_SWID`. ESPN
+  cookies expire eventually; when the run starts failing with HTTP 401, copy fresh
+  ones from espn.com into the secrets.
 - A failed run sends GitHub's usual failure email and commits nothing.
 
-## Day 1 spike
+## Docs
 
-```
-.venv\Scripts\python pipeline\spike_fetch.py    # pull a sample of every season from ESPN
-.venv\Scripts\python pipeline\spike_report.py   # compare with the spreadsheet
-```
-
-Output: `reports/espn_data_availability.md`.
+| Doc | What it covers |
+|---|---|
+| [docs/newsletter-voice.md](docs/newsletter-voice.md) | How the newsletter is written and fact-checked |
+| [docs/data-repair-guide.md](docs/data-repair-guide.md) | How ESPN's history was repaired, and why |
+| [docs/art-direction.md](docs/art-direction.md) | The illustration style and image pipeline |
+| [docs/art-briefs.md](docs/art-briefs.md) | The brief for every issue's illustration |
+| [docs/draft-analysis.md](docs/draft-analysis.md) | Does draft position or draft quality decide the season? |
