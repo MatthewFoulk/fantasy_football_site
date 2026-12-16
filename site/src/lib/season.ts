@@ -186,14 +186,15 @@ let _hist: { games: G[]; scores: S[] } | null = null;
 export function history() {
   if (_hist) return _hist;
   const games: G[] = [], scores: S[] = [];
-  const tieSeasons: number[] = [];  // one entry per tied game between real teams (ties are left out of margins)
+  // tied games between real teams: left out of margin records, counted on their own
+  const tieList: { season: number; week: number; a: number; b: number }[] = [];
   for (const { season } of seasons) {
     const d = getSeason(season), tm = teamMap(d);
     const real = (id: number | null) => id != null && tm.has(id) && !tm.get(id)!.is_placeholder;
     for (const g of d.games.filter((g) => g.is_complete)) {
       if (real(g.team_id)) scores.push({ season, week: g.week, team_id: g.team_id, points: g.points, vs: g.opponent_id });
       if (real(g.opponent_id)) scores.push({ season, week: g.week, team_id: g.opponent_id!, points: g.opponent_points ?? 0, vs: g.team_id });
-      if (real(g.team_id) && real(g.opponent_id) && g.points === g.opponent_points) tieSeasons.push(season);
+      if (real(g.team_id) && real(g.opponent_id) && g.points === g.opponent_points) tieList.push({ season, week: g.week, a: g.team_id, b: g.opponent_id! });
       if (real(g.team_id) && real(g.opponent_id) && g.points !== g.opponent_points) {
         const aWon = g.points > (g.opponent_points ?? 0);
         games.push({
@@ -204,11 +205,11 @@ export function history() {
       }
     }
   }
-  return (_hist = { games, scores, ties: tieSeasons.length, tieSeasons });
+  return (_hist = { games, scores, ties: tieList.length, tieSeasons: tieList.map((t) => t.season), tieList });
 }
 
 export function weekHighlights(season: number, week: number) {
-  const { games, scores } = history();
+  const { games, scores, tieList } = history();
   const upTo = (x: { season: number; week: number }) => x.season < season || (x.season === season && x.week <= week);
   const inSeason = (x: { season: number; week: number }) => x.season === season && x.week <= week;
   const thisWeek = (x: { season: number; week: number }) => x.season === season && x.week === week;
@@ -228,6 +229,19 @@ export function weekHighlights(season: number, week: number) {
       allTimeOf: list.filter(upTo).length,
     };
   };
+  // a tie that week is the closest game: shown as a tie, counted among ties ("1st tie of the season")
+  const closestOrTie = () => {
+    const wk = tieList.filter(thisWeek);
+    if (!wk.length) return make("Closest game", "closest", "pt margin", games, (g) => g.margin, "low", won);
+    const earlier = (x: { season: number; week: number }) => x.season < season || (x.season === season && x.week < week);
+    const t = wk[0];
+    return {
+      title: wk.length > 1 ? `${wk.length} ties` : "Closest game", word: "tie", unit: "", value: 0,
+      team: t.a, vs: t.b as number | null, tie: true, pairs: wk.map((x) => [x.a, x.b] as [number, number]),
+      seasonRank: tieList.filter((x) => x.season === season && x.week < week).length + 1,
+      allTimeRank: tieList.filter(earlier).length + 1, allTimeOf: tieList.length,
+    };
+  };
   const sc = (s: S) => ({ team: s.team_id, vs: null });
   const won = (g: G) => ({ team: g.winner, vs: g.loser });
   const lost = (g: G) => ({ team: g.loser, vs: g.winner });
@@ -235,7 +249,7 @@ export function weekHighlights(season: number, week: number) {
     make("Top score", "highest", "pts", scores, (s) => s.points, "high", sc),
     make("Low score", "lowest", "pts", scores, (s) => s.points, "low", sc),
     make("Biggest blowout", "biggest", "pt margin", games, (g) => g.margin, "high", won),
-    make("Closest game", "closest", "pt margin", games, (g) => g.margin, "low", won),
+    closestOrTie(),
     make("Most points in a loss", "most", "pts", games, (g) => g.lPts, "high", lost),
     make("Fewest points in a win", "fewest", "pts", games, (g) => g.wPts, "low", won),
   ].filter((x) => x != null);

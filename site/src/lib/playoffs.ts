@@ -145,6 +145,7 @@ export function roundHighlights(season: number, week: number) {
   const closest = pairs.reduce((x, y) => (y.margin < x.margin ? y : x));
   const upset = pairs.filter((p) => p.upset).sort((x, y) => (y.w.seed - y.l.seed) - (x.w.seed - x.l.seed))[0] ?? null;
   const out = pairs.map((p) => p.l).reduce((x, y) => ((y.points ?? 0) > (x.points ?? 0) ? y : x));
-  return { top, closest, upset, out };
+  const ties = pairs.filter((p) => p.margin === 0);  // decided on the tiebreaker; all shown, none hidden
+  return { top, closest, upset, out, ties };
 }
 export type PlayoffView = ReturnType<typeof playoffView>;

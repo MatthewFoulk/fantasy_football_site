@@ -2,7 +2,7 @@
 // The week's honors, each put in perspective twice: within the season so far,
 // and against every game since 2009 (as of that week, so old issues stay true).
 import {
-  getSeason, teamMap, firstName, fmt, scorePools, marginPools, rankIn, rankPhrase, allMatchups,
+  getSeason, teamMap, firstName, fmt, scorePools, marginPools, rankIn, rankPhrase, allMatchups, ordinal,
 } from "../../lib/data";
 
 interface Props { season: number; week: number }
@@ -38,17 +38,29 @@ if (scored.length) {
   });
 }
 if (games.length) {
-  const big = games[0], close = games.filter((g) => g.margin > 0).at(-1) ?? games.at(-1)!;  // closest non-tie
+  const big = games[0], close = games.at(-1)!;
   honors.push({
     title: "Biggest win", value: fmt(big.margin), line: `${who(big.winner)} over ${who(big.loser)}`,
     seasonRank: firstWeek ? undefined : rankPhrase(rankIn(mp.season, big.margin, "high"), "widest", `of ${season}`),
     allTime: rankPhrase(rankIn(mp.allTime, big.margin, "high"), "widest", "all-time"),
   });
-  honors.push({
-    title: "Closest call", value: fmt(close.margin), line: `${who(close.winner)} over ${who(close.loser)}`,
-    seasonRank: firstWeek ? undefined : rankPhrase(rankIn(mp.season, close.margin, "low"), "closest", `of ${season}`),
-    allTime: rankPhrase(rankIn(mp.allTime, close.margin, "low"), "closest", "all-time"),
-  });
+  if (close.margin === 0) {
+    // a tie: count it among ties instead of ranking a 0 margin ("1st tie of 2014 · 12th tie all-time")
+    const ties = allMatchups().filter((m) => m.margin === 0);
+    const before = (m: { season: number; week: number }) => m.season < season || (m.season === season && m.week < week);
+    const nSeason = ties.filter((m) => m.season === season && m.week < week).length + 1;
+    const nAll = ties.filter(before).length + 1;
+    honors.push({
+      title: "Closest call", value: "Tie", line: `${who(close.winner)} and ${who(close.loser)}`,
+      seasonRank: `${ordinal(nSeason)} tie of ${season}`, allTime: `${ordinal(nAll)} tie all-time`,
+    });
+  } else {
+    honors.push({
+      title: "Closest call", value: fmt(close.margin), line: `${who(close.winner)} over ${who(close.loser)}`,
+      seasonRank: firstWeek ? undefined : rankPhrase(rankIn(mp.season, close.margin, "low"), "closest", `of ${season}`),
+      allTime: rankPhrase(rankIn(mp.allTime, close.margin, "low"), "closest", "all-time"),
+    });
+  }
 }
 ---
 <section class="card accolades">

@@ -22,6 +22,20 @@ const words: Record<string, string> = { highest: "highest", lowest: "lowest", bi
   <div class="tiles">
     {hs.map((h, i) => {
       const L = look[i];
+      if ("tie" in h && h.tie) {
+        // "1st tie of the season", or "1st and 2nd ties" when a week had two
+        const n = h.pairs.length, nth = (k: number) => (n === 1 ? ordinal(k) : `${ordinal(k)} and ${ordinal(k + 1)}`);
+        const s = n === 1 ? "tie" : "ties";
+        return (
+          <article class="tile" style={`--c:${L.color}`}>
+            <h3><Icon name={L.icon} /> <span>Closest game</span></h3>
+            <div class="num">{n === 1 ? "Tie" : `${n} ties`}</div>
+            {h.pairs.map(([a, b]) => <p class="who">{v.short(a)} and {v.short(b)}</p>)}
+            <p class="ctx"><mark>{nth(h.seasonRank)} {s} of the season</mark></p>
+            <p class="ctx all">{nth(h.allTimeRank)} {s} all-time</p>
+          </article>
+        );
+      }
       const seasonBest = week > 1 && h.seasonRank === 1;
       return (
         <article class="tile" style={`--c:${L.color}`}>

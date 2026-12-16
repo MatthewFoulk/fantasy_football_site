@@ -21,8 +21,10 @@ const round = ROUNDS[week - playoffView(season, week).reg - 1] ?? "Round";
       </article>
       <article class="tile" style="--c: var(--stat-blue)">
         <h3><Icon name="stopwatch" /> <span>Closest finish</span></h3>
-        <div class="num">{fmt(h.closest.margin)}</div>
-        <p class="who">{h.closest.w.name} over {h.closest.l.name}</p>
+        {h.ties.length
+          ? <><div class="num">{h.ties.length === 1 ? "Tie" : `${h.ties.length} ties`}</div>
+              {h.ties.map((t) => <p class="who">{t.w.name} over {t.l.name} on the tiebreaker</p>)}</>
+          : <><div class="num">{fmt(h.closest.margin)}</div><p class="who">{h.closest.w.name} over {h.closest.l.name}</p></>}
       </article>
       <article class="tile" style="--c: var(--stat-orange)">
         <h3><Icon name="climb" /> <span>Seed upset</span></h3>
