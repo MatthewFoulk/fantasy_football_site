@@ -15,9 +15,27 @@ STRICT COLOR RULES. Use exactly three colors and nothing else:
 3. Accent: brick red #9E1B1B only on one or two small objects named in the brief (for example a pylon, pennants or sleeve stripes). Nothing else is red.
 No other colors at all: no blue sky, no yellow light, no skin tones.
 
-1950s football era: leather-style helmets, canvas pants, wool jerseys. No words, letters or logos anywhere except jersey numbers. No real NFL or college teams and no real people's faces.
+Everything is set in the 1950s. Scenes don't have to show football players, but if they do: leather-style helmets, canvas pants, wool jerseys. No words, letters or logos anywhere except jersey numbers. No real NFL or college teams and no real people's faces.
+
+Build every dark area from dense hatching and stippling with paper showing through, never from solid fills.
 
 Give me the image exactly as drawn. Do not recolor it, reduce its colors or post-process it with code afterwards.
+```
+
+## Placeholders (until an issue gets its own image)
+
+One stand-in hero and one stand-in spot, used wherever an issue's own image isn't made yet. Save as `data/raw/art/placeholder/hero.png` and `data/raw/art/placeholder/spot.png`.
+
+**Hero** (save as `placeholder/hero.png`):
+
+```
+Early morning at an empty 1950s stadium. A lone groundskeeper in a flat cap pushes a chalk-line marker down the field; the fresh yard lines behind him are crisp, but the rest of the field ahead is still blank. Dew on the wooden grandstands, the floodlights off, a single brick-red pennant stirring on the press box. Quiet and hopeful, the day's work only half done. Wide 3:1 banner composition with the groundskeeper right of center.
+```
+
+**Spot** (save as `placeholder/spot.png`):
+
+```
+A small spot illustration: a pencil resting across a blank sheet of paper, the sketch not yet begun, with a football beside it, isolated on a plain off-white paper background. The pencil is brick red. Square 1:1 composition.
 ```
 
 ## 2026
@@ -89,7 +107,7 @@ A small spot illustration: a football with small fins and a flame trail, launchi
 **Hero** (save as `2026-week-06/hero.png`):
 
 ```
-A ball carrier in a dark forest-green jersey wearing the number 6 races past three defenders in white jerseys with red sleeve stripes who all miss their tackles and fall to the turf. Low angle at grass level, late-afternoon light, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the runner right of center.
+A 1950s steam locomotive barrels down the track at full speed, smoke pouring from its stack, a large number 6 on the round plate at the front of the engine. A brick-red cowcatcher on the front. A railroad crossing gate and a small stadium sit beside the track as it thunders past. Low angle near the rails. Wide 3:1 banner composition with the locomotive right of center, coming toward the viewer.
 ```
 
 ### Week 5: "Three season highs in one week."
@@ -99,7 +117,7 @@ A ball carrier in a dark forest-green jersey wearing the number 6 races past thr
 **Hero** (save as `2026-week-05/hero.png`):
 
 ```
-Three receivers in dark forest-green jerseys leap one after another for a high pass, each jumping higher than the one before, the last one catching the ball at the very top of the frame. A defender in a white jersey with red sleeve stripes below. Packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition.
+Three vintage hot-air balloons rise over a football stadium, each one higher than the last, climbing like steps from lower left to upper right. The highest balloon has brick-red stripes; the other two are drawn in green hatching. Spectators in the wooden grandstands below crane their necks to watch. Wide 3:1 banner composition.
 ```
 
 **Spot `matt`**: Hank was "standing directly in front of the bulldozer": the 161.19 callout. (save as `2026-week-05/spot-matt.png`):
@@ -115,7 +133,7 @@ A small spot illustration: a toy bulldozer pushing a football across a little pa
 **Hero** (save as `2026-week-04/hero.png`):
 
 ```
-Under the floodlights at a night game, a running back in a white jersey with red sleeve stripes dives over the pile into the end zone while a player in a dark forest-green jersey sinks to his knees on the goal line. A crescent moon hangs above the packed wooden grandstands and brick-red pennants. Wide 3:1 banner composition with the diving runner right of center.
+Late on a Monday night, a lone raven sits on the crossbar of an empty stadium's goalpost under a crescent moon, feathers ruffled, looking down at the field. Below, the floodlights are switching off one bank at a time and the wooden grandstands are emptying. One brick-red pennant hangs limp from the goalpost. Wide 3:1 banner composition with the raven right of center.
 ```
 
 ### Week 3: "One Jaxon down."
@@ -135,7 +153,7 @@ Two identical players in dark forest-green jerseys wearing the same number: one 
 **Hero** (save as `2026-week-02/hero.png`):
 
 ```
-A 1950s newsboy in a flat cap sprints toward the stadium gate with a bundle of newspapers under his arm, a couple of loose pages flying out behind him, while inside the game is already under way. Packed wooden grandstands and brick-red pennants in the background, a brick-red pennant over the gate. Wide 3:1 banner composition with the newsboy right of center.
+A snail crawls slowly down a long empty road toward a distant stadium, a rolled-up newspaper tied to its shell with a brick-red ribbon. Behind it, the sun is already setting and the stadium floodlights are on: the game started long ago. Wide 3:1 banner composition, the snail small in the right foreground and the road stretching away to the left.
 ```
 
 ## 2025
@@ -147,7 +165,7 @@ A 1950s newsboy in a flat cap sprints toward the stadium gate with a bundle of n
 **Hero** (save as `2025-week-17/hero.png`):
 
 ```
-Three loving-cup trophies stand in a row on a table at midfield, and an angry, ruffled bird perches on top of the tallest one, while players in dark forest-green jerseys celebrate behind it. Brick-red ribbons on the trophy handles, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the trophies at center.
+In a 1950s trophy room, three loving-cup trophies stand in a row on a wooden mantel, and a scowling, ruffled bird has built its nest in the bowl of the tallest one, glaring out over the rim. Brick-red ribbons on the trophy handles. Through the window behind, a stadium's floodlights. Realistic bird, not a cartoon. Wide 3:1 banner composition with the trophies right of center.
 ```
 
 ### Week 16: "Megan and Jeff will play for the title."
@@ -157,7 +175,7 @@ Three loving-cup trophies stand in a row on a table at midfield, and an angry, r
 **Hero** (save as `2025-week-16/hero.png`):
 
 ```
-A snowy field on Christmas: two players in dark forest-green jerseys march side by side through the falling snow toward the goal posts, which have a wreath tied with a brick-red bow hanging from the crossbar. Snow-covered wooden grandstands. Wide 3:1 banner composition with the players right of center.
+Christmas Eve at an empty, snow-covered stadium: two sets of footprints cross the white field side by side toward the far goalposts, where a wreath tied with a brick-red bow hangs from the crossbar. Snow on the wooden grandstands, snow still falling, the floodlights glowing. Wide 3:1 banner composition with the footprints leading from the left foreground to the goalposts right of center.
 ```
 
 ### Week 15: "Megan advances by 0.26 points."
@@ -167,17 +185,17 @@ A snowy field on Christmas: two players in dark forest-green jerseys march side 
 **Hero** (save as `2025-week-15/hero.png`):
 
 ```
-A photo finish at the goal line: a player in a dark forest-green jersey and a player in a white jersey with red sleeve stripes both stretch the ball toward the line, and a referee lies flat on the turf peering at the tiny gap through a large magnifying glass. Extreme low angle at grass level, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the referee at center.
+In a press box overlooking the field, an antique brass balance scale holds a football in each pan, hanging almost perfectly level, tipped ever so slightly by one small three-lobed leaf resting on one of the footballs. The leaf is brick red. Through the wide press-box window behind, the field and packed wooden grandstands. Wide 3:1 banner composition with the scale at center.
 ```
 
 ### Week 14: "The playoff bracket is set."
 
-**Hook:** The final cut: the bracket is set and John misses by one spot.
+**Hook:** The final cut: the bracket is set and John G misses by one spot.
 
 **Hero** (save as `2025-week-14/hero.png`):
 
 ```
-A groundskeeper with a pair of large shears snips a brick-red rope stretched across the field; eight players in dark forest-green jerseys stand on the near side of the rope, and one player in a white jersey with red sleeve stripes is left alone on the far side, helmet in hand. Packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the shears at center.
+A game of musical chairs on the 50-yard line: eight players in dark forest-green jerseys have each dropped into a folding chair, and one player in a white jersey with red sleeve stripes is left standing with no chair, helmet in hand, as the brass band on the sideline stops playing. Packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the standing player right of center.
 ```
 
 ### Week 13: "The lowest-scoring week of the season."
@@ -239,7 +257,7 @@ A small spot illustration: a football hanging from a fishing hook on a line, a s
 **Hero** (save as `2025-week-09/hero.png`):
 
 ```
-A football game on a sandy beach: a ball carrier in a dark forest-green jersey dives across a goal line drawn in the sand just ahead of a defender in a white jersey with red sleeve stripes, and four sandcastles stand in a row along the sideline. Palm trees and a wooden boardwalk grandstand behind, a brick-red beach umbrella in the crowd. Wide 3:1 banner composition.
+Four sandcastles stand in a row on a Florida beach, each one taller than the last, a small brick-red pennant flying from the tallest. A football rests in the sand beside them, footprints lead away toward the water, and a 1950s wooden boardwalk and palm trees stretch along the background. Wide 3:1 banner composition with the sandcastles right of center.
 ```
 
 ### Week 8: "Jeff moves to 7–1."
@@ -269,7 +287,7 @@ Under a crescent moon at a night game, a running back in a dark forest-green jer
 **Hero** (save as `2025-week-06/hero.png`):
 
 ```
-Two small brick-red crowns tumble across the grass at the goal line, knocked loose, while two players in dark forest-green jerseys run past them in celebration and two players in white jerseys with red sleeve stripes sit on the turf behind. Low angle at grass level, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the crowns in the foreground.
+On a giant chessboard laid out across the 50-yard line, two king pieces have been knocked over and lie on their sides, their small crowns brick red, while the rest of the pieces still stand. Packed wooden grandstands behind, fans on their feet. Low angle at board level. Wide 3:1 banner composition with the fallen kings in the foreground.
 ```
 
 ### Week 5: "Joe and Jeff stay unbeaten."
@@ -279,7 +297,7 @@ Two small brick-red crowns tumble across the grass at the goal line, knocked loo
 **Hero** (save as `2025-week-05/hero.png`):
 
 ```
-A football stadium beside a lake: high above the field a bird soars with its wings spread, and in the lake beside the stands a fish leaps out of the water, while below them a player in a dark forest-green jersey runs with the ball. Packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the bird upper left and the fish right.
+A football stadium beside a lake: high above the field a bird soars with its wings spread wide, and in the lake beside the stands a fish leaps clear out of the water, both free and untouched. A small brick-red pennant flies from the grandstand. Wide 3:1 banner composition with the bird upper left and the fish right.
 ```
 
 ### Week 2: "Blowout city."
@@ -289,7 +307,7 @@ A football stadium beside a lake: high above the field a bird soars with its win
 **Hero** (save as `2025-week-02/hero.png`):
 
 ```
-A gale blows across the stadium: brick-red pennants stand straight out, fans' hats fly off, and a player in a white jersey with red sleeve stripes is blown off his feet as a ball carrier in a dark forest-green jersey runs past untouched. Wide shot from field level, packed wooden grandstands. Wide 3:1 banner composition.
+A gale tears through a 1950s stadium: brick-red pennants stand straight out from their poles, hats fly off the fans in the wooden grandstands, umbrellas turn inside out, and loose programs swirl through the air above the field. Wide shot from the edge of the field. Wide 3:1 banner composition.
 ```
 
 ### Week 1: "Angry Birds take flight."
@@ -299,7 +317,7 @@ A gale blows across the stadium: brick-red pennants stand straight out, fans' ha
 **Hero** (save as `2025-week-01/hero.png`):
 
 ```
-A ball carrier in a dark forest-green jersey breaks into the open field as a flock of birds bursts up from the turf around him and takes flight over the stadium. A defender in a white jersey with red sleeve stripes dives and misses. Low angle at grass level, late-afternoon light, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the runner right of center.
+At kickoff of the season's first game, a large flock of birds bursts from the top of the wooden grandstands and flies out over the stadium in a long V formation. The lead bird carries a small brick-red pennant in its beak. The players on the field below are tiny, looking up. Realistic birds, not cartoons. Wide 3:1 banner composition with the flock sweeping from left to upper right.
 ```
 
 ## 2024
@@ -331,7 +349,7 @@ A kicker in a dark forest-green jersey follows through on a long field goal, the
 **Hero** (save as `2024-week-15/hero.png`):
 
 ```
-A big player in a white jersey with red sleeve stripes wearing the number 1 lies flat on his back on the turf, while a player in a dark forest-green jersey steps over him and runs on with the ball. Low angle at grass level, late-afternoon light, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the runner right of center.
+Outside a stadium, a huge cast-iron statue of a football player wearing the number 1 lies toppled off its stone pedestal, face down in the grass, while a few groundskeepers in flat caps stand around it scratching their heads. Packed wooden grandstands and brick-red pennants behind. Wide 3:1 banner composition with the statue right of center.
 ```
 
 ### Week 14: "Cade takes the last spot on the final catch."
@@ -377,7 +395,7 @@ Six leather football helmets set in a neat row on the grass at the edge of the f
 **Hero** (save as `2024-week-11/hero.png`):
 
 ```
-Six kickers in dark forest-green jerseys stand in a row at the same yard line, and six footballs sail through the same set of uprights at once. A holder kneels in front of each. Wide shot from behind the kickers, packed wooden grandstands and brick-red pennants in the background, brick-red pennants. Wide 3:1 banner composition.
+Six fireworks burst at once in the night sky over a packed 1950s stadium, all at the same height in a neat row, fans in the wooden grandstands looking up, floodlights glowing. One small brick-red pennant on the press box. Wide 3:1 banner composition with the fireworks across the top.
 ```
 
 ### Week 10: "Andrew scores 22.1."
@@ -433,7 +451,7 @@ A center in a dark forest-green jersey snaps the ball back to an empty backfield
 **Hero** (save as `2024-week-06/hero.png`):
 
 ```
-A huge lineman in a dark forest-green jersey, built like a blacksmith, bursts straight through a wooden practice sled and two defenders in white jerseys with red sleeve stripes, splinters flying. A blacksmith's anvil sits on the sideline behind him. Low angle at grass level, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the lineman right of center.
+Beside a stadium, a huge blacksmith in a leather apron hammers a glowing football into shape on an iron anvil, sparks flying everywhere, his forge blazing behind him. The hot football is brick red. Through the open smithy doors, the packed wooden grandstands. Wide 3:1 banner composition with the blacksmith right of center.
 ```
 
 ### Week 5: "The kids rebelled."
@@ -443,7 +461,7 @@ A huge lineman in a dark forest-green jersey, built like a blacksmith, bursts st
 **Hero** (save as `2024-week-05/hero.png`):
 
 ```
-A small, wiry young player in a dark forest-green jersey stiff-arms a much bigger, older player in a white jersey with red sleeve stripes with a thick gray mustache, sending him stumbling backward as the youngster runs past with the ball. Sideline view at grass level, late-afternoon light, packed wooden grandstands and brick-red pennants in the background. Wide 3:1 banner composition with the young player right of center.
+A tug-of-war on the 50-yard line: two kids in oversized leather helmets pull the rope with all their might, and on the other end a mom and dad tumble forward onto the grass, losing. The handkerchief tied at the middle of the rope is brick red. Packed wooden grandstands behind, fans laughing. Wide 3:1 banner composition with the kids on the right.
 ```
 
 ### Week 4: "JT leads the league with 113."

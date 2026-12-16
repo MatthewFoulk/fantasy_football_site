@@ -29,8 +29,15 @@ const weeks = [...new Set(covers ?? [week])].sort((a, b) => b - a);
 // ---- art: files live in src/assets/newsletters/<issue id>/ ----
 const assets = import.meta.glob<ImageMetadata>("../assets/newsletters/**/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
 const assetFor = (file?: string) => (file ? assets[`../assets/newsletters/${issue.id}/${file}`] : undefined);
-const heroImg = assetFor(hero?.file);
-const artHint = (name: string) => `Save to data/raw/art/${issue.id}/, then: python pipeline/prepare_art.py ${issue.id} <file> ${name}`;
+// until an issue gets its own picture, a shared stand-in fills the gap (see docs/art-briefs.md)
+const PLACEHOLDER = {
+  hero: assets["../assets/newsletters/_placeholder/hero.webp"],
+  spot: assets["../assets/newsletters/_placeholder/spot.webp"],
+  heroAlt: "Illustration to come: a groundskeeper chalks the yard lines on an empty field at dawn.",
+  spotAlt: "Illustration to come: a pencil on a blank sheet of paper beside a football.",
+};
+const heroImg = assetFor(hero?.file) ?? PLACEHOLDER.hero;
+const heroAlt = hero?.file ? hero.alt : PLACEHOLDER.heroAlt;
 
 // ---- stories, lead first, then the rest in the order they were written ----
 const parsed = parseIssue(issue.body ?? "");
@@ -63,13 +70,10 @@ const cards = sidebar ?? (stage === "opening"
 async function spotHtml(key: string) {
   const spot = spots[key];
   if (!spot) return "";
-  const src = assetFor(spot.file);
-  if (src) {
-    const img = await getImage({ src, width: 720 });
-    return `<img class="spot" src="${img.src}" alt="${spot.alt.replace(/"/g, "&quot;")}" width="${img.attributes.width ?? ""}" height="${img.attributes.height ?? ""}" loading="lazy" decoding="async">`;
-  }
-  return `<figure class="art-placeholder spot-placeholder"><span class="ph-label">Illustration to come</span>` +
-    `<span class="ph-brief">${spot.brief}</span><span class="ph-file">${artHint(`spot-${key}`)}</span></figure>`;
+  const own = assetFor(spot.file);
+  const img = await getImage({ src: own ?? PLACEHOLDER.spot, width: 720 });
+  const alt = own ? spot.alt : PLACEHOLDER.spotAlt;
+  return `<img class="spot" src="${img.src}" alt="${alt.replace(/"/g, "&quot;")}" width="${img.attributes.width ?? ""}" height="${img.attributes.height ?? ""}" loading="lazy" decoding="async">`;
 }
 function rankHtml(value: string) {
   const v = Number(value);
@@ -105,17 +109,11 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   <h2 class="headline">{headline}</h2>
   {deck && <p class="deck">{deck}</p>}
 
-  {hero && (heroImg ? (
+  {hero && (
     <figure class="hero">
-      <Image src={heroImg} alt={hero.alt} widths={[800, 1200, 1800, 2400]} sizes="(max-width: 1140px) 100vw, 1140px" loading="eager" />
+      <Image src={heroImg} alt={heroAlt} widths={[800, 1200, 1800, 2400]} sizes="(max-width: 1140px) 100vw, 1140px" loading="eager" />
     </figure>
-  ) : (
-    <figure class="hero art-placeholder">
-      <span class="ph-label">Illustration to come</span>
-      <span class="ph-brief">{hero.brief}</span>
-      <span class="ph-file">{artHint("hero")}</span>
-    </figure>
-  ))}
+  )}
 
   <div class="cols">
     <div class="main">
@@ -187,15 +185,6 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   /* ---- hero art ---- */
   .hero { margin: 0 0 2rem; }
   .hero :global(img) { display: block; width: 100%; height: auto; }
-  :global(.art-placeholder) { display: flex; flex-direction: column; justify-content: center; gap: .5rem; padding: 1.5rem 2rem;
-    border: 2px dashed #9b927c; color: #3d3a32;
-    background-color: #f1ebdd;
-    background-image: radial-gradient(circle, rgba(31, 61, 43, .16) 1.2px, transparent 1.6px);
-    background-size: 7px 7px; }
-  .hero.art-placeholder { aspect-ratio: 3 / 1; min-height: 14rem; }
-  :global(.ph-label) { font-family: var(--font-sans); font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
-  :global(.ph-brief) { font-style: italic; font-size: 1rem; line-height: 1.45; max-width: 52rem; background: rgba(241, 235, 221, .85); }
-  :global(.ph-file) { font-family: var(--font-sans); font-size: .72rem; color: #6b6556; background: rgba(241, 235, 221, .85); }
 
   /* ---- reading column + rail ---- */
   .cols { display: grid; grid-template-columns: minmax(0, 44rem) minmax(15rem, 17.5rem); justify-content: space-between; gap: 3rem; }
@@ -225,8 +214,6 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
     letter-spacing: .14em; text-transform: uppercase; color: var(--forest); margin-top: .6rem; }
   .body :global(.stat-rank) { display: block; font-family: var(--font-sans); font-size: .85rem; color: var(--text-muted); margin-top: .25rem; }
   .body :global(.spot) { width: 100%; max-width: 20rem; height: auto; justify-self: end; }
-  .body :global(.spot-placeholder) { aspect-ratio: 1; max-width: 17rem; width: 100%; justify-self: end; padding: 1rem; }
-  .body :global(.spot-placeholder .ph-brief) { font-size: .82rem; }
 
   .signoff { font-size: 1.3rem; font-style: italic; margin: 1.5rem 0 0; }
   .part { font-family: var(--font-serif); font-size: .9rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -261,7 +248,6 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
     .dateline { font-size: .72rem; gap: .5rem; }
     .body { font-size: 1.15rem; }
     .body :global(.stat) { grid-template-columns: 1fr; }
-    .body :global(.spot), .body :global(.spot-placeholder) { justify-self: start; max-width: 14rem; }
-    .hero.art-placeholder { aspect-ratio: auto; padding: 1.25rem; }
+    .body :global(.spot) { justify-self: start; max-width: 14rem; }
   }
 </style>
