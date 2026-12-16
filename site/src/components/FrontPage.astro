@@ -12,6 +12,7 @@ import Accolades from "./times/Accolades.astro";
 import PlayoffRace from "./times/PlayoffRace.astro";
 import Standings from "./times/Standings.astro";
 import MatchupBoxes from "./times/MatchupBoxes.astro";
+import SeasonSoFar from "./times/SeasonSoFar.astro";
 
 interface Props {
   issue: CollectionEntry<"newsletters">;
@@ -45,7 +46,10 @@ const pools = scorePools(season, week);
 // ---- sidebar: set per issue, or by the stage of the season ----
 const hasOdds = odds.some((o) => o.season === season && o.as_of_week === week);
 const lateSeason = week >= meta.regular_season_weeks - 3 && week < meta.regular_season_weeks;
-const cards = sidebar ?? (hasOdds || playoff_odds || lateSeason
+const stage = week <= 3 ? "opening" : "regular";
+const cards = sidebar ?? (stage === "opening"
+  ? ["accolades", "matchups", "season-so-far"]
+  : hasOdds || playoff_odds || lateSeason
   ? ["accolades", "matchups", "standings", "playoff-race"]
   : ["accolades", "matchups", "standings"]);
 
@@ -136,6 +140,7 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
         c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={!cards.includes("standings")} />
         : c === "standings" ? <Standings season={season} week={week} />
         : c === "matchups" ? <MatchupBoxes season={season} week={week} />
+        : c === "season-so-far" ? <SeasonSoFar season={season} week={week} />
         : <Accolades season={season} week={week} />
       )}
     </aside>

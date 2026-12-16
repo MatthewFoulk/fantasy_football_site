@@ -36,7 +36,7 @@ const newsletters = defineCollection({
     // playoff odds the Commish quoted in this issue (owner key -> percent). When
     // set, the playoff race card shows these so it never contradicts the text.
     playoff_odds: z.record(z.string(), z.number()).optional(),
-    sidebar: z.array(z.enum(["accolades", "matchups", "standings", "playoff-race"])).optional(),
+    sidebar: z.array(z.enum(["accolades", "matchups", "standings", "playoff-race", "season-so-far"])).optional(),
     special_edition: z.boolean().default(false),
     covers: z.array(z.number()).optional(),  // weeks a combined issue covers, e.g. [7, 8]
   }),
