@@ -1,5 +1,5 @@
 ---
-// The Fieldhouse: championship banners in the rafters, then the all-time boards:
+// The Fieldhouse: four tabs — championship banners in the rafters, then the all-time boards:
 // the Record Board, the Postseason board, and the Wall of Shame (see lib/alltime.ts).
 import Base from "../layouts/Base.astro";
 import ChampionPennant from "../components/ChampionPennant.astro";
@@ -17,11 +17,18 @@ const banners = seasons.map((s) => {
 <Base title="The Fieldhouse" section="fieldhouse">
   <header class="room-title">
     <h1>The Fieldhouse</h1>
-    <p>Champions and records since 2009</p>
   </header>
 
-  <section aria-labelledby="rafters-h">
-    <h2 id="rafters-h" class="visually-hidden">The Rafters: champions by season</h2>
+  <nav class="fh-tabs" role="tablist" aria-label="Fieldhouse sections">
+    <a role="tab" id="tab-champions" href="#champions" aria-controls="champions" aria-selected="true">Champions</a>
+    <a role="tab" id="tab-records" href="#records" aria-controls="records" aria-selected="false" tabindex="-1">Regular season records</a>
+    <a role="tab" id="tab-postseason" href="#postseason" aria-controls="postseason" aria-selected="false" tabindex="-1">Postseason records</a>
+    <a role="tab" id="tab-shame" href="#shame" aria-controls="shame" aria-selected="false" tabindex="-1">Wall of Shame</a>
+  </nav>
+  <noscript><style>[role=tabpanel][hidden]{display:block!important}.fh-tabs{display:none}</style></noscript>
+
+  <section id="champions" role="tabpanel" aria-labelledby="tab-champions">
+    <h2 class="visually-hidden">The Rafters: champions by season</h2>
     <div class="rafters">
       <div class="beam" aria-hidden="true"></div>
       <ol class="banners">
@@ -37,20 +44,59 @@ const banners = seasons.map((s) => {
     </div>
   </section>
 
-  <section class="board-wrap" aria-labelledby="board-h">
-    <RecordBoard id="board-h" title="Record Board"
+  <section id="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+    <RecordBoard id="board-h" title="Regular Season Records"
       sub="Career · season · single game — win %, all-play and weekly high scores count the regular season only" records={recordBoard} />
   </section>
 
-  <section class="board-wrap" aria-labelledby="post-h">
-    <RecordBoard id="post-h" title="Postseason" variant="gold"
+  <section id="postseason" role="tabpanel" aria-labelledby="tab-postseason" hidden>
+    <RecordBoard id="post-h" title="Postseason Records" variant="gold"
       sub="Championship bracket only" records={postseasonBoard} />
   </section>
 
-  <section class="board-wrap shame-wrap" aria-labelledby="shame-h">
+  <section id="shame" role="tabpanel" aria-labelledby="tab-shame" hidden>
     <RecordBoard id="shame-h" title="Wall of Shame" variant="shame"
       sub="The lowest marks in league history" records={shameBoard} />
   </section>
+
+  <script>
+    // Tabs: one panel at a time; the URL hash (#records etc.) picks the panel so it can be linked.
+    const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.fh-tabs [role="tab"]')];
+    const ids = tabs.map((t) => t.getAttribute("aria-controls")!);
+    function show(id: string, focus = false) {
+      if (!ids.includes(id)) id = ids[0];
+      tabs.forEach((t) => {
+        const on = t.getAttribute("aria-controls") === id;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+        document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
+      });
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = ids[i];
+        history.replaceState(null, "", id === ids[0] ? location.pathname : `#${id}`);
+        show(id);
+      });
+      t.addEventListener("keydown", (e) => {
+        const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        tabs[(i + step + tabs.length) % tabs.length].click();
+        show(ids[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+    // old links to a banner (#banner-2019) stay on Champions
+    const fromHash = () => show(location.hash.slice(1));
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+    // a #records-style link should open the tab, not scroll past the title and tabs
+    if (ids.includes(location.hash.slice(1))) {
+      addEventListener("load", () => scrollTo(0, 0), { once: true });
+    }
+  </script>
 </Base>
 
 <style>
@@ -68,8 +114,19 @@ const banners = seasons.map((s) => {
   .banners a { display: block; height: 100%; text-decoration: none; transition: transform .15s ease; }
   .banners a:hover { transform: translateY(-3px) rotate(-1deg); }
 
-  .board-wrap { margin: 0 0 3rem; }
-  /* the Wall of Shame sits apart, below a plain rule: the basement */
-  .shame-wrap { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+  /* ---- section tabs ---- */
+  .fh-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem;
+    margin: -.6rem 0 2.2rem; padding-bottom: .1rem; border-bottom: 1px solid var(--rule); }
+  .fh-tabs a { font-family: var(--font-varsity); text-transform: uppercase; letter-spacing: .06em;
+    font-size: .82rem; color: var(--text-muted); text-decoration: none;
+    padding: .55rem .1rem .5rem; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .fh-tabs a:hover { color: var(--text); }
+  .fh-tabs a[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold, #c9a227); }
+  .fh-tabs a:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  @media (max-width: 560px) {
+    .fh-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .8rem; }
+    .fh-tabs a { text-align: center; font-size: .72rem; }
+  }
+  [role="tabpanel"] { margin-bottom: 3rem; }
 
 </style>
