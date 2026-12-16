@@ -10,10 +10,10 @@ interface Props {
 const { title, section, description = "Foulk Family Fantasy Football (FFFF), est. 2009." } = Astro.props;
 
 const rooms = [
-  { id: "times", href: "/", name: "Newsletter", sub: "The Foulk Times" },
-  { id: "pressbox", href: "/season/", name: "Scorebook", sub: "Weekly scores" },
-  { id: "fieldhouse", href: "/history/", name: "The Fieldhouse", sub: "Champions & records" },
-  { id: "filmroom", href: "/analysis/", name: "The Film Room", sub: "Analysis" },
+  { id: "times", href: "/", name: "Newsletter" },
+  { id: "pressbox", href: "/season/", name: "Scorebook" },
+  { id: "fieldhouse", href: "/history/", name: "The Fieldhouse" },
+  { id: "filmroom", href: "/analysis/", name: "The Film Room" },
 ];
 const current = rooms.find((r) => r.id === section)!;
 ---
@@ -54,7 +54,7 @@ const current = rooms.find((r) => r.id === section)!;
             {rooms.map((r) => (
               <li>
                 <a href={r.href} aria-current={r.id === section ? "page" : undefined}>
-                  <span class="name">{r.name.replace(/^The /, "")}</span><span class="sub">{r.sub}</span>
+                  {r.name.replace(/^The /, "")}
                 </a>
               </li>
             ))}

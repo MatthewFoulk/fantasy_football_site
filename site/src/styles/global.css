@@ -195,11 +195,10 @@ td.num, th.num { text-align: right; }
   .room-menu ul { list-style: none; margin: 0; padding: .35rem 0 .6rem; position: absolute; left: 0; right: 0; top: 100%;
     background: var(--forest-deep); border-top: 1px solid rgba(243, 234, 215, .2); border-bottom: 3px solid var(--gold);
     box-shadow: 0 10px 18px -8px rgb(0 0 0 / .5); }
-  .room-menu li a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .75rem 1.1rem;
-    color: var(--parchment); text-decoration: none; font-size: 1.05rem; border-left: 3px solid transparent; }
+  .room-menu li a { display: block; text-align: right; padding: .75rem 1.1rem;
+    color: var(--parchment); text-decoration: none; font-size: 1.05rem; border-right: 3px solid transparent; }
   .room-menu li a:hover { background: rgb(255 255 255 / .05); color: var(--gold-light); }
-  .room-menu li a[aria-current="page"] { border-left-color: var(--gold); color: var(--gold-light); }
-  .room-menu .sub { font: .75rem var(--font-sans); color: #b9c4b9; }
+  .room-menu li a[aria-current="page"] { border-right-color: var(--gold); color: var(--gold-light); }
 }
 
 .site-footer {
