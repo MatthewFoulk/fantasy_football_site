@@ -142,8 +142,9 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
     </div>
 
     <aside class="rail">
+      <a class="scorebook-link" href={`/season/${season}/week-${week}/`}>Check out the Scorebook for deeper insights →</a>
       {cards.map((c) =>
-        c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={!cards.includes("standings")} />
+        c === "playoff-race" ? <PlayoffRace season={season} week={week} quoted={playoff_odds} link={false} />
         : c === "standings" ? <Standings season={season} week={week} />
         : c === "matchups" ? weeks.map((w) => <MatchupBoxes season={season} week={w} />)
         : c === "season-so-far" ? <SeasonSoFar season={season} week={week} />
@@ -245,11 +246,16 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   .body :global(th.num), .body :global(td.num) { text-align: right; padding-left: 1.2rem; }
 
   .rail { align-self: start; display: flex; flex-direction: column; gap: 2rem; padding-top: 2.5rem; }
+  .scorebook-link { display: block; margin-bottom: -.75rem; padding: .7rem .9rem; border-left: 3px solid var(--gold);
+    background: rgb(31 61 43 / .06); font-family: var(--font-sans); font-weight: 500; font-size: .95rem; line-height: 1.35;
+    color: var(--forest); text-decoration: none; }
+  .scorebook-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .issue-nav.bottom { margin-top: 2.5rem; border-top: 1.5px solid var(--forest); border-bottom: 0; }
 
   @media (max-width: 900px) {
     .cols { grid-template-columns: 1fr; gap: 1rem; }
     .rail { position: static; padding-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .scorebook-link { grid-column: 1 / -1; margin-bottom: 0; }
   }
   @media (max-width: 640px) {
     .dateline { font-size: .72rem; gap: .5rem; }
