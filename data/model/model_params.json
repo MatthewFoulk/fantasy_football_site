@@ -8,7 +8,7 @@
   },
   "game_spread_sd": 27.5,
   "form_half_life_weeks": 4,
-  "projection_snapshot": "2026-12-15",
+  "projection_snapshot": "2026-12-16",
   "backtest_leave_one_season_out": {
     "FFFF v1 (calibrated ESPN best lineup)": {
       "games": 636,

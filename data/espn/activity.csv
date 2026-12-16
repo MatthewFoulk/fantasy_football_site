@@ -1,4 +1,11 @@
 season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
+2026,2026-12-15T21:40:06.105000+00:00,lineup move,4,2577417,Dak Prescott,BE,QB,
+2026,2026-12-15T21:40:06.105000+00:00,lineup move,4,4432577,C.J. Stroud,QB,BE,
+2026,2026-12-15T21:09:35.830000+00:00,lineup move,1,-16005,Browns D/ST,BE,D/ST,
+2026,2026-12-15T21:09:35.830000+00:00,lineup move,1,-16003,Bears D/ST,D/ST,BE,
+2026,2026-12-15T20:56:10.242000+00:00,dropped,-1,-16021,Eagles D/ST,,,
+2026,2026-12-15T20:56:05.765000+00:00,lineup move,22,-16021,Eagles D/ST,D/ST,BE,
+2026,2026-12-15T20:56:05.765000+00:00,lineup move,22,-16026,Seahawks D/ST,BE,D/ST,
 2026,2026-12-15T13:53:10.777000+00:00,lineup move,18,4361307,Trey McBride,BE,TE,
 2026,2026-12-15T13:53:10.777000+00:00,lineup move,18,4243331,Cade Otton,TE,BE,
 2026,2026-12-15T13:04:58.382000+00:00,lineup move,14,4569173,Rhamondre Stevenson,RB,BE,
