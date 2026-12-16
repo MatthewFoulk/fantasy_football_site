@@ -41,6 +41,7 @@ const newsletters = defineCollection({
     covers: z.array(z.number()).optional(),  // weeks a combined issue covers, e.g. [7, 8]
     // email-only text after "Hi All," (paragraphs, blank-line separated); never shown on the site
     email_intro: z.string().optional(),
+    subject_hook: z.string().optional(),  // email subject: "<season> FFFF Week <n> Recap: <hook>"
   }),
 });
 

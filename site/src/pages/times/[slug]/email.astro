@@ -16,7 +16,7 @@ export async function getStaticPaths() {
   return issues.map((issue) => ({ params: { slug: issue.id }, props: { issue } }));
 }
 const { issue } = Astro.props;
-const { season, week, headline, deck, hero, spots, email_intro } = issue.data;
+const { season, week, headline, deck, hero, spots, email_intro, subject_hook } = issue.data;
 const site = Astro.site!;
 const abs = (path: string) => new URL(path, site).href;
 const issueUrl = abs(`/times/${issue.id}/`);
@@ -109,7 +109,8 @@ if (email_intro) {
 }
 const stories = await Promise.all(parsed.stories.map(async (s) => ({ title: s.title, html: await emailize(s.html) })));
 const postscript = parsed.postscript ? await emailize(parsed.postscript) : "";
-const subject = `The Foulk Times · Week ${week}: ${headline}`;
+// house format, plus an optional short hook from the front matter
+const subject = `${season} FFFF Week ${week} Recap` + (subject_hook ? `: ${subject_hook}` : "");
 ---
 <!doctype html>
 <html lang="en">
@@ -122,16 +123,26 @@ const subject = `The Foulk Times · Week ${week}: ${headline}`;
     body { margin: 0; background: #e9e3d4; }
     .toolbar { font-family: Helvetica, Arial, sans-serif; background: #1f3d2b; color: #fbf8f1; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
     .toolbar button { font: 700 15px Helvetica, Arial, sans-serif; background: #c9a227; color: #15291d; border: 0; border-radius: 3px; padding: 10px 18px; cursor: pointer; }
-    .toolbar .subject { font-size: 14px; opacity: .9; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .toolbar .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    .toolbar .notice { font-size: 16px; }
+    .toolbar .notice a { color: #e2c35b; font-weight: 700; }
+    .toolbar .tools { font-size: 14px; padding-top: 12px; border-top: 1px solid rgb(251 248 241 / .2); }
+    .toolbar .tools button { font-size: 14px; padding: 8px 14px; }
+    .toolbar .tools button.ghost { background: transparent; color: #fbf8f1; border: 1px solid rgb(251 248 241 / .5); }
     .toolbar .status { font-size: 14px; color: #e2c35b; }
     .frame { padding: 24px 12px; }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <button type="button" id="copy">Copy email</button>
-    <span class="subject">Then paste into a new Gmail message. Subject: <strong>{subject}</strong></span>
-    <span class="status" id="status" aria-live="polite"></span>
+    <p class="row notice" style="margin:0;"><span><strong>This is the email version of this issue.</strong> <a href={issueUrl}>Read it on the website &rarr;</a></span></p>
+    <div class="row tools">
+      <span>Subject: <strong id="subject">{subject}</strong></span>
+      <button type="button" class="ghost" id="copy-subject">Copy subject</button>
+      <button type="button" id="copy">Copy email</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
   </div>
   <div class="frame">
     <div id="email">
@@ -188,6 +199,10 @@ const subject = `The Foulk Times · Week ${week}: ${headline}`;
   <script>
     const btn = document.getElementById("copy")!;
     const status = document.getElementById("status")!;
+    document.getElementById("copy-subject")!.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("subject")!.textContent!);
+      status.textContent = "Subject copied.";
+    });
     btn.addEventListener("click", async () => {
       const el = document.getElementById("email")!;
       try {
@@ -195,7 +210,7 @@ const subject = `The Foulk Times · Week ${week}: ${headline}`;
           "text/html": new Blob([el.innerHTML], { type: "text/html" }),
           "text/plain": new Blob([el.innerText], { type: "text/plain" }),
         })]);
-        status.textContent = "Copied. Paste it into Gmail.";
+        status.textContent = "Email copied. Paste it into a new Gmail message.";
       } catch {
         // older browsers: select the email so Ctrl+C copies it
         const range = document.createRange();
