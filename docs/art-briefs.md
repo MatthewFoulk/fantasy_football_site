@@ -221,7 +221,7 @@ A bundle of old dynamite sticks with a fizzing lit fuse sits on the 50-yard line
 **Spot `megan`**: Ms. Sassafras: the 157.05 callout. (save as `2025-week-12/spot-megan.png`):
 
 ```
-A small spot illustration: a single three-lobed sassafras leaf resting on a football, isolated on a plain off-white paper background. Square 1:1 composition.
+A small spot illustration: a single three-lobed sassafras leaf resting on a football, isolated on a plain off-white paper background. Square 1:1 composition. The leaf is brick red.
 ```
 
 ### Week 11: "Jean upsets the No. 2 seed."
