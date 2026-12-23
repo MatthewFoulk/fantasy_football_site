@@ -59091,7 +59091,7 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,1,-16003,Bears D/ST,D/ST,CHI,BE,False,,13.59,ADD,roster
 2026,16,1,4038815,Rico Dowdle,RB,PIT,BE,False,,8.72,ADD,roster
 2026,16,1,15683,Justin Tucker,K,KC,K,True,,9.09,ADD,roster
-2026,16,4,4362628,Ja'Marr Chase,WR,CIN,WR,True,,16.92,DRAFT,roster
+2026,16,4,4362628,Ja'Marr Chase,WR,CIN,WR,True,,16.48,DRAFT,roster
 2026,16,4,4428331,Rashee Rice,WR,KC,BE,False,,6.88,DRAFT,roster
 2026,16,4,4567048,Kenneth Walker III,RB,KC,RB,True,,17.86,DRAFT,roster
 2026,16,4,2577417,Dak Prescott,QB,DAL,QB,True,,21.16,DRAFT,roster
@@ -59103,7 +59103,7 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,4,-16014,Rams D/ST,D/ST,LAR,BE,False,,14.88,ADD,roster
 2026,16,4,3917232,Tyler Bass,K,BUF,K,True,,9.37,ADD,roster
 2026,16,4,-16019,Giants D/ST,D/ST,NYG,D/ST,True,,12.03,ADD,roster
-2026,16,4,4360248,Kyle Pitts Sr.,TE,ATL,BE,False,,6.4,ADD,roster
+2026,16,4,4360248,Kyle Pitts Sr.,TE,ATL,BE,False,,6.14,ADD,roster
 2026,16,8,4685382,Omarion Hampton,RB,LAC,RB/WR,True,,13.24,DRAFT,roster
 2026,16,8,3929630,Saquon Barkley,RB,PHI,BE,False,,11.62,DRAFT,roster
 2026,16,8,4567750,Emeka Egbuka,WR,TB,BE,False,,8.1,DRAFT,roster
@@ -59112,9 +59112,9 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,8,4431611,Caleb Williams,QB,CHI,QB,True,,23.12,DRAFT,roster
 2026,16,8,4429096,Blake Corum,RB,LAR,RB,True,,15.0,DRAFT,roster
 2026,16,8,2971573,Ka'imi Fairbairn,K,HOU,K,True,,10.67,DRAFT,roster
-2026,16,8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,True,,13.89,DRAFT,roster
+2026,16,8,-16027,Buccaneers D/ST,D/ST,TB,D/ST,True,,14.81,DRAFT,roster
 2026,16,8,4569603,Malik Washington,WR,MIA,IR,False,,0.0,ADD,roster
-2026,16,8,3917792,Daniel Jones,QB,ATL,BE,False,,0.0,ADD,roster
+2026,16,8,3917792,Daniel Jones,QB,ATL,BE,False,,16.39,ADD,roster
 2026,16,8,4360635,Chig Okonkwo,TE,WSH,TE,True,,5.14,ADD,roster
 2026,16,8,-16011,Colts D/ST,D/ST,IND,BE,False,,13.03,ADD,roster
 2026,16,8,3916433,Jakobi Meyers,WR,JAX,BE,False,,9.44,ADD,roster
@@ -59127,13 +59127,13 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,9,4608686,Kyle Monangai,RB,CHI,RB,True,,11.0,ADD,roster
 2026,16,9,15864,Geno Smith,QB,NYJ,BE,False,,19.19,ADD,roster
 2026,16,9,-16030,Jaguars D/ST,D/ST,JAX,D/ST,True,,12.87,ADD,roster
-2026,16,9,4429615,Zay Flowers,WR,BAL,WR,True,,11.3,TRADE,roster
+2026,16,9,4429615,Zay Flowers,WR,BAL,WR,True,,11.32,TRADE,roster
 2026,16,9,4686361,Cam Little,K,JAX,K,True,,11.85,ADD,roster
 2026,16,9,4682745,Jaylen Wright,RB,MIA,BE,False,,5.13,ADD,roster
 2026,16,9,2573401,Tyler Higbee,TE,LAR,TE,True,,3.99,ADD,roster
-2026,16,11,4362238,Chase Brown,RB,CIN,BE,False,,13.0,DRAFT,roster
+2026,16,11,4362238,Chase Brown,RB,CIN,BE,False,,0.0,DRAFT,roster
 2026,16,11,4431459,Tyler Warren,TE,IND,TE,True,,7.99,DRAFT,roster
-2026,16,11,4432620,Parker Washington,WR,JAX,BE,False,,14.93,DRAFT,roster
+2026,16,11,4432620,Parker Washington,WR,JAX,RB/WR,True,,14.93,DRAFT,roster
 2026,16,11,4262921,Justin Jefferson,WR,MIN,WR,True,,16.06,TRADE,roster
 2026,16,11,4870808,Jeremiyah Love,RB,ARI,IR,False,,8.8,TRADE,roster
 2026,16,11,12483,Matthew Stafford,QB,LAR,BE,False,,12.4,TRADE,roster
@@ -59142,10 +59142,10 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,11,4689936,Jake Bates,K,DET,K,True,,10.04,ADD,roster
 2026,16,11,4702555,Jonah Coleman,RB,DEN,RB,True,,13.87,ADD,roster
 2026,16,11,4832955,Emmett Johnson,RB,KC,BE,False,,8.49,ADD,roster
-2026,16,11,4612826,Ladd McConkey,WR,LAC,RB/WR,True,,11.09,ADD,roster
+2026,16,11,4612826,Ladd McConkey,WR,LAC,BE,False,,11.09,ADD,roster
 2026,16,11,4575131,Jacory Croskey-Merritt,RB,WSH,BE,False,,9.15,ADD,roster
 2026,16,11,4429084,Anthony Richardson Sr.,QB,IND,QB,True,,19.55,ADD,roster
-2026,16,14,4430807,Bijan Robinson,RB,ATL,RB/WR,True,,17.36,DRAFT,roster
+2026,16,14,4430807,Bijan Robinson,RB,ATL,RB/WR,True,,17.01,DRAFT,roster
 2026,16,14,3918298,Josh Allen,QB,BUF,QB,True,,23.82,DRAFT,roster
 2026,16,14,4426354,George Pickens,WR,DAL,WR,True,,11.87,DRAFT,roster
 2026,16,14,4882093,Bhayshul Tuten,RB,JAX,RB,True,,17.08,DRAFT,roster
@@ -59155,7 +59155,7 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,14,4362081,Cameron Dicker,K,LAC,K,True,,8.72,DRAFT,roster
 2026,16,14,4360689,Tyler Shough,QB,NO,BE,False,,0.0,DRAFT,roster
 2026,16,14,-16017,Patriots D/ST,D/ST,NE,BE,False,,12.81,DRAFT,roster
-2026,16,14,3116164,Mike Gesicki,TE,CIN,BE,False,,5.49,ADD,roster
+2026,16,14,3116164,Mike Gesicki,TE,CIN,BE,False,,5.34,ADD,roster
 2026,16,14,5083754,Ryan Flournoy,WR,DAL,BE,False,,5.72,ADD,roster
 2026,16,14,-16028,Commanders D/ST,D/ST,WSH,D/ST,True,,13.79,ADD,roster
 2026,16,15,4379399,James Cook III,RB,BUF,RB,True,,15.33,DRAFT,roster
@@ -59215,7 +59215,7 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,22,-16026,Seahawks D/ST,D/ST,SEA,D/ST,True,,14.54,DRAFT,roster
 2026,16,22,2969939,Jameis Winston,QB,NYG,BE,False,,1.76,ADD,roster
 2026,16,22,4249087,Matt Gay,K,LV,K,True,,11.23,ADD,roster
-2026,16,22,4239993,Tee Higgins,WR,CIN,WR,True,,11.31,TRADE,roster
+2026,16,22,4239993,Tee Higgins,WR,CIN,WR,True,,11.02,TRADE,roster
 2026,16,22,4241478,DeVonta Smith,WR,PHI,RB/WR,True,,12.2,TRADE,roster
 2026,16,22,4360698,Joe Milton III,QB,PHI,QB,True,,0.0,ADD,roster
 2026,16,22,4695883,Jalen Coker,WR,CAR,BE,False,,9.24,ADD,roster
@@ -59240,9 +59240,9 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,23,4686468,Seth McGowan,RB,IND,BE,False,,7.05,ADD,roster
 2026,16,23,2576925,Darren Waller,TE,CAR,TE,True,,4.94,ADD,roster
 2026,16,24,4241389,CeeDee Lamb,WR,DAL,RB/WR,True,,16.02,DRAFT,roster
-2026,16,24,4426502,Drake London,WR,ATL,WR,True,,12.84,DRAFT,roster
+2026,16,24,4426502,Drake London,WR,ATL,WR,True,,12.07,DRAFT,roster
 2026,16,24,4685702,Quinshon Judkins,RB,CLE,BE,False,,11.33,DRAFT,roster
-2026,16,24,3915511,Joe Burrow,QB,CIN,QB,True,,22.94,DRAFT,roster
+2026,16,24,3915511,Joe Burrow,QB,CIN,QB,True,,22.68,DRAFT,roster
 2026,16,24,4426388,Jameson Williams,WR,DET,BE,False,,11.15,DRAFT,roster
 2026,16,24,4432710,TreVeyon Henderson,RB,NE,IR,False,,2.7,DRAFT,roster
 2026,16,24,4361050,Isaiah Likely,TE,NYG,TE,True,,11.16,DRAFT,roster
@@ -59252,7 +59252,7 @@ season,week,team_id,player_id,player_name,position,nfl_team,lineup_slot,is_start
 2026,16,24,-16012,Chiefs D/ST,D/ST,KC,D/ST,True,,12.52,ADD,roster
 2026,16,24,4430539,Brenton Strange,TE,JAX,BE,False,,5.65,ADD,roster
 2026,16,24,3052587,Baker Mayfield,QB,TB,BE,False,,18.72,ADD,roster
-2026,16,24,3116389,Samaje Perine,RB,CIN,RB,True,,7.19,ADD,roster
+2026,16,24,3116389,Samaje Perine,RB,CIN,RB,True,,14.32,ADD,roster
 2026,16,25,4426515,Puka Nacua,WR,LAR,BE,False,,0.0,DRAFT,roster
 2026,16,25,3916387,Lamar Jackson,QB,BAL,IR,False,,0.0,DRAFT,roster
 2026,16,25,15847,Travis Kelce,TE,KC,TE,True,,9.58,DRAFT,roster

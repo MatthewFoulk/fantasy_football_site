@@ -87,9 +87,23 @@ for review before anything is overridden.
   `pipeline/espn_client.py` points 2019 at them. All 224 team-weeks now reconcile.
 
 ### 8. Current-season-only data
-ESPN serves the activity log (adds, drops, lineup moves, team name changes),
-free-agent pools and player cards only for the current season. The weekly run
-saves them; once ESPN starts a new season, earlier ones are gone.
+ESPN serves the activity log (adds, drops, lineup moves, team name changes)
+and player cards only for the current season. The weekly run saves them; once ESPN
+starts a new season, earlier ones are gone.
+
+### 8a. Roster weeks are not a player's season
+- **Looks like:** adding up a player's (or a D/ST's) points in `player_weeks` gives
+  his season total.
+- **Actually:** `player_weeks` only has the weeks he sat on a fantasy roster. In
+  2026 week 15 this ranked the Seahawks D/ST above the Vikings, which ESPN has #1.
+  The old free-agent snapshot made it worse: it took each player's status on the
+  day it ran, not his status that week.
+- **Fixed:** `nfl_player_weeks` holds every NFL player's points every week since
+  2018, rostered or not (`fantasy_team_id` says who had him). `nfl_player_seasons`
+  holds ESPN's own season total and position rank. Season-long totals and ranks
+  come from `nfl_player_seasons`; `free_agent_weeks` is now the players no team had
+  that week. Data checks confirm roster points match the full feed and that ESPN's
+  current-season totals equal the sum of the weeks.
 
 ### 9. Team logos
 - **Looks like:** a logo link per team-season (back to 2009), but 18 of 68 links

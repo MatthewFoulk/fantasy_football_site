@@ -203,6 +203,9 @@ These go in the issue's frontmatter and appear on the site, not in the email.
 - Claims like "first ever", "league record" or "only manager to…" are checked against
   league history. If one is wrong, it's raised with Matt, not quietly reworded.
 - Player points come from ESPN and are checked where possible.
+- A player's or defense's season total or rank ("the #1 defense") comes from
+  `nfl_player_seasons`, ESPN's own numbers. Never add up `player_weeks` for it: that
+  only counts the weeks he was on a fantasy roster.
 - Wording that Matt wrote stays his. Fill the gaps and smooth the joins; don't
   rewrite lines that already work.
 

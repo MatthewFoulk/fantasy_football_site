@@ -87,6 +87,34 @@ WITH checks AS (
     FROM games g LEFT JOIN lineup_totals l USING (season, week, team_id)
     WHERE g.is_complete AND NOT g.is_placeholder_team AND l.team_id IS NULL
 
+    -- nfl_player_weeks is the full record of player points; roster points must agree with it
+    UNION ALL
+    SELECT 'rostered players'' points match ESPN''s all-player feed', 'warning', COUNT(*),
+           ANY_VALUE(r.season || ' wk ' || r.week || ' ' || r.player_name || ': ' || r.points || ' vs ' || n.points)
+    FROM player_weeks r JOIN nfl_player_weeks n USING (season, week, player_id)
+    WHERE ABS(r.points - n.points) > 0.05
+
+    UNION ALL
+    SELECT 'rostered players who scored are in ESPN''s all-player feed', 'warning', COUNT(*),
+           ANY_VALUE(r.season || ' wk ' || r.week || ' ' || r.player_name)
+    FROM player_weeks r
+    WHERE r.points <> 0
+      AND r.season IN (SELECT DISTINCT season FROM nfl_player_weeks)
+      AND r.week <= (SELECT MAX(week) FROM nfl_player_weeks n WHERE n.season = r.season)
+      AND NOT EXISTS (SELECT 1 FROM nfl_player_weeks n
+                      WHERE n.season = r.season AND n.week = r.week AND n.player_id = r.player_id)
+
+    -- ESPN's season totals (used for ranks) must equal the weeks we have, so a season-long
+    -- rank never comes from partial data. Current season only: a finished season's ESPN
+    -- total also counts the NFL weeks after our fantasy season ends.
+    UNION ALL
+    SELECT 'ESPN season totals match the sum of every week', 'warning', COUNT(*),
+           ANY_VALUE(s.season || ' ' || s.player_name || ': ' || s.points || ' vs ' || w.total)
+    FROM nfl_player_seasons s
+    JOIN (SELECT season, player_id, ROUND(SUM(points), 2) AS total FROM nfl_player_weeks GROUP BY ALL) w
+      USING (season, player_id)
+    WHERE ABS(s.points - w.total) > 0.1 AND s.season = (SELECT MAX(season) FROM nfl_player_seasons)
+
     UNION ALL
     SELECT 'spreadsheet season records that differ from ours', 'warning', COUNT(*),
            ANY_VALUE(s.season || ' team ' || s.team_id)

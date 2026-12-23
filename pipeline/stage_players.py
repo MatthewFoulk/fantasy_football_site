@@ -4,7 +4,8 @@ Writes:
   player_weeks.csv       every rostered player, every week: slot, points, projection
   draft_picks.csv        every draft pick, every season
   transactions.csv       adds, drops, waiver claims (with bids), accepted trades
-  free_agent_weeks.csv   top unrostered players each week (saved from the current season on)
+  nfl_player_weeks.csv   every NFL player's points each week, rostered or not (2018+)
+  nfl_player_seasons.csv ESPN's season total and position rank for every NFL player (2018+)
   activity.csv           timestamped moves incl. lineup changes (saved from the current season on)
   team_name_changes.csv  team name / abbreviation changes (saved from the current season on)
   player_cards.csv       ESPN ownership %, rankings, injury status (latest snapshot)
@@ -128,16 +129,29 @@ def transactions(season, names):
     return rows
 
 
-def free_agent_weeks(season):
+def nfl_player_weeks(season):
     rows = []
-    for week in weeks_saved(season, "free_agents"):
-        for fa in load_raw_gz(season, f"free_agents/week{week:02d}"):
-            p = fa["player"]
+    for week in weeks_saved(season, "nfl_players"):
+        for p in load_raw_gz(season, f"nfl_players/week{week:02d}"):
             rows.append({
                 "season": season, "week": week, "player_id": p.get("id"), "player_name": p.get("fullName"),
-                "position": PLAYER_POSITION.get(p.get("defaultPositionId")), "status": fa.get("status"),
+                "position": PLAYER_POSITION.get(p.get("defaultPositionId")),
+                "nfl_team": PRO_TEAM_MAP.get(p.get("proTeamId")),
                 "points": points(p, 0), "projected_points": points(p, 1),
             })
+    return rows
+
+
+def nfl_player_seasons(season):
+    rows = []
+    for p in load_raw_gz(season, "nfl_season") or []:
+        rows.append({
+            "season": season, "player_id": p.get("id"), "player_name": p.get("fullName"),
+            "position": PLAYER_POSITION.get(p.get("defaultPositionId")),
+            "nfl_team": PRO_TEAM_MAP.get(p.get("proTeamId")),
+            "points": None if p.get("points") is None else round(p["points"], 2),
+            "position_rank": p.get("positionalRanking"), "overall_rank": p.get("totalRanking"),
+        })
     return rows
 
 
@@ -182,8 +196,8 @@ def player_cards(season):
 
 
 def main():
-    out = {k: [] for k in ("player_weeks", "draft_picks", "transactions", "free_agent_weeks",
-                           "activity", "team_name_changes", "player_cards")}
+    out = {k: [] for k in ("player_weeks", "draft_picks", "transactions", "nfl_player_weeks",
+                           "nfl_player_seasons", "activity", "team_name_changes", "player_cards")}
     staged = seasons_with_raw("rosters")  # other seasons keep their committed rows
     for season in staged:
         weeks = player_weeks(season)
@@ -191,9 +205,11 @@ def main():
         out["player_weeks"] += weeks
         out["draft_picks"] += draft_picks(season, names)
         out["transactions"] += transactions(season, names)
+        nfl_weeks = nfl_player_weeks(season)
+        out["nfl_player_weeks"] += nfl_weeks
+        out["nfl_player_seasons"] += nfl_player_seasons(season)
         if season == current_season():
-            out["free_agent_weeks"] += free_agent_weeks(season)
-            names |= {r["player_id"]: r["player_name"] for r in out["free_agent_weeks"]}
+            names |= {r["player_id"]: r["player_name"] for r in nfl_weeks}
             moves, renames = activity(season, names)
             out["activity"] += moves
             out["team_name_changes"] += renames
