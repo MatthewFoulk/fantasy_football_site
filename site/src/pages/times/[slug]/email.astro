@@ -111,7 +111,7 @@ if (email_intro) {
 const stories = await Promise.all(parsed.stories.map(async (s) => ({ title: s.title, html: await emailize(s.html) })));
 const postscript = parsed.postscript ? await emailize(parsed.postscript) : "";
 // house format, plus an optional short hook from the front matter
-const subject = `${season} FFFF Week ${week} Recap` + (subject_hook ? `: ${subject_hook}` : "");
+const subject = `${season} FFFF ${weekLabel(season, week)} Recap` + (subject_hook ? `: ${subject_hook}` : "");
 ---
 <!doctype html>
 <html lang="en">

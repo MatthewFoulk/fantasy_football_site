@@ -9,6 +9,7 @@ import RecordBoard from "../../components/RecordBoard.astro";
 import { seasons, fmt, ordinal } from "../../lib/data";
 import { seasonPage } from "../../lib/fieldhouse";
 import { getIssues } from "../../lib/issues";
+import { weekLabel } from "../../lib/playoffs";
 
 export function getStaticPaths() {
   return seasons.map((s) => ({ params: { year: String(s.season) } }));
@@ -111,7 +112,7 @@ const cut = v.rows.filter((r) => r.seed).length;
       <>
         <h3>From the newsletter</h3>
         <ul class="issues">
-          {issues.map((i) => <li><a href={`/times/${i.id}/`}><span>Week {i.data.week}</span> {i.data.headline}</a></li>)}
+          {issues.map((i) => <li><a href={`/times/${i.id}/`}><span>{weekLabel(i.data.season, i.data.week)}</span> {i.data.headline}</a></li>)}
         </ul>
       </>
     )}

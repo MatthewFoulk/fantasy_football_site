@@ -4,6 +4,7 @@
 // (its `covers` field), before the newsletter started, or missing.
 import Base from "../../layouts/Base.astro";
 import { getIssues } from "../../lib/issues";
+import { weekLabel } from "../../lib/playoffs";
 
 const issues = await getIssues();
 const firstSeason = Math.min(...issues.map((i) => i.data.season));
@@ -27,7 +28,7 @@ for (const season of seasons) {
       out.push({ week, kind: "issue", href: `/times/${own.id}/`, headline: own.data.headline,
         combined: covers && covers.length > 1 ? `Weeks ${covers.join(" and ")}` : undefined });
     } else if (combo) {
-      out.push({ week, kind: "gap", note: `Covered in the Week ${combo.data.week} issue`, href: `/times/${combo.id}/` });
+      out.push({ week, kind: "gap", note: `Covered in the ${weekLabel(season, combo.data.week)} issue`, href: `/times/${combo.id}/` });
     } else if (season === firstSeason && week < first) {
       out.push({ week, kind: "gap", note: `The newsletter started in Week ${first}` });
     } else {
@@ -50,11 +51,11 @@ for (const season of seasons) {
         {rows.get(season)!.map((r) => (
           <li class={r.kind}>
             {r.kind === "issue" ? (
-              <a href={r.href}><span class="wk">Week {r.week}</span> {r.headline}{r.combined && <span class="combined"> · {r.combined}</span>}</a>
+              <a href={r.href}><span class="wk">{weekLabel(season, r.week)}</span> {r.headline}{r.combined && <span class="combined"> · {r.combined}</span>}</a>
             ) : r.href ? (
-              <a href={r.href}><span class="wk">Week {r.week}</span> <span class="note">{r.note}</span></a>
+              <a href={r.href}><span class="wk">{weekLabel(season, r.week)}</span> <span class="note">{r.note}</span></a>
             ) : (
-              <span class="row"><span class="wk">Week {r.week}</span> <span class="note">{r.note}</span></span>
+              <span class="row"><span class="wk">{weekLabel(season, r.week)}</span> <span class="note">{r.note}</span></span>
             )}
           </li>
         ))}
@@ -69,7 +70,7 @@ for (const season of seasons) {
   ul { list-style: none; padding: 0; margin: 0; }
   li { border-bottom: 1px solid #cfc2a2; }
   li a, li .row { display: block; padding: .6rem 0; text-decoration: none; font-size: 1.15rem; }
-  .wk { display: inline-block; min-width: 5.5rem; font-family: var(--font-sans); font-size: .75rem;
+  .wk { display: inline-block; min-width: 7.5rem; font-family: var(--font-sans); font-size: .75rem;
     letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
   .gap .wk { color: var(--text-muted); }
   .note { font-style: italic; color: var(--text-muted); font-size: 1rem; }

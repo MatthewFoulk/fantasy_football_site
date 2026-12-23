@@ -190,7 +190,8 @@ These go in the issue's frontmatter and appear on the site, not in the email.
   paper, square.
 - **Email:** `subject_hook` sets the email subject, "<season> FFFF Week <n> Recap:
   <hook>" (a short phrase like "The Bracket Is Set"); leave it out for the plain
-  subject. `email_intro` adds a note near the top of the email only (it isn't shown
+  subject. Playoff issues use the round in place of the week ("2026 FFFF
+  Quarterfinals Recap"), as the site's dateline and archive do. `email_intro` adds a note near the top of the email only (it isn't shown
   on the site).
 
 ## Facts and fixing the text
