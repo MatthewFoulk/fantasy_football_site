@@ -157,7 +157,11 @@ extra packages: `pip install -r requirements-one-time.txt`.
 The tests check the site data (games, owners, champions, title odds), every newsletter
 issue (front matter, art files, stat callouts, John K and John G in headlines and decks)
 and, once `npm run build` has run, the finished site (links, link previews, the 404 page,
-nothing private published, the two Johns told apart). They run on every push to main
+nothing private published, the two Johns told apart, and every page fitting a phone
+screen with no sideways scrolling, newsletter tables included). The phone check opens
+each page in headless Chrome, so it needs `.venv\Scripts\python -m playwright install
+chromium` once; it is skipped without it. Run the tests after `npm run build` before
+pushing a newsletter. They run on every push to main
 ([tests.yml](.github/workflows/tests.yml)) and in the weekly update, which commits
 nothing if a test fails.
 

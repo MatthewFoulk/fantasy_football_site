@@ -262,7 +262,7 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   .issue-nav.bottom { margin-top: 2.5rem; border-top: 1.5px solid var(--forest); border-bottom: 0; }
 
   @media (max-width: 900px) {
-    .cols { grid-template-columns: 1fr; gap: 1rem; }
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .rail { position: static; padding-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
     .scorebook-link { grid-column: 1 / -1; margin-bottom: 0; }
   }
@@ -271,5 +271,8 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
     .body { font-size: 1.15rem; }
     .body :global(.stat) { grid-template-columns: 1fr; }
     .body :global(.spot) { justify-self: start; max-width: 14rem; }
+    .body :global(th) { letter-spacing: .04em; font-size: .7rem; padding-right: .6rem; }
+    .body :global(td) { padding-right: .6rem; font-size: .95rem; }
+    .body :global(th.num), .body :global(td.num) { padding-left: .6rem; }
   }
 </style>

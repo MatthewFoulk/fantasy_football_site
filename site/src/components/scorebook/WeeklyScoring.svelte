@@ -40,7 +40,7 @@
   </div>
 
   <div class="plot" bind:clientWidth={width}>
-    <svg {width} {height} role="img" aria-label={`Every score this week, from ${f2(lo?.points ?? null)} to ${f2(hi?.points ?? null)}`}>
+    <svg {width} {height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Every score this week, from ${f2(lo?.points ?? null)} to ${f2(hi?.points ?? null)}`}>
       <line x1={m.l} x2={width - m.r} y1={base + r + 6} y2={base + r + 6} class="axis" />
       {#each ticks as t}
         <line x1={x(t)} x2={x(t)} y1={base + r + 6} y2={base + r + 11} class="axis" />
@@ -95,7 +95,8 @@
   .all { margin-left: auto; all: unset; margin-left: auto; cursor: pointer; font-size: 1.05rem; color: var(--forest); border-bottom: 1.5px solid var(--forest); }
   .all:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .plot { position: relative; margin-top: .5rem; }
-  svg { display: block; overflow: visible; }
+  /* scales with its box until hydrated (client:visible renders at the default width), 1:1 after */
+  svg { display: block; overflow: visible; width: 100%; height: auto; }
   .axis { stroke: #3a3a36; stroke-width: 1.2; }
   .tick { font: 15px var(--font-serif); fill: var(--text); }
   .lab { font: 14px var(--font-serif); fill: var(--text); }

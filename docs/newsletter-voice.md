@@ -237,6 +237,9 @@ These go in the issue's frontmatter and appear on the site, not in the email.
 6. Give Matt a list of anything changed, anything added, and any claims that need
    checking.
 7. Save it as `site/src/content/newsletters/<season>-week-NN.md` once Matt approves.
+   Build the site and run the tests before pushing: they fail if the issue doesn't
+   fit a phone screen (a table too wide, for one). Fix it if the fix is only styling;
+   if it means cutting a column or rewording headers, ask Matt.
 8. To send it: open `/times/<season>-week-NN/email/` on the site, press "Copy
    subject" and "Copy email", paste both into a new Gmail message, and send a test
    first. If the issue went out with changes, update the Markdown to match what was

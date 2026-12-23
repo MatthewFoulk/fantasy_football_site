@@ -108,7 +108,7 @@
       {/each}
     </div>
     <div class="chart" bind:clientWidth={width}>
-      <svg {width} {height} role="img" aria-label={`${tabs.find((t) => t.k === tab)?.label} by week for every team, selected teams highlighted`}>
+      <svg {width} {height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${tabs.find((t) => t.k === tab)?.label} by week for every team, selected teams highlighted`}>
         {#each yTicks as t}
           <line x1={m.l} x2={width - m.r} y1={y(t)} y2={y(t)} class="grid" />
           <text x={m.l - 8} y={y(t) + 4} text-anchor="end" class="ax">{tab === "odds" ? `${t}%` : t}</text>
@@ -189,7 +189,8 @@
   .tabs button { all: unset; cursor: pointer; font: 600 .82rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; padding: .5rem 0; border-bottom: 3px solid transparent; color: var(--text-muted); }
   .tabs button.on { color: var(--text); border-bottom-color: var(--gold); }
   .tabs button:focus-visible { outline: 2px solid var(--gold); }
-  svg { display: block; overflow: visible; }
+  /* scales with its box until hydrated (client:visible renders at the default width), 1:1 after */
+  svg { display: block; overflow: visible; width: 100%; height: auto; }
   .grid { stroke: #ebe6da; }
   .ax { font: 12px var(--font-sans); fill: #6f6a60; }
   .axt { font: 13px var(--font-serif); fill: var(--text-muted); }
@@ -205,7 +206,7 @@
   .detail dd { margin: 0; font-weight: 600; }
   .muted { color: var(--text-muted); font-weight: 400; }
   @media (max-width: 1000px) {
-    .sb { grid-template-columns: 1fr; }
+    .sb { grid-template-columns: minmax(0, 1fr); }
     .chartcol { border-left: 0; padding-left: 0; }
     .detail { grid-template-columns: repeat(3, auto); }
   }
