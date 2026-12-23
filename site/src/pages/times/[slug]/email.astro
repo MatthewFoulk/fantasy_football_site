@@ -9,6 +9,7 @@ import type { ImageMetadata } from "astro";
 import { getIssues } from "../../../lib/issues";
 import { parseIssue, toHtml } from "../../../lib/newsletter";
 import { getSeason, teamMap, scorePools, rankIn, rankPhrase, roman } from "../../../lib/data";
+import { weekLabel } from "../../../lib/playoffs";
 
 export async function getStaticPaths() {
   // only issues from 2026 Week 14 on: everything before it went out as plain text
@@ -153,7 +154,7 @@ const subject = `${season} FFFF Week ${week} Recap` + (subject_hook ? `: ${subje
               <a href={homeUrl}><img src={abs("/email/masthead.png")} alt="The Foulk Times" width="420" style="display:block;width:420px;max-width:100%;height:auto;border:0;"></a>
             </td></tr>
             <tr><td align="center" style={`padding:8px 0;border-top:1px solid ${C.rule};border-bottom:1px solid ${C.rule};font-family:${SERIF};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};`}>
-              Vol. {roman(season - 2009 + 1)} · No. {week} &nbsp;|&nbsp; Week {week} · {season}
+              Vol. {roman(season - 2009 + 1)} · No. {week} &nbsp;|&nbsp; {weekLabel(season, week)} · {season}
             </td></tr>
             <tr><td style="padding:22px 0 0;">
               <h1 style={`margin:0 0 10px;font-family:${SERIF};font-size:36px;font-weight:700;line-height:1.1;color:${C.ink};`}>{headline}</h1>

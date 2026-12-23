@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import FrontPage from "../../components/FrontPage.astro";
 import { getIssues, heroOf } from "../../lib/issues";
+import { weekLabel } from "../../lib/playoffs";
 
 export async function getStaticPaths() {
   const issues = await getIssues();
@@ -12,6 +13,6 @@ export async function getStaticPaths() {
 }
 const { issue, prev, next } = Astro.props;
 ---
-<Base title={`${issue.data.headline} · Week ${issue.data.week}, ${issue.data.season}`} section="times" description={issue.data.deck ?? issue.data.headline} image={heroOf(issue)}>
+<Base title={`${issue.data.headline} · ${weekLabel(issue.data.season, issue.data.week)}, ${issue.data.season}`} section="times" description={issue.data.deck ?? issue.data.headline} image={heroOf(issue)}>
   <FrontPage issue={issue} prev={prev} next={next} />
 </Base>

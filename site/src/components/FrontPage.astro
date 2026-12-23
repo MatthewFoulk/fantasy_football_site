@@ -19,6 +19,7 @@ import PlayoffBracket from "./times/PlayoffBracket.astro";
 import RoundStandouts from "./times/RoundStandouts.astro";
 import TitleOddsCard from "./times/TitleOddsCard.astro";
 import SeasonAwards from "./times/SeasonAwards.astro";
+import { weekLabel } from "../lib/playoffs";
 
 interface Props {
   issue: CollectionEntry<"newsletters">;
@@ -111,12 +112,12 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
 <article class="issue">
   <header class="mast">
     <h1 class="nameplate">The Foulk Times</h1>
-    <p class="dateline"><span class="vol">Vol. {roman(season - 2009 + 1)} · No. {week}</span><span class="sep" aria-hidden="true">|</span><span>Week {week} · {season}</span></p>
+    <p class="dateline"><span class="vol">Vol. {roman(season - 2009 + 1)} · No. {week}</span><span class="sep" aria-hidden="true">|</span><span>{weekLabel(season, week)} · {season}</span></p>
   </header>
   <nav class="issue-nav" aria-label="Issues">
-    {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span class="muted">First issue</span>}
+    {prev ? <a href={issueHref(prev)}>← {weekLabel(prev.data.season, prev.data.week)}</a> : <span class="muted">First issue</span>}
     <span class="issue-nav-right">
-      {next && <a href={issueHref(next)}>Week {next.data.week} →</a>}
+      {next && <a href={issueHref(next)}>{weekLabel(next.data.season, next.data.week)} →</a>}
       <a href="/times/">All issues ↗</a>
     </span>
   </nav>
@@ -174,9 +175,9 @@ const issueHref = (e: CollectionEntry<"newsletters">) => `/times/${e.id}/`;
   </div>
 
   <nav class="issue-nav bottom" aria-label="More issues">
-    {prev ? <a href={issueHref(prev)}>← Week {prev.data.week}</a> : <span class="muted">First issue</span>}
+    {prev ? <a href={issueHref(prev)}>← {weekLabel(prev.data.season, prev.data.week)}</a> : <span class="muted">First issue</span>}
     <span class="issue-nav-right">
-      {next && <a href={issueHref(next)}>Week {next.data.week} →</a>}
+      {next && <a href={issueHref(next)}>{weekLabel(next.data.season, next.data.week)} →</a>}
       <a href="/times/">All issues ↗</a>
     </span>
   </nav>

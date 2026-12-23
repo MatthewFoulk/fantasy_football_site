@@ -35,6 +35,12 @@ export const backtest = {
 export const ROUNDS = ["Quarterfinals", "Semifinals", "Championship"];
 export const ROUND_SHORT = ["QF", "SF", "Final"];
 
+/** "Week 9" in the regular season, the round name ("Quarterfinals") in the playoffs. */
+export function weekLabel(season: number, week: number) {
+  const reg = seasons.find((s) => s.season === season)?.regular_season_weeks ?? Infinity;
+  return week <= reg ? `Week ${week}` : ROUNDS[week - reg - 1] ?? `Week ${week}`;
+}
+
 export function phaseOf(season: number, week: number) {
   const meta = seasons.find((s) => s.season === season)!;
   const reg = meta.regular_season_weeks;
