@@ -9331,7 +9331,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4241457,Najee Harris,RB,None,10.9,110,502
 2026,4880236,Will Kacmarek,TE,MIA,10.8,84,503
 2026,5081999,CJ Donaldson,RB,NO,10.8,111,503
-2026,2580216,DeAndre Carter,WR,DET,10.72,183,505
+2026,2580216,DeAndre Carter,WR,None,10.72,183,505
 2026,4429020,DJ Uiagalelei,QB,LAC,10.66,59,506
 2026,4361529,Isiah Pacheco,RB,DET,10.48,112,507
 2026,4362478,Emari Demercado,RB,HOU,10.3,113,508
@@ -9405,7 +9405,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4605841,Nate Carter,RB,KC,3.46,135,576
 2026,4361777,Zamir White,RB,NO,3.42,136,577
 2026,3059722,Zay Jones,WR,ARI,3.4,207,578
-2026,3051738,Marquez Valdes-Scantling,WR,DAL,3.2,208,579
+2026,3051738,Marquez Valdes-Scantling,WR,None,3.2,208,579
 2026,4832846,Demond Claiborne,RB,MIN,3.1,137,580
 2026,4245144,Tay Martin,WR,DET,3.1,209,580
 2026,4685477,Jam Miller,RB,ATL,3.1,137,580
@@ -9461,7 +9461,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,3052897,Durham Smythe,TE,BAL,0.9,117,630
 2026,4426875,Sam Howell,QB,DAL,0.8,67,633
 2026,4369863,Cedric Tillman,WR,NO,0.7,227,634
-2026,4421446,Craig Reynolds,RB,None,0.4,152,635
+2026,4421446,Craig Reynolds,RB,TB,0.4,152,635
 2026,5151317,Robert Henry Jr.,RB,WSH,0.4,152,635
 2026,3916566,K.J. Osborn,WR,TEN,0.4,228,635
 2026,3892775,Jarrett Stidham,QB,DEN,0.36,68,638
@@ -9698,7 +9698,6 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,3924365,Hayden Hurst,TE,None,0.0,0,0
 2026,4248068,Aaron Shampklin,RB,None,0.0,0,0
 2026,4039160,Kylen Granson,TE,TEN,0.0,118,654
-2026,4241820,Sam Ehlinger,QB,DEN,0.0,72,654
 2026,4424106,Gunner Olszewski,WR,NYG,0.0,0,0
 2026,5091739,Chris Brazzell II,WR,CAR,0.0,0,0
 2026,4428209,Ricky Pearsall,WR,SF,0.0,0,0
@@ -9795,7 +9794,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4242442,Princeton Fant,TE,DAL,0.0,0,0
 2026,3050487,Anthony Miller,WR,None,0.0,0,0
 2026,3122168,Trent Sherfield,WR,BUF,0.0,230,654
-2026,4361100,Jack Westover,RB,WSH,0.0,0,0
+2026,4361100,Jack Westover,RB,NE,0.0,0,0
 2026,4565908,Tyler Scott,WR,None,0.0,0,0
 2026,4879250,Cole Payton,QB,PHI,0.0,72,654
 2026,4361112,Devin Culp,TE,MIN,0.0,118,654
@@ -9896,3 +9895,4 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4241479,Tua Tagovailoa,QB,None,-0.64,79,714
 2026,3115293,Kyle Allen,QB,BUF,-0.7,80,715
 2026,4362887,Justin Fields,QB,KC,-2.3,81,716
+2026,4241820,Sam Ehlinger,QB,DEN,,72,654
