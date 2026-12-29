@@ -1,25 +1,25 @@
 {
   "version": "v1 (provisional)",
   "fitted_on": "2018-2026",
-  "expected_score": "-3.75 + 1.01 x ESPN best-lineup projection",
+  "expected_score": "-3.2 + 1.003 x ESPN best-lineup projection",
   "weights": {
-    "intercept": -3.749,
-    "espn_best_lineup": 1.01
+    "intercept": -3.197,
+    "espn_best_lineup": 1.003
   },
-  "game_spread_sd": 27.56,
+  "game_spread_sd": 27.61,
   "form_half_life_weeks": 4,
-  "projection_snapshot": "2026-12-24",
+  "projection_snapshot": "2026-12-29",
   "backtest_leave_one_season_out": {
     "FFFF v1 (calibrated ESPN best lineup)": {
       "games": 636,
-      "log_loss": 0.6414,
+      "log_loss": 0.6415,
       "brier": 0.2263,
       "accuracy": 0.6116
     },
     "Recent team form": {
       "games": 636,
-      "log_loss": 0.7149,
-      "brier": 0.2594,
+      "log_loss": 0.7148,
+      "brier": 0.2593,
       "accuracy": 0.5314
     },
     "Season average (old placeholder)": {
