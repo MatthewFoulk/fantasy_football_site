@@ -169,7 +169,9 @@ Update this list each week.
 beside a small illustration. Use it at most once or twice an issue, for a season
 high, a season low or an all-time mark. The label is short: `Points`,
 `Points · Season low`, `Points · New season high`. The site adds the all-time rank
-on its own. Don't use it for a game score like "56.89 – 53.04"; that goes on a plain
+on its own; to say something better instead, add a note as a fourth field (leave the
+spot blank if there isn't one): `{{stat 52.81 | Points | | 2nd-lowest playoff score
+by a #1 seed}}`. Don't use it for a game score like "56.89 – 53.04"; that goes on a plain
 line.
 
 ## Headline, deck and lead

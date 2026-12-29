@@ -38,7 +38,7 @@ def test_art_files_exist(path):
 def test_stat_callouts_point_at_spots(path):
     front, body = split_issue(path)
     spots = set(re.findall(r"^  ([a-z]+):\n    brief:", front, re.M))
-    for key in re.findall(r"\{\{stat [^}|]+\|[^}|]+\|\s*([a-z]+)\s*\}\}", body):
+    for key in re.findall(r"\{\{stat [^}|]+\|[^}|]+\|\s*([a-z-]+)\s*(?:\|[^}]*)?\}\}", body):
         assert key in spots, f"stat callout uses spot {key!r}, which isn't in the front matter"
 
 

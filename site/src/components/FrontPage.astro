@@ -92,6 +92,7 @@ async function spotHtml(key: string) {
   return `<img class="spot" src="${img.src}" alt="${alt.replace(/"/g, "&quot;")}" width="${img.attributes.width ?? ""}" height="${img.attributes.height ?? ""}" loading="lazy" decoding="async">`;
 }
 function rankHtml(value: string) {
+  if (value.startsWith("=")) return `<span class="stat-rank">${value.slice(1)}</span>`;  // the issue's own note
   const v = Number(value);
   if (!Number.isFinite(v) || !weekScores.some((s) => Math.abs(s.points - v) < 0.005)) return "";
   const low = rankIn(pools.allTime, v, "low").rank <= rankIn(pools.allTime, v, "high").rank;

@@ -29,11 +29,13 @@ export function toHtml(block: string): string {
     .map((p) => p.trim())
     .filter(Boolean)
     .map((p) => {
-      const stat = p.match(/^\{\{stat\s+([^|}]+?)\s*\|\s*([^|}]+?)\s*(?:\|\s*([\w-]+)\s*)?\}\}$/);
+      // {{stat VALUE | LABEL | SPOTKEY | NOTE}}: SPOTKEY may be blank; NOTE replaces the automatic rank line
+      const stat = p.match(/^\{\{stat\s+([^|}]+?)\s*\|\s*([^|}]+?)\s*(?:\|\s*([\w-]*)\s*(?:\|\s*([^|}]+?)\s*)?)?\}\}$/);
       if (stat) {
-        const [, value, label, spot] = stat;
+        const [, value, label, spot, note] = stat;
+        const rank = note ? `=${escape(note)}` : escape(value);
         return `<div class="stat${spot ? " has-spot" : ""}"><div class="stat-text"><span class="stat-num">${escape(value)}</span>` +
-          `<span class="stat-label">${inline(label)}</span><!--rank:${escape(value)}--></div>${spot ? `<!--spot:${spot}-->` : ""}</div>`;
+          `<span class="stat-label">${inline(label)}</span><!--rank:${rank}--></div>${spot ? `<!--spot:${spot}-->` : ""}</div>`;
       }
       if (p.startsWith("### ")) return `<h3 class="subhead">${inline(p.slice(4).trim())}</h3>`;
       const lines = p.split("\n").map((l) => l.trim());
