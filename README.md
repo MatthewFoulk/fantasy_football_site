@@ -4,7 +4,7 @@ The home of FFFF (Foulk Family Fantasy Football), a family ESPN league played si
 every newsletter issue, this season's scores and standings, and every champion and
 league record in the league's history.
 
-**Live site:** https://fantasy-football-site.mewuzhere12.workers.dev/
+**Live site:** https://fantasy.mattfoulk.com/
 
 ![The Foulk Times: a newsletter issue with its illustration and sidebar](docs/images/newsletter.webp)
 
