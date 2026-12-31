@@ -1,4 +1,11 @@
 season,date,event,team_id,player_id,player_name,from_slot,to_slot,bid_amount
+2026,2026-12-31T12:39:53.602000+00:00,dropped,24,5081335,Drew Stevens,,,
+2026,2026-12-31T12:39:53.602000+00:00,free agent added,24,3150744,Chase McLaughlin,,,
+2026,2026-12-31T12:39:53.602000+00:00,dropped,24,4432710,TreVeyon Henderson,,,
+2026,2026-12-30T15:08:43.995000+00:00,lineup move,14,4430807,Bijan Robinson,BE,RB,
+2026,2026-12-30T15:08:43.995000+00:00,lineup move,14,4882093,Bhayshul Tuten,RB,BE,
+2026,2026-12-30T09:02:48.965000+00:00,dropped,21,4361529,Isiah Pacheco,,,
+2026,2026-12-30T09:02:48.965000+00:00,waiver claim,21,4912274,Sione Vaki,,,1
 2026,2026-12-29T13:57:46.101000+00:00,lineup move,18,4595348,Malik Nabers,BE,RB/WR,
 2026,2026-12-29T13:57:46.101000+00:00,lineup move,18,3043078,Derrick Henry,RB/WR,BE,
 2026,2026-12-29T13:57:40.001000+00:00,lineup move,18,4360310,Trevor Lawrence,BE,QB,

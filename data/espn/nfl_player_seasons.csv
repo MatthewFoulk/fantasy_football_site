@@ -9346,7 +9346,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4427834,Erick All Jr.,TE,CIN,9.6,86,517
 2026,4430034,Xavier Legette,WR,CAR,9.48,189,518
 2026,3915486,Tyler Conklin,TE,DET,9.4,87,519
-2026,4690070,Mitchell Tinsley,WR,CIN,9.4,190,519
+2026,4690070,Mitchell Tinsley,WR,None,9.4,190,519
 2026,4035693,Velus Jones Jr.,RB,SEA,9.28,115,521
 2026,4212909,David Moore,WR,CAR,9.16,191,522
 2026,4248425,Carlos Washington Jr.,RB,None,9.1,116,523
@@ -9361,7 +9361,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4874509,DJ Giddens,RB,IND,7.9,120,531
 2026,4685116,DJ Herman,RB,MIA,7.8,121,533
 2026,4605951,CJ Daniels,WR,LAR,7.7,195,534
-2026,3123052,Michael Badgley,K,PIT,7.6,38,535
+2026,3123052,Michael Badgley,K,None,7.6,38,535
 2026,4241961,Connor Heyward,RB,LV,7.5,122,536
 2026,4249624,Nick Muse,TE,ATL,7.2,90,537
 2026,4428396,Hayden Rucci,TE,None,7.2,90,537
@@ -9434,7 +9434,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4362504,Brevin Jordan,TE,HOU,2.2,108,605
 2026,4678006,Elijah Arroyo,TE,SEA,2.2,108,605
 2026,3116385,Joe Mixon,RB,SEA,2.2,144,605
-2026,4372019,Jerome Ford,RB,ARI,2.14,145,608
+2026,4372019,Jerome Ford,RB,None,2.14,145,608
 2026,4431562,Phil Mafah,RB,NYG,2.1,146,609
 2026,5150662,Hayden Large,TE,CHI,2.1,110,609
 2026,4569609,Evan Hull,RB,ARI,2.1,146,609
@@ -9446,7 +9446,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4037457,Travis Homer,RB,PIT,1.5,149,617
 2026,4421446,Craig Reynolds,RB,TB,1.44,150,618
 2026,4259553,Stetson Bennett IV,QB,LAR,1.42,67,619
-2026,4035198,Brandon Johnson,WR,PIT,1.4,220,620
+2026,4035198,Brandon Johnson,WR,None,1.4,220,620
 2026,4602788,Jackson Meeks,TE,None,1.3,112,621
 2026,2971281,Pharaoh Brown,TE,IND,1.2,113,622
 2026,3118892,Justin Watson,WR,KC,1.2,221,622
@@ -9495,8 +9495,8 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4259324,Travis Vokolek,TE,None,0.0,0,0
 2026,15807,Cordarrelle Patterson,RB,None,0.0,0,0
 2026,4877824,Zach Horton,TE,None,0.0,0,0
-2026,4683153,Skyler Bell,WR,BUF,0.0,231,663
-2026,4683159,Lewis Bond,WR,HOU,0.0,231,663
+2026,4683153,Skyler Bell,WR,BUF,0.0,231,664
+2026,4683159,Lewis Bond,WR,HOU,0.0,231,664
 2026,3139033,Mike Boone,RB,None,0.0,0,0
 2026,4384171,Tanner McLachlan,TE,None,0.0,0,0
 2026,4361653,Devin Leary,QB,None,0.0,0,0
@@ -9509,16 +9509,16 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4249030,D.J. Montgomery,WR,IND,0.0,0,0
 2026,15880,Robert Woods,WR,None,0.0,0,0
 2026,3116593,Dalvin Cook,RB,None,0.0,0,0
-2026,4257364,Zavier Scott,RB,CHI,0.0,160,663
+2026,4257364,Zavier Scott,RB,CHI,0.0,160,664
 2026,4431453,Deuce Vaughn,RB,None,0.0,0,0
-2026,4685409,Jordan Hudson,WR,DAL,0.0,231,663
+2026,4685409,Jordan Hudson,WR,DAL,0.0,231,664
 2026,4372063,Ronnie Bell,WR,None,0.0,0,0
-2026,4372070,Ben VanSumeren,RB,KC,0.0,160,663
-2026,4372071,Hassan Haskins,RB,CLE,0.0,160,663
+2026,4372070,Ben VanSumeren,RB,KC,0.0,160,664
+2026,4372071,Hassan Haskins,RB,CLE,0.0,160,664
 2026,5178972,Jakobie Keeney-James,WR,None,0.0,0,0
-2026,5103197,Tyren Montgomery,WR,TEN,0.0,231,663
+2026,5103197,Tyren Montgomery,WR,TEN,0.0,231,664
 2026,3929637,Dan Chisena,WR,None,0.0,0,0
-2026,3929636,Irv Charles,WR,SEA,0.0,231,663
+2026,3929636,Irv Charles,WR,SEA,0.0,231,664
 2026,4572786,Dennis Houston,WR,TB,0.0,0,0
 2026,4431479,Ricky White III,WR,None,0.0,0,0
 2026,4685441,Kendrick Law,WR,DET,0.0,0,0
@@ -9534,25 +9534,25 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4036211,DJ Turner,WR,None,0.0,0,0
 2026,4361765,Brayden Narveson,K,None,0.0,0,0
 2026,4361778,Kearis Jackson,WR,None,0.0,0,0
-2026,4683308,Tanner Arkin,TE,GB,0.0,120,663
-2026,4372026,Cameron Latu,TE,NE,0.0,120,663
+2026,4683308,Tanner Arkin,TE,GB,0.0,120,664
+2026,4372026,Cameron Latu,TE,NE,0.0,120,664
 2026,4570688,Caden Davis,K,None,0.0,0,0
 2026,4243004,Jordan Mims,RB,None,0.0,0,0
 2026,4685381,Emmanuel Henderson Jr.,WR,None,0.0,0,0
 2026,4685522,Ty Simpson,QB,LAR,0.0,0,0
 2026,4685526,Adam Randall,RB,BAL,0.0,0,0
 2026,4243160,Laviska Shenault Jr.,WR,None,0.0,0,0
-2026,4876006,Zaire Mitchell-Paden,TE,CLE,0.0,120,663
-2026,3929785,Nick Westbrook-Ikhine,WR,None,0.0,231,663
-2026,4036275,Sean McKeon,TE,IND,0.0,120,663
-2026,4431588,Ja'Tavion Sanders,TE,CAR,0.0,120,663
+2026,4876006,Zaire Mitchell-Paden,TE,CLE,0.0,120,664
+2026,3929785,Nick Westbrook-Ikhine,WR,None,0.0,231,664
+2026,4036275,Sean McKeon,TE,IND,0.0,120,664
+2026,4431588,Ja'Tavion Sanders,TE,CAR,0.0,120,664
 2026,4691688,Robbie Ouzts,RB,SEA,0.0,0,0
 2026,4239086,Desmond Ridder,QB,None,0.0,0,0
 2026,4259592,Sean Clifford,QB,CIN,0.0,0,0
 2026,4245131,Tim Jones,WR,None,0.0,0,0
 2026,4431506,Ja'Corey Brooks,WR,None,0.0,0,0
 2026,4431509,Kaden Prather,WR,None,0.0,0,0
-2026,4429466,Drake Dabney,TE,GB,0.0,120,663
+2026,4429466,Drake Dabney,TE,GB,0.0,120,664
 2026,4431536,Donovan Edwards,RB,None,0.0,0,0
 2026,3886812,Jake Browning,QB,LAC,0.0,0,0
 2026,3886818,Myles Gaskin,RB,None,0.0,0,0
@@ -9588,20 +9588,20 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4360174,Michael Woods II,WR,None,0.0,0,0
 2026,4360175,Clayton Tune,QB,None,0.0,0,0
 2026,4362227,Bryce Ford-Wheaton,WR,None,0.0,0,0
-2026,4429811,Patrick Herbert,TE,LAC,0.0,120,663
+2026,4429811,Patrick Herbert,TE,LAC,0.0,120,664
 2026,4241401,Trey Sermon,RB,ATL,0.0,0,0
-2026,4696062,Antwane Wells Jr.,WR,ATL,0.0,231,663
-2026,4714379,Seydou Traore,TE,MIA,0.0,120,663
-2026,4360086,Josh Whyle,TE,GB,0.0,120,663
+2026,4696062,Antwane Wells Jr.,WR,ATL,0.0,231,664
+2026,4714379,Seydou Traore,TE,MIA,0.0,120,664
+2026,4360086,Josh Whyle,TE,GB,0.0,120,664
 2026,2977800,Alex Erickson,WR,None,0.0,0,0
 2026,3127306,Dante Pettis,WR,None,0.0,0,0
 2026,4057082,Mason Kinsey,WR,None,0.0,0,0
-2026,4433830,Luke Grimm,WR,LAC,0.0,231,663
+2026,4433830,Luke Grimm,WR,LAC,0.0,231,664
 2026,3127292,Will Dissly,TE,None,0.0,0,0
 2026,4362162,SaRodorick Thompson Jr.,RB,None,0.0,0,0
 2026,4243389,Calvin Austin III,WR,NYG,0.0,0,0
 2026,2971618,Nelson Agholor,WR,None,0.0,0,0
-2026,4362186,Erik Ezukanma,WR,PHI,0.0,231,663
+2026,4362186,Erik Ezukanma,WR,PHI,0.0,231,664
 2026,4710341,Jarquez Hunter,RB,None,0.0,0,0
 2026,4698191,Chris Collier,RB,None,0.0,0,0
 2026,4372561,Isaac Guerendo,RB,SF,0.0,0,0
@@ -9614,7 +9614,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4360306,Justyn Ross,WR,None,0.0,0,0
 2026,3139602,D'Ernest Johnson,RB,None,0.0,0,0
 2026,2576414,Raheem Mostert,RB,None,0.0,0,0
-2026,3915802,Lucky Jackson,WR,DET,0.0,,
+2026,3915802,Lucky Jackson,WR,DET,0.0,231,654
 2026,3917849,Lawrence Cager,TE,None,0.0,0,0
 2026,4808830,Damien Martinez,RB,None,0.0,0,0
 2026,4712579,Dillon Bell,WR,CLE,0.0,231,654
@@ -9658,14 +9658,14 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,3049698,Anthony Firkser,TE,None,0.0,0,0
 2026,4432208,Caleb Lohner,TE,DEN,0.0,0,0
 2026,4428116,Isaiah Neyor,WR,None,0.0,0,0
-2026,4878695,Max Bredeson,RB,MIN,0.0,160,663
+2026,4878695,Max Bredeson,RB,MIN,0.0,160,664
 2026,4608362,Shane Zylstra,TE,None,0.0,0,0
-2026,4034862,Jack Stoll,TE,LAR,0.0,120,663
+2026,4034862,Jack Stoll,TE,LAR,0.0,120,664
 2026,2978109,Zach Pascal,WR,None,0.0,0,0
 2026,4362603,Brenden Bates,TE,None,0.0,0,0
 2026,5208436,Louis Rees-Zammit,RB,None,0.0,0,0
 2026,3121427,Curtis Samuel,WR,None,0.0,0,0
-2026,3916071,Gary Jennings,WR,None,0.0,231,663
+2026,3916071,Gary Jennings,WR,None,0.0,231,664
 2026,4243830,Jaelon Darden,WR,None,0.0,0,0
 2026,4362617,Bryce Oliver,WR,None,0.0,0,0
 2026,3115306,Josh Reynolds,WR,None,0.0,0,0
@@ -9673,22 +9673,22 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4040980,Irv Smith Jr.,TE,None,0.0,0,0
 2026,4362630,Terrace Marshall Jr.,WR,None,0.0,0,0
 2026,2574630,Jeff Driskel,QB,None,0.0,0,0
-2026,4034948,Feleipe Franks,TE,CAR,0.0,120,663
+2026,4034948,Feleipe Franks,TE,CAR,0.0,120,664
 2026,4039043,Collin Johnson,WR,None,0.0,0,0
 2026,3115378,Russell Gage Jr.,WR,None,0.0,0,0
-2026,3871102,David Sills V,WR,None,0.0,231,663
+2026,3871102,David Sills V,WR,None,0.0,231,664
 2026,4034946,Kyle Trask,QB,None,0.0,0,0
 2026,4686104,Johnny Wilson,WR,PHI,0.0,0,0
 2026,16728,Teddy Bridgewater,QB,DET,0.0,0,0
 2026,4430104,Sincere McCormick,RB,None,0.0,0,0
-2026,16733,Odell Beckham Jr.,WR,MIN,0.0,231,663
+2026,16733,Odell Beckham Jr.,WR,MIN,0.0,231,664
 2026,4039034,Shane Buechele,QB,IND,0.0,0,0
 2026,4569372,Dalevon Campbell,WR,LAC,0.0,0,0
 2026,3115394,DJ Chark,WR,None,0.0,0,0
 2026,4045163,Miles Sanders,RB,None,0.0,0,0
 2026,3115349,Jakob Johnson,RB,None,0.0,0,0
 2026,2576716,Jamison Crowder,WR,None,0.0,0,0
-2026,4710714,De'Zhaun Stribling,WR,SF,0.0,231,663
+2026,4710714,De'Zhaun Stribling,WR,SF,0.0,231,664
 2026,4428085,Luke Musgrave,TE,GB,0.0,0,0
 2026,16757,Derek Carr,QB,NO,0.0,0,0
 2026,16760,Jimmy Garoppolo,QB,None,0.0,0,0
@@ -9700,12 +9700,12 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,16799,Allen Robinson,WR,DET,0.0,0,0
 2026,3916204,James Proche II,WR,None,0.0,0,0
 2026,3051926,Gus Edwards,RB,None,0.0,0,0
-2026,3914151,Josiah Deguara,TE,None,0.0,120,663
+2026,3914151,Josiah Deguara,TE,None,0.0,120,664
 2026,3912092,Donald Parham Jr.,TE,None,0.0,0,0
 2026,4573697,Mason Tipton,WR,NO,0.0,0,0
 2026,3924365,Hayden Hurst,TE,None,0.0,0,0
 2026,4248068,Aaron Shampklin,RB,None,0.0,0,0
-2026,4039160,Kylen Granson,TE,TEN,0.0,120,663
+2026,4039160,Kylen Granson,TE,TEN,0.0,120,664
 2026,4424106,Gunner Olszewski,WR,NYG,0.0,0,0
 2026,5091739,Chris Brazzell II,WR,CAR,0.0,0,0
 2026,4428209,Ricky Pearsall,WR,SF,0.0,0,0
@@ -9720,7 +9720,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4426335,Graham Mertz,QB,HOU,0.0,0,0
 2026,4430431,Kurtis Rourke,QB,SF,0.0,0,0
 2026,4035115,Albert Okwuegbunam Jr.,TE,None,0.0,0,0
-2026,3895856,Christian Kirk,WR,SF,0.0,231,663
+2026,3895856,Christian Kirk,WR,SF,0.0,231,664
 2026,3052056,River Cracraft,WR,None,0.0,0,0
 2026,3910176,Kristian Wilkerson,WR,None,0.0,0,0
 2026,4383351,Trey Lance,QB,LAC,0.0,0,0
@@ -9731,7 +9731,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4039274,Jonathan Ward,RB,None,0.0,0,0
 2026,4035170,Marquez Callaway,WR,None,0.0,0,0
 2026,4430388,DeWayne McBride,RB,None,0.0,0,0
-2026,4366910,Shawn Bowman,TE,ARI,0.0,120,663
+2026,4366910,Shawn Bowman,TE,ARI,0.0,120,664
 2026,3975763,Greg Joseph,K,None,0.0,0,0
 2026,2980453,Jamaal Williams,RB,None,0.0,0,0
 2026,14993,Greg Zuerlein,K,None,0.0,0,0
@@ -9745,7 +9745,7 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4250360,Bailey Zappe,QB,None,0.0,0,0
 2026,4035222,Trayveon Williams,RB,None,0.0,0,0
 2026,3916430,Nyheim Hines,RB,None,0.0,0,0
-2026,4379401,John FitzPatrick,TE,None,0.0,120,663
+2026,4379401,John FitzPatrick,TE,None,0.0,120,664
 2026,2976499,Amari Cooper,WR,LV,0.0,0,0
 2026,4240021,Cam Akers,RB,None,0.0,0,0
 2026,4696736,Tanner Brown,K,None,0.0,0,0
@@ -9755,12 +9755,12 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4426407,Trey Palmer,WR,None,0.0,0,0
 2026,3932905,Diontae Johnson,WR,None,0.0,0,0
 2026,4426426,Joseph Ngata,WR,None,0.0,0,0
-2026,4876995,Ja'seem Reed,WR,CAR,0.0,231,663
+2026,4876995,Ja'seem Reed,WR,CAR,0.0,231,664
 2026,4240069,Malik Cunningham,WR,None,0.0,0,0
 2026,4567747,Garrett Nussmeier,QB,KC,0.0,0,0
 2026,4367186,Chase Cota,WR,None,0.0,0,0
-2026,4432734,Jalen Milroe,QB,SEA,0.0,74,663
-2026,4430684,Treyton Welch,TE,NO,0.0,120,663
+2026,4432734,Jalen Milroe,QB,SEA,0.0,74,664
+2026,4430684,Treyton Welch,TE,NO,0.0,120,664
 2026,4432731,Moliki Matavao,TE,NO,0.0,0,0
 2026,3916587,Tyler Mabry,TE,None,0.0,0,0
 2026,4746079,Zach Davidson,TE,BUF,0.0,0,0
@@ -9769,15 +9769,15 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,5159802,Dallen Bentley,TE,DEN,0.0,0,0
 2026,3916564,Tyree Jackson,TE,None,0.0,0,0
 2026,4428678,Jamari Thrash,WR,None,0.0,0,0
-2026,4430723,Jared Wiley,TE,KC,0.0,120,663
+2026,4430723,Jared Wiley,TE,KC,0.0,120,664
 2026,4432775,Dont'e Thornton Jr.,WR,LV,0.0,0,0
 2026,4379405,Jaylen Johnson,WR,None,0.0,0,0
-2026,5065495,Kaden Davis,WR,CHI,0.0,231,663
+2026,5065495,Kaden Davis,WR,CHI,0.0,231,664
 2026,3728262,Ray-Ray McCloud III,WR,None,0.0,0,0
-2026,4360978,David Martin-Robinson,TE,TEN,0.0,120,663
+2026,4360978,David Martin-Robinson,TE,TEN,0.0,120,664
 2026,4373266,Antoine Green,WR,None,0.0,0,0
-2026,4373273,British Brooks,RB,HOU,0.0,160,663
-2026,4600597,Montorie Foster Jr.,WR,SEA,0.0,231,663
+2026,4373273,British Brooks,RB,HOU,0.0,160,664
+2026,4600597,Montorie Foster Jr.,WR,SEA,0.0,231,664
 2026,4242214,Clyde Edwards-Helaire,RB,None,0.0,0,0
 2026,3124092,John Wolford,QB,None,0.0,0,0
 2026,4430637,Ja'Lynn Polk,WR,NO,0.0,0,0
@@ -9791,20 +9791,20 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4039607,J.J. Taylor,RB,None,0.0,0,0
 2026,4361182,Adrian Martinez,QB,None,0.0,0,0
 2026,4240350,Xazavian Valladay,RB,None,0.0,0,0
-2026,3115928,Malik Turner,WR,None,0.0,231,663
-2026,4248557,E.J. Jenkins,TE,None,0.0,120,663
+2026,3115928,Malik Turner,WR,None,0.0,231,664
+2026,4248557,E.J. Jenkins,TE,None,0.0,120,664
 2026,4428796,Casey Washington,WR,None,0.0,0,0
 2026,4242431,Ty Chandler,RB,NO,0.0,0,0
 2026,3910544,Joshua Kelley,RB,None,0.0,0,0
 2026,4242442,Princeton Fant,TE,DAL,0.0,0,0
 2026,3050487,Anthony Miller,WR,None,0.0,0,0
-2026,3122168,Trent Sherfield,WR,BUF,0.0,231,663
-2026,4361100,Jack Westover,RB,NE,0.0,160,663
+2026,3122168,Trent Sherfield,WR,BUF,0.0,231,664
+2026,4361100,Jack Westover,RB,NE,0.0,160,664
 2026,4565908,Tyler Scott,WR,None,0.0,0,0
-2026,4879250,Cole Payton,QB,PHI,0.0,74,663
-2026,4361112,Devin Culp,TE,MIN,0.0,120,663
+2026,4879250,Cole Payton,QB,PHI,0.0,74,664
+2026,4361112,Devin Culp,TE,MIN,0.0,120,664
 2026,4682652,Devin Neal,RB,None,0.0,0,0
-2026,4912052,Justin Joly,TE,None,0.0,120,663
+2026,4912052,Justin Joly,TE,TEN,0.0,120,664
 2026,4613050,Quentin Skinner,WR,None,0.0,0,0
 2026,3122154,Khari Blasingame,RB,None,0.0,0,0
 2026,4426689,Ulysses Bentley IV,RB,None,0.0,0,0
@@ -9855,8 +9855,8 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4367510,Dante Miller,RB,None,0.0,0,0
 2026,3931391,Trenton Irwin,WR,None,0.0,0,0
 2026,4428963,Cade York,K,None,0.0,0,0
-2026,4566192,Joshua Karty,K,LAR,0.0,41,663
-2026,4570296,Dalen Cambre,WR,NYG,0.0,231,663
+2026,4566192,Joshua Karty,K,LAR,0.0,41,664
+2026,4570296,Dalen Cambre,WR,NYG,0.0,231,664
 2026,4240573,Ihmir Smith-Marsette,WR,None,0.0,0,0
 2026,4428993,Haynes King,QB,CAR,0.0,0,0
 2026,4361417,Zack Kuntz,TE,None,0.0,0,0
@@ -9864,14 +9864,14 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4429001,Jase McClellan,RB,None,0.0,0,0
 2026,3120348,JuJu Smith-Schuster,WR,None,0.0,0,0
 2026,3040569,Trent Taylor,WR,None,0.0,0,0
-2026,4259147,Jake Tonges,TE,SF,0.0,120,663
+2026,4259147,Jake Tonges,TE,SF,0.0,120,664
 2026,4248909,Elijah Dotson,RB,None,0.0,0,0
 2026,3046704,Geoff Swaim,TE,None,0.0,0,0
 2026,4250969,Rodney Williams,TE,None,0.0,0,0
 2026,4693331,Cam Miller,QB,None,0.0,0,0
 2026,4427105,Max Duggan,QB,None,0.0,0,0
 2026,4240750,Mohamed Ibrahim,RB,None,0.0,0,0
-2026,4693370,Riley Nowakowski,RB,PIT,0.0,160,663
+2026,4693370,Riley Nowakowski,RB,PIT,0.0,160,664
 2026,4887918,Junior Bergen,WR,None,0.0,0,0
 2026,4877706,Jayden Higgins,WR,HOU,0.0,0,0
 2026,3144991,Parker Hesse,TE,None,0.0,0,0
@@ -9881,21 +9881,21 @@ season,player_id,player_name,position,nfl_team,points,position_rank,overall_rank
 2026,4048244,Alexander Mattison,RB,None,0.0,0,0
 2026,4363554,Thomas Odukoya,TE,KC,0.0,0,0
 2026,4363551,Dylan Drummond,WR,None,0.0,0,0
-2026,4044144,Kenny Yeboah,TE,ARI,0.0,120,663
+2026,4044144,Kenny Yeboah,TE,ARI,0.0,120,664
 2026,4431142,Jimmy Holiday,WR,KC,0.0,0,0
 2026,4775196,Tommy Mellott,WR,None,0.0,0,0
 2026,4570409,David Bell,WR,CLE,0.0,0,0
 2026,4879650,Grant DuBose,WR,None,0.0,0,0
-2026,4429105,Arian Smith,WR,NYJ,0.0,231,663
+2026,4429105,Arian Smith,WR,NYJ,0.0,231,664
 2026,4685110,Anthony Smith,WR,DAL,0.0,0,0
 2026,4250945,Colton Dowell,WR,None,0.0,0,0
 2026,4044111,Chris Oladokun,QB,None,0.0,0,0
-2026,5344782,Jack Strand,QB,ATL,-0.04,77,718
-2026,4431465,Behren Morton,QB,NE,-0.3,78,719
-2026,3059989,Nick Mullens,QB,SEA,-0.3,78,719
-2026,4429582,Joe Fagnano,QB,BAL,-0.36,80,721
-2026,4241479,Tua Tagovailoa,QB,None,-0.64,81,722
-2026,3115293,Kyle Allen,QB,BUF,-0.7,82,723
-2026,4362887,Justin Fields,QB,KC,-2.3,83,724
-2026,4429955,Will Howard,QB,PIT,-3.36,84,725
-2026,4241820,Sam Ehlinger,QB,DEN,,74,663
+2026,5344782,Jack Strand,QB,ATL,-0.04,77,719
+2026,4431465,Behren Morton,QB,NE,-0.3,78,720
+2026,3059989,Nick Mullens,QB,SEA,-0.3,78,720
+2026,4429582,Joe Fagnano,QB,BAL,-0.36,80,722
+2026,4241479,Tua Tagovailoa,QB,None,-0.64,81,723
+2026,3115293,Kyle Allen,QB,BUF,-0.7,82,724
+2026,4362887,Justin Fields,QB,KC,-2.3,83,725
+2026,4429955,Will Howard,QB,PIT,-3.36,84,726
+2026,4241820,Sam Ehlinger,QB,DEN,,74,664
